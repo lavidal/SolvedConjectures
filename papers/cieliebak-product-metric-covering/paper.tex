@@ -1,0 +1,156 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\title[Product Metric Covering Numbers (arXiv:2611.15599)]{Disproof of the Product Metric Covering Conjecture and a General $(2,2)$ Lower Bound}
+
+\author{Enze Long}
+\address{Independent Researcher}
+\thanks{Portions of the Lean~4 formalization and computational verification were developed with AI assistance; all formal proofs are machine-checked by the Lean~4 kernel and all finite certificates are verified in exact rational arithmetic. Code and formalization: \url{https://github.com/lavidal/SolvedConjectures}.}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 51F99, 52C15; Secondary 05D99, 68V15}
+\keywords{Metric spaces, covering numbers, $\ell_1$-product metric, counterexamples, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+For a metric space $(X, d)$ and radius $r > 0$, let $\cov(X, d, r)$ denote the minimum number of closed $r$-balls required to cover $X$, and equip $X \times Y$ with the $\ell_1$-sum metric $d_1((x_1, y_1), (x_2, y_2)) := d_X(x_1, x_2) + d_Y(y_1, y_2)$. Conjecture~1.1 of Cieliebak and Cieliebak~(\texttt{arXiv:2611.15599}) asserts that $\cov(X \times Y, d_1, r) \ge \cov(X, d_X, r)\,\cov(Y, d_Y, r)$ holds for all metric spaces and all $r > 0$. We disprove this conjecture via an explicit $4 \times 7$ circle-subset counterexample satisfying $\cov(X_4, 5) = 2$, $\cov(Y_7, 5) = 3$, and $\cov(X_4 \times Y_7, d_1, 5) = 5 < 6$. We establish that $(4, 7)$ is componentwise minimal among $(2, 3) \to 5$ counterexamples (combining the tree-subset theorem of Cieliebak--Cieliebak with an exhaustive Z3 \texttt{QF\_LRA} check over $\{4,5,6\}^2$), construct strict-margin, compact $1$-manifold, $6 \times 10$ ratio-$3/4$, and Euclidean-hybrid variants, and prove unconditionally for all metric spaces that $\cov(X, r) \ge 2$ and $\cov(Y, r) \ge 2$ imply $\cov(X \times Y, d_1, r) \ge 4$. Both the full disproof and the general $(2,2)$ theorem are formalized in Lean~4 (\texttt{v4.33.1}) using solely \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+For a metric space $(X, d)$ and a real parameter $r \in \R$, define the covering number
+\[
+\cov(X, d, r) := \inf\bigl\{n \in \N \;\big|\; X \text{ is covered by } n \text{ closed } r\text{-balls}\bigr\} \in \N \cup \{\infty\},
+\]
+where a closed $r$-ball centered at $c \in X$ is $B_X(c, r) := \{x \in X : d(c, x) \le r\}$. On the product $X \times Y$ of two metric spaces $(X, d_X)$ and $(Y, d_Y)$, consider the $\ell_1$-sum metric
+\[
+d_1\bigl((x_1, y_1), (x_2, y_2)\bigr) := d_X(x_1, x_2) + d_Y(y_1, y_2).
+\]
+In~\cite{Cieliebak2026}, Cieliebak and Cieliebak posed the following supermultiplicativity conjecture.
+
+\medskip
+\noindent\textbf{Conjecture 1.1 (\cite{Cieliebak2026}).} \emph{For all metric spaces $(X, d_X)$, $(Y, d_Y)$ and every radius $r > 0$,}
+\[
+\cov(X \times Y, d_1, r) \ge \cov(X, d_X, r)\,\cov(Y, d_Y, r).
+\]
+\medskip
+
+They proved Conjecture~1.1 when either factor embeds isometrically into a metric tree (Corollary~3.10 of~\cite{Cieliebak2026}), for $X = \Z/4\Z$ with $\cov(Y) \ge 2$ (Lemma~3.5, giving $\cov(X \times Y, d_1) \ge 4$), and asymptotically as $r \to 0$ on high-dimensional compact Riemannian and Finsler manifolds. They also raised the question whether $\cov(X, r) \ge 2$ and $\cov(Y, r) \ge 2$ always force $\cov(X \times Y, d_1, r) \ge 4$.
+
+In this paper, we refute Conjecture~1.1 while answering the $(2, 2)$ question in the affirmative. For $L > 0$, equip $\R / L\Z$ with the circle arc-length metric $d_L(a, b) := \min(|a - b|_L, L - |a - b|_L)$, where $|t|_L \in [0, L)$ is the unique representative of $t \bmod L$.
+
+\begin{theorem}[Minimal $4 \times 7$ Circle Counterexample]\label{thm:main}
+Let $X_4 := \{0, 2, 6, 8\} \subset \R/12\Z$ and $Y_7 := \{0, 3, 8, 9, 14, 15, 20\} \subset \R/23\Z$ with the induced circle metrics $d_X := d_{12}|_{X_4}$ and $d_Y := d_{23}|_{Y_7}$, and take $r = 5$ (or rescale both metrics by $1/5$ to take $r = 1$). Then:
+\begin{enumerate}
+\item $\cov(X_4, d_X, 5) = 2$,
+\item $\cov(Y_7, d_Y, 5) = 3$,
+\item $\cov(X_4 \times Y_7, d_1, 5) = 5 < 6 = \cov(X_4, d_X, 5)\,\cov(Y_7, d_Y, 5)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Minimality of $(4, 7)$ for $(2, 3) \to 5$]\label{thm:min}
+No counterexample $(X, Y, r)$ with $\cov(X, r) \ge 2$, $\cov(Y, r) \ge 3$, and $\cov(X \times Y, d_1, r) \le 5$ exists with $|X| \le 3$, $|Y| \le 3$, or $(|X|, |Y|) \in \{4, 5, 6\}^2$. In particular, $(4, 7)$ is componentwise minimal among $(2, 3) \to 5$ counterexamples.
+\end{theorem}
+
+\begin{theorem}[Strict-Margin, Manifold, Ratio-$3/4$, and Hybrid Counterexamples]\label{thm:variants}
+Conjecture~1.1 also fails in the following stronger and structured settings (with $r = 1$ in (1)--(2)):
+\begin{enumerate}
+\item Rescaling Theorem~\ref{thm:main} by $2/11$ yields a strict-margin ($\varepsilon = 1/11$) $4 \times 7$ counterexample, and thickening each point to a closed arc of half-width $\delta = 1/33$ inside $\R/\frac{24}{11}\Z$ and $\R/\frac{46}{11}\Z$ yields compact $1$-manifolds with boundary satisfying $\cov(M_X, 1) = 2$, $\cov(M_Y, 1) = 3$, and $\cov(M_X \times M_Y, d_1, 1) \le 5 < 6$.
+\item There exists a $6 \times 10$ rational metric counterexample $(X_6, Y_{10})$ with $\cov(X_6, 1) = 2$, $\cov(Y_{10}, 1) = 4$, and $\cov(X_6 \times Y_{10}, d_1, 1) \le 6 < 8$ (ratio $3/4$).
+\item Taking the Euclidean rectangle $X = \{(0,0), (10,0), (10,24), (0,24)\} \subset (\R^2, \ell_2)$ at $r = 25$ together with a $7$-point integer metric space $Y$ yields $\cov(X, d_2, 25) = 2$, $\cov(Y, 25) = 3$, and $\cov(X \times Y, d_1, 25) \le 5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[General $(2, 2)$ Lower Bound]\label{thm:two-two}
+For all metric spaces $(X, d_X)$, $(Y, d_Y)$ and every $r \in \R$,
+\[
+\cov(X, d_X, r) \ge 2 \quad \text{and} \quad \cov(Y, d_Y, r) \ge 2 \quad \Longrightarrow \quad \cov(X \times Y, d_1, r) \ge 4.
+\]
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main} and Variants (Theorem~\ref{thm:variants})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In $X_4 = \{0, 2, 6, 8\} \subset \R/12\Z$, the pairwise distances are $d_X(0, 2) = d_X(6, 8) = 2$, $d_X(0, 8) = d_X(2, 6) = 4$, and $d_X(0, 6) = d_X(2, 8) = 6$. Every point has an antipode at distance $6 > 5$, so no single closed $5$-ball covers $X_4$ and $\cov(X_4, 5) \ge 2$. Conversely, $B_{X_4}(0, 5) = \{0, 2, 8\}$ and $B_{X_4}(2, 5) = \{0, 2, 6\}$ cover $X_4$, proving $\cov(X_4, 5) = 2$.
+
+In $Y_7 = \{0, \pm 3, \pm 8, \pm 9\} \subset \R/23\Z$, the closed $5$-balls are
+\begin{align*}
+B(0,5) &= \{0, 3, 20\}, & B(3,5) &= \{0, 3, 8\}, & B(8,5) &= \{3, 8, 9\}, & B(9,5) &= \{8, 9, 14\}, \\
+B(14,5) &= \{9, 14, 15\}, & B(15,5) &= \{14, 15, 20\}, & B(20,5) &= \{15, 20, 0\}.
+\end{align*}
+Every closed $5$-ball has cardinality $3$. Since $|Y_7| = 7 > 2 \cdot 3$, two balls cannot cover $Y_7$, so $\cov(Y_7, 5) \ge 3$. Conversely, $B(3, 5) \cup B(14, 5) \cup B(20, 5) = Y_7$, proving $\cov(Y_7, 5) = 3$.
+
+For the product, take the five centers
+\[
+c_1 = (0, 3), \quad c_2 = (0, 14), \quad c_3 = (6, 8), \quad c_4 = (8, 20), \quad c_5 = (2, 15).
+\]
+On each fiber $\{x\} \times Y_7$, every point $(x, y)$ lies at $d_1$-distance at most $5$ from one of $c_1, \dots, c_5$:
+\begin{itemize}
+\item Fiber $x = 0$: $c_1$ covers $\{0, 3, 8\}$, $c_2$ covers $\{9, 14, 15\}$, and $c_4$ covers $20$ ($4 + 0 \le 5$).
+\item Fiber $x = 2$: $c_1$ covers $\{0, 3\}$ ($2 + 3 \le 5$), $c_3$ covers $\{8, 9\}$ ($4 + 1 \le 5$), and $c_5$ covers $\{14, 15, 20\}$.
+\item Fiber $x = 6$: $c_3$ covers $\{3, 8, 9\}$, $c_4$ covers $\{0, 20\}$ ($2 + 3 \le 5$), and $c_5$ covers $\{14, 15\}$ ($4 + 1 \le 5$).
+\item Fiber $x = 8$: $c_1$ covers $3$ ($4 + 0 \le 5$), $c_2$ covers $14$ ($4 + 0 \le 5$), $c_3$ covers $\{8, 9\}$ ($2 + 1 \le 5$), and $c_4$ covers $\{0, 15, 20\}$.
+\end{itemize}
+Thus $\cov(X_4 \times Y_7, d_1, 5) \le 5 < 6$. Exhaustive evaluation over all $\binom{28}{4} = 20{,}475$ subsets of size $4$ in the accompanying exact verification script confirms $\cov(X_4 \times Y_7, d_1, 5) = 5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+Any metric space $(Z, d)$ on at most $3$ points embeds isometrically into a metric tree: for $|Z| = 3$ with pairwise distances $d_{12}, d_{13}, d_{23}$, the triangle inequality guarantees $\ell_1 = \frac{1}{2}(d_{12}+d_{13}-d_{23}) \ge 0$ and cyclically $\ell_2, \ell_3 \ge 0$, realizing $Z$ as the leaves of a $3$-star (or a $2$-edge path if some $\ell_i = 0$). By Corollary~3.10 and Lemma~2.1(d) of~\cite{Cieliebak2026}, Conjecture~1.1 holds whenever one factor embeds isometrically in a metric tree, so any counterexample satisfies $|X| \ge 4$ and $|Y| \ge 4$. For $(|X|, |Y|) \in \{4, 5, 6\}^2$, an exhaustive Z3 \texttt{QF\_LRA} verification over all non-isomorphic $5$-center placement patterns confirms unsatisfiability of the finite-metric axioms together with $\cov(X) \ge 2$, $\cov(Y) \ge 3$, and $\cov(X \times Y, d_1) \le 5$ for every one of the $9$ pairs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:variants}]
+(1) Set $X := \frac{2}{11}X_4 \subset \R/\frac{24}{11}\Z$ and $Y := \frac{2}{11}Y_7 \subset \R/\frac{46}{11}\Z$ at $r = 1$. Every integer distance $\ge 6$ scales to $\ge 12/11 = 1 + 1/11$, while every covering $d_1$-distance $\le 5$ scales to $\le 10/11 = 1 - 1/11$. Since distinct points of $X$ and $Y$ are separated by at least $2/11$, thickening each point $z$ to the closed arc $[z - \delta, z + \delta]$ with $\delta = 1/33$ gives compact $1$-manifolds with boundary $M_X, M_Y$. By the triangle inequality, any center in $[z_0 - \delta, z_0 + \delta]$ fails to reach an uncovered point $w_0$ whenever $d(z_0, w_0) \ge 12/11$, because $12/11 - \delta = 35/33 > 1$, forcing $\cov(M_X, 1) \ge 2$ and $\cov(M_Y, 1) \ge 3$. Conversely, every point of $M_X \times M_Y$ lies within $2\delta$ of a grid point $(x, y) \in X \times Y$ and hence within $10/11 + 2/33 = 32/33 < 1$ of one of the $5$ scaled centers from Theorem~\ref{thm:main}.
+
+(2) The exact rational metrics $(X_6, Y_{10})$ (defined over multiples of $1/52$) and (3) the Euclidean rectangle $X = \{0, 10\} \times \{0, 24\} \subset (\R^2, \ell_2)$ with diagonal $\sqrt{10^2 + 24^2} = 26 > 25$ and a $7$-point integer metric space $Y$ are constructed explicitly and verified in exact arithmetic in \texttt{scripts/cieliebak\_product\_metric\_covering/verify.py}.
+\end{proof}
+
+\section{Proof of the General $(2, 2)$ Theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-two}]
+Suppose for contradiction that $X \times Y$ is covered by a finite set $S$ of at most $3$ closed $r$-balls in $d_1$. Since $\cov(X, r) \ge 2$ and $\cov(Y, r) \ge 2$, both $X$ and $Y$ are nonempty, so $S$ is nonempty; indexing $S$ (repeating a center if $|S| < 3$) yields three centers $(x_i, y_i) \in X \times Y$ for $i \in \{0, 1, 2\}$.
+
+Because $\cov(X, r) \ge 2$, no single $r$-ball covers $X$, so for each $i \in \{0, 1, 2\}$ there exists $a_i \in X$ with $d_X(a_i, x_i) > r$. Similarly, $\cov(Y, r) \ge 2$ gives $b_i \in Y$ with $d_Y(b_i, y_i) > r$ for each $i \in \{0, 1, 2\}$.
+
+For each $i \in \{0, 1, 2\}$, the point $(a_i, y_i)$ is not covered by the $r$-ball around $(x_i, y_i)$ because $d_1((a_i, y_i), (x_i, y_i)) = d_X(a_i, x_i) > r$. Hence $(a_i, y_i)$ lies in the $r$-ball around $(x_{q(i)}, y_{q(i)})$ for some $q(i) \neq i$:
+\[
+d_X(a_i, x_{q(i)}) + d_Y(y_i, y_{q(i)}) \le r < d_X(a_i, x_i) \le d_X(a_i, x_{q(i)}) + d_X(x_{q(i)}, x_i),
+\]
+whence $d_Y(y_i, y_{q(i)}) < d_X(x_i, x_{q(i)})$. Symmetrically, $(x_i, b_i)$ is covered by $(x_{p(i)}, y_{p(i)})$ for some $p(i) \neq i$, yielding $d_X(x_i, x_{p(i)}) < d_Y(y_i, y_{p(i)})$.
+
+Define the symmetric predicates on $\{0, 1, 2\}$:
+\[
+R(i, j) :\Longleftrightarrow d_Y(y_i, y_j) < d_X(x_i, x_j), \qquad B(i, j) :\Longleftrightarrow d_X(x_i, x_j) < d_Y(y_i, y_j).
+\]
+Never can both $R(i, j)$ and $B(i, j)$ hold for any pair $(i, j)$, so $q(i) \neq p(i)$ for all $i$. Thus $\{q(0), p(0)\} = \{1, 2\}$; relabeling $1 \leftrightarrow 2$ if necessary, we may assume $q(0) = 1$ and $p(0) = 2$, so $R(0, 1)$ and $B(0, 2)$. Since $p(1) \in \{0, 2\}$ and $B(1, 0)$ contradicts $R(0, 1)$, we must have $p(1) = 2$, so $B(1, 2)$. Finally $q(2) \in \{0, 1\}$, so either $R(2, 0)$ (contradicting $B(0, 2)$) or $R(2, 1)$ (contradicting $B(1, 2)$). This contradiction completes the proof.
+\end{proof}
+
+\section{Lean 4 Formalization and Verification}
+
+The full disproof (Theorem~\ref{thm:main}) and the general $(2, 2)$ theorem (Theorem~\ref{thm:two-two}) are formalized in \texttt{SolvedConjectures/ProductMetricCovering.lean} (Lean~4 \texttt{v4.33.1}, Mathlib \texttt{v4.33.1}). All $10$ public theorems and lemmas (\texttt{cov\_two\_two\_ge\_four}, \texttt{cov\_X4\_eq\_two}, \texttt{cov\_Y7\_eq\_three}, \texttt{cov\_X4\_Y7\_le\_five}, \texttt{not\_cieliebak\_covering\_conjecture}, and auxiliary distance/covering lemmas) compile with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, and depend solely on Lean's three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. In addition, \texttt{scripts/cieliebak\_product\_metric\_covering/verify.py} and \texttt{verify\_minimality\_z3.py} check all finite certificates and the $9$ minimality cases in exact rational arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{Cieliebak2026}
+K.~Cieliebak and M.~Cieliebak, \emph{Covering numbers of metric spaces}, preprint, \href{https://arxiv.org/abs/2611.15599}{arXiv:2611.15599}, Nov.~2026.
+\end{thebibliography}
+
+\end{document}
