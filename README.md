@@ -15,6 +15,7 @@ Self-contained proofs, counterexamples, LaTeX preprints, Lean 4 formalizations, 
 | 4 | [Cyclic arrangement inequality (`arXiv:2610.33653` Conj. 1.3)](papers/javaheri-cyclic-arrangement-inequality/) | Analysis / Inequalities | Disproof on boundary & interior ($n = 3, 4$), full $n = 2$ characterization, and exact SOS proofs of $N(1, 2) = 6$, $N(1, 3) = 4$, $N(2, 2) = 5$ | Lean 4 (Disproofs & $N(1,2)$) + Exact SOS | [Paper](papers/javaheri-cyclic-arrangement-inequality/paper.tex) · [Proof](papers/javaheri-cyclic-arrangement-inequality/PROOF.md) · [Lean](SolvedConjectures/JavaheriCyclicIneq.lean) · [Script](scripts/javaheri_cyclic_arrangement_inequality/verify.py) |
 | 5 | [Zombie damage number of cographs (`arXiv:2607.16382` Conj. 20)](papers/zombie-damage-cograph-exact/) | Graph Theory | Complete proof of $\operatorname{zdmg}(G) = q(H_{(1)}) + q(H_{(2)})$ for all finite simple connected universal-free cographs | Complete proof + exact verifier | [Paper](papers/zombie-damage-cograph-exact/paper.tex) · [Proof](papers/zombie-damage-cograph-exact/PROOF.md) · [Script](scripts/zombie_damage_cograph_exact/verify.py) |
 | 6 | [Sun 2D zero-sum conjecture (`arXiv:2606.18234` Conj. 1.2)](papers/sun-2606-18234-zero-sum/) | Additive Combinatorics | Hypercube bound $s_r(n) \ge 2(2^r-1)(n-1)+1$; disproof of $s_2(n)=4n+1$ ($n \ge 4$) and $t_2(n)=4n+1$ ($\gcd(n,6)=1, n \ge 5$); Howell certificates ($s_2(3)=13, s_1(4\text{--}7)$) | Complete proof + exact verifier | [Paper](papers/sun-2606-18234-zero-sum/paper.tex) · [Proof](papers/sun-2606-18234-zero-sum/PROOF.md) · [Script](scripts/sun_2606_18234_zero_sum/verify.py) |
+| 7 | [Real-exponent exponential moments (`arXiv:2512.12254` Conj. 4.8)](papers/brazitikos-pandis-real-exponent-exponential-moment/) | Analysis / Probability | Complete proof of $\mathbb{E}[(\sum a_i X_i)^q] \ge \min_{k \le n} \rho(k,q)$ for **all** $n \ge 1$ and **all** real $q > 0$, closing $q > 4, n \ge 3$, plus equality characterization | Complete proof + exact / 60-digit verifier | [Paper](papers/brazitikos-pandis-real-exponent-exponential-moment/paper.tex) · [Proof](papers/brazitikos-pandis-real-exponent-exponential-moment/PROOF.md) · [Script](scripts/brazitikos_pandis_real_exponent_exponential_moment/verify.py) |
 
 See each entry's overview page and `paper.tex` for full theorem statements, Lean declaration maps, and prior-work attribution.
 
@@ -26,7 +27,7 @@ See each entry's overview page and `paper.tex` for full theorem statements, Lean
 | [`SolvedConjectures.lean`](SolvedConjectures.lean), [`SolvedConjectures/`](SolvedConjectures/) | Lean 4 library modules (`HarmonicModP5`, `BalaAperyModP5`, `A357567Characterization`, `MacMahonA008793`, `ProductMetricCovering`, `JavaheriCyclicIneq`) |
 | [`AuditAxioms.lean`](AuditAxioms.lean) | Axiom audit checking all 243 public `theorem`/`lemma` declarations (`[propext, Classical.choice, Quot.sound]`) |
 | [`papers/`](papers/) | AMS LaTeX preprints (`paper.tex`), complete written proofs (`PROOF.md`), and declaration maps |
-| [`scripts/`](scripts/) | Exact integer, rational, symbolic (`sympy`), and SMT (`z3-solver`) verification scripts (`verify.py`, zero floats) and `pytest` suites |
+| [`scripts/`](scripts/) | Exact integer/rational, symbolic (`sympy`), SMT (`z3-solver`), and high-precision (`mpmath`) verification scripts (`verify.py`) and `pytest` suites |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Continuous integration: exact verification suites and `pdflatex` compilation of all preprints |
 
 ## Building and Verifying
@@ -43,9 +44,9 @@ lake env lean AuditAxioms.lean
 
 All **243** public `theorem` and `lemma` declarations across the six modules (`64 + 55 + 49 + 56 + 10 + 9`) compile with zero `sorry`, zero `native_decide`, and zero custom axioms, depending solely on Lean's three standard axioms `[propext, Classical.choice, Quot.sound]`.
 
-### Exact Computational Certificates (Python, Zero Floats)
+### Computational Verification Suites
 
-Requires `pytest`, `sympy` (for symbolic/SOS checks), and `z3-solver` (for finite-metric minimality checks):
+Requires `pytest`, `sympy` (for symbolic/SOS checks), `z3-solver` (for finite-metric minimality checks), and `mpmath` (for $60$-digit quadrature cross-checks):
 
 ```sh
 python -B scripts/bala_apery_mod_p5/verify.py
@@ -66,6 +67,9 @@ PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/zombie_damage_cogra
 
 python -B scripts/sun_2606_18234_zero_sum/verify.py
 PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/sun_2606_18234_zero_sum/test_verify.py -v
+
+python -B scripts/brazitikos_pandis_real_exponent_exponential_moment/verify.py
+PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/brazitikos_pandis_real_exponent_exponential_moment/test_verify.py -v
 ```
 
 ### LaTeX Preprints

@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install verification dependencies
-        run: python -m pip install --upgrade pytest sympy z3-solver
+        run: python -m pip install --upgrade pytest sympy z3-solver mpmath
       - name: Verify OEIS A357567 / Bala mod p^5 scripts
         run: |
           python -B scripts/bala_apery_mod_p5/verify.py
@@ -42,6 +42,10 @@ jobs:
         run: |
           python -B scripts/sun_2606_18234_zero_sum/verify.py
           PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/sun_2606_18234_zero_sum/test_verify.py -v
+      - name: Verify Brazitikos-Pandis exponential moments scripts
+        run: |
+          python -B scripts/brazitikos_pandis_real_exponent_exponential_moment/verify.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/brazitikos_pandis_real_exponent_exponential_moment/test_verify.py -v
 
   build-papers:
     runs-on: ubuntu-latest
@@ -83,6 +87,12 @@ jobs:
           working_directory: papers/sun-2606-18234-zero-sum
           root_file: paper.tex
           args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Compile brazitikos-pandis-real-exponent-exponential-moment paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/brazitikos-pandis-real-exponent-exponential-moment
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
       - name: Upload compiled PDFs
         uses: actions/upload-artifact@v4
         with:
@@ -94,3 +104,4 @@ jobs:
             papers/javaheri-cyclic-arrangement-inequality/paper.pdf
             papers/zombie-damage-cograph-exact/paper.pdf
             papers/sun-2606-18234-zero-sum/paper.pdf
+            papers/brazitikos-pandis-real-exponent-exponential-moment/paper.pdf

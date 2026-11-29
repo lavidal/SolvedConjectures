@@ -1,0 +1,203 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+
+\title[Real-Exponent Exponential Moments (arXiv:2512.12254)]{Sharp Lower Bounds for Real-Exponent Moments of Weighted Sums of Exponential Random Variables}
+
+\author{Enze Long}
+\address{Independent Researcher}
+\thanks{Portions of the computational verification were developed with AI assistance; polynomial identities are verified in exact rational arithmetic and analytic bounds are checked to $60$-digit precision. Code: \url{https://github.com/lavidal/SolvedConjectures}.}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 60E15, 26D15; Secondary 52A40, 33B15}
+\keywords{Exponential random variables, weighted sums, moment inequalities, Beta-Gamma ODE, Hunter conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Let $X_1, \dots, X_n$ be i.i.d.\ standard exponential random variables, and for integer $k \ge 1$ and real $q > 0$ put $\rho(k, q) := \E[((X_1 + \cdots + X_k)/\sqrt{k})^q] = \Gamma(k+q)/(\Gamma(k)k^{q/2})$. Conjecture~4.8 of Brazitikos and Pandis~(\texttt{arXiv:2512.12254}) asserts that $\E[(\sum_{i=1}^n a_i X_i)^q] \ge \min_{1 \le k \le n} \rho(k, q)$ for all $a_1, \dots, a_n \ge 0$ with $\sum_{i=1}^n a_i^2 = 1$. Earlier work established this for integer $q \in \N_0$ and for $n = 2$ (\texttt{arXiv:2512.12254}), and for $0 < q \le 4$ via Schur-concavity (\texttt{arXiv:2602.03058}, which also proved Schur-monotonicity fails for $q > 4$). We prove the conjecture unconditionally for all $n \ge 1$ and all real $q > 0$, closing the open non-integer regime $q > 4, n \ge 3$, and characterize all equality cases. Our self-contained argument pairs elementary concentration monotonicity on $(0, 2]$ with an inductive proof for $q > 2$ combining exponential integration by parts, spherical second-variation exclusion, and an exact first-order Beta--Gamma ODE yielding an algebraic critical-value envelope.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Result}
+
+Let $X_1, \dots, X_n$ be independent and identically distributed standard exponential random variables ($\mathrm{Exp}(1)$, density $e^{-x}\mathbf{1}_{(0,\infty)}(x)$). For each integer $k \ge 1$ and real $q > 0$, define
+\[
+\rho(k, q) := \E\!\left[\left(\frac{X_1 + \cdots + X_k}{\sqrt{k}}\right)^q\right] = \frac{\Gamma(k + q)}{\Gamma(k)\,k^{q/2}}.
+\]
+Let $\mathbb{S}_+^{n-1} := \{a \in \R_{\ge 0}^n : \sum_{i=1}^n a_i^2 = 1\}$. In~\cite{BrazitikosPandis2025}, Brazitikos and Pandis settled Hunter's polynomial positivity conjecture for exponentials and conjectured the following real-exponent moment inequality.
+
+\begin{theorem}[Resolution of Conjecture~4.8 of~\cite{BrazitikosPandis2025}]\label{thm:main}
+For every integer $n \ge 1$, every real $q > 0$, and every $a = (a_1, \dots, a_n) \in \mathbb{S}_+^{n-1}$,
+\[
+\E\!\left[\left(a_1 X_1 + \cdots + a_n X_n\right)^q\right] \ge \min\big\{\rho(1, q), \dots, \rho(n, q)\big\}.
+\]
+Moreover, equality holds if and only if $a$ is a permutation of $(k^{-1/2}, \dots, k^{-1/2}, 0, \dots, 0)$ (with $k$ nonzero coordinates) for some $k \in \{1, \dots, n\}$ attaining $\min_{1 \le j \le n} \rho(j, q)$.
+\end{theorem}
+
+Previously, Theorem~\ref{thm:main} was proved in~\cite{BrazitikosPandis2025} for all integers $q \in \N_0$ (using symmetric power-sum estimates) and for $n = 2$ and all real $q \ge 0$ (using log-concavity and Descartes' rule of signs). Subsequently, Brazitikos, Tang, and Tkocz~\cite{BrazitikosTangTkocz2026} proved that $M_q(x) := \E[(\sum \sqrt{x_i} X_i)^q]$ is Schur-concave for $0 \le q \le 4$ (implying Theorem~\ref{thm:main} with minimum $\rho(1, q)$ on $0 < q \le 4$) while showing that Schur-monotonicity fails for $q > 4$. Here we give a self-contained proof covering all $n \ge 1$ and all real $q > 0$, closing the open $q > 4$, $n \ge 3$ regime and establishing exact equality conditions.
+
+\section{Case $0 < q \le 2$}
+
+For $x = (x_1, \dots, x_n) \in \R_{\ge 0}^n$, define $M_q(x) := \E[(\sum_{j=1}^n \sqrt{x_j}\,X_j)^q]$.
+
+\begin{lemma}[Strict Concentration Monotonicity]\label{lem:low}
+Let $0 < q \le 2$, $n \ge 2$, and $x \in \R_{\ge 0}^n$ with $x_1 \ge x_2 > 0$. Then
+\[
+M_q(x_1 + x_2, 0, x_3, \dots, x_n) < M_q(x_1, x_2, x_3, \dots, x_n).
+\]
+\end{lemma}
+
+\begin{proof}
+For $q = 1$, $M_1(x) = \sum_{j=1}^n \sqrt{x_j}$ strictly decreases since $\sqrt{x_1 + x_2} < \sqrt{x_1} + \sqrt{x_2}$. For $q = 2$, independence and $\E[X_j^2] = 2$ give $M_2(x) = \sum_{j=1}^n x_j + (\sum_{j=1}^n \sqrt{x_j})^2$, which strictly decreases likewise.
+
+For $0 < q < 1$, let $C_q := \int_0^\infty (1 - e^{-u}) u^{-q-1}\,du = \Gamma(1-q)/q \in (0, \infty)$. Scaling $u = tz$ and applying Tonelli's theorem with $\E[e^{-t\sqrt{x_j}X_j}] = (1 + t\sqrt{x_j})^{-1}$ yields
+\[
+M_q(x) = C_q^{-1} \int_0^\infty \left(1 - \prod_{j=1}^n \frac{1}{1 + t\sqrt{x_j}}\right) t^{-q-1}\,dt.
+\]
+For every $t > 0$, $(1 + t\sqrt{x_1})(1 + t\sqrt{x_2}) > 1 + t\sqrt{x_1 + x_2}$ since $x_1 x_2 > 0$, so the product increases strictly upon merging $(x_1, x_2) \mapsto (x_1 + x_2, 0)$ and $M_q$ strictly decreases.
+
+For $1 < q < 2$, set $C_q := \int_0^\infty (e^{-u} - 1 + u) u^{-q-1}\,du \in (0, \infty)$. By Tonelli's theorem,
+\[
+M_q(x) = C_q^{-1} \int_0^\infty F_1(t^2 x_1, \dots, t^2 x_n)\,t^{-q-1}\,dt, \qquad F_1(y) := \prod_{j=1}^n \frac{1}{1 + \sqrt{y_j}} - 1 + \sum_{j=1}^n \sqrt{y_j}.
+\]
+Fix $t > 0$ and put $x(s) := (x_1 + s, x_2 - s, x_3, \dots, x_n)$ for $s \in [0, x_2]$. On $(0, x_2)$, let $b_1(s) := t\sqrt{x_1 + s} > b_2(s) := t\sqrt{x_2 - s} > 0$ and $P(s) := \prod_{j=1}^n (1 + t\sqrt{x_j(s)})^{-1} \in (0, 1)$. Differentiating gives
+\[
+\frac{d}{ds} F_1(t^2 x(s)) = \frac{t^2\bigl(b_2(s) - b_1(s)\bigr)}{2 b_1(s) b_2(s)} \left(1 - \frac{1 + b_1(s) + b_2(s)}{(1 + b_1(s))(1 + b_2(s))}\, P(s)\right) < 0,
+\]
+since $b_2(s) < b_1(s)$ and $P(s) < 1$. Integrating over $t > 0$ yields $M_q(x(x_2)) < M_q(x(0))$.
+\end{proof}
+
+\begin{corollary}\label{cor:low}
+Theorem~\ref{thm:main} holds for all $n \ge 1$ and $0 < q \le 2$, with $\min_{1 \le k \le n} \rho(k, q) = \rho(1, q)$ and equality iff $a = e_j$ for some $j$.
+\end{corollary}
+
+\begin{proof}
+Setting $x_i = a_i^2$, if $x$ has at least two nonzero coordinates then repeated application of Lemma~\ref{lem:low} strictly decreases $M_q$ down to $M_q(1, 0, \dots, 0) = \rho(1, q)$. Applying this to $(k^{-1/2}, \dots, k^{-1/2}, 0, \dots, 0)$ gives $\rho(k, q) > \rho(1, q)$ for all $k \ge 2$.
+\end{proof}
+
+\section{Case $q > 2$: Critical-Point Rigidity, Hessian, and Beta--Gamma ODE}
+
+Throughout this section fix $q > 2$ and put $F(a) := \E[S_a^q]$ on $\R_{\ge 0}^n$, where $S_a := \sum_{j=1}^n a_j X_j$.
+
+\begin{lemma}[Regularity and Exponential Integration by Parts]\label{lem:ibp}
+\leavevmode
+\begin{enumerate}
+\item For $q > 2$, $F \in C^2((0, \infty)^n)$ and partial derivatives up to order $2$ commute with $\E$.
+\item Let $\Phi : [0, \infty) \to \R$ be $C^1$ with $|\Phi(t)|, |\Phi'(t)| \le C(1 + t^m)$. For any non-negative random variable $Z$ with finite moments of all orders and independent $\mathcal{E}, \mathcal{E}' \sim \mathrm{Exp}(1)$,
+\[
+\E[\Phi(Z + u\mathcal{E})] = \E[\Phi(Z)] + u\,\E[\Phi'(Z + u\mathcal{E})] \qquad (u \ge 0),
+\]
+and for $u \ne v$ in $\R_{\ge 0}$,
+\[
+\E[\Phi(Z + u\mathcal{E})] - \E[\Phi(Z + v\mathcal{E}')] = (u - v)\,\E[\Phi'(Z + u\mathcal{E} + v\mathcal{E}')].
+\]
+\item For $a \in (0, \infty)^n$ and distinct $j, k \in \{1, \dots, n\}$, with $\mathcal{E}, \mathcal{E}' \sim \mathrm{Exp}(1)$ independent of $S_a$,
+\[
+\frac{\partial F}{\partial a_j}(a) = q\,\E[(S_a + a_j\mathcal{E})^{q-1}], \qquad
+\frac{\partial^2 F}{\partial a_j \partial a_k}(a) = q(q-1)\,\E[(S_a + a_j\mathcal{E} + a_k\mathcal{E}')^{q-2}],
+\]
+and $\frac{\partial^2 F}{\partial a_j^2}(a) = 2q(q-1)\,\E[(S_a + a_j\mathcal{E} + a_j\mathcal{E}')^{q-2}]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows from dominated convergence on compact boxes $[c, C]^n \subset (0, \infty)^n$ since $\sum X_i \sim \mathrm{Gamma}(n)$ has finite moments of all orders. Part~(2) follows by conditioning on $Z$ and integrating by parts against $e^{-x}\,dx$ on $(0, \infty)$, and applying the identity to $(Z + u\mathcal{E}, v)$ and $(Z + v\mathcal{E}', u)$ before subtracting. Part~(3) follows from differentiating under $\E$ and using that $x e^{-x}$ and $\frac{1}{2}x^2 e^{-x}$ are the densities of $X_j + \mathcal{E}$ ($\mathrm{Gamma}(2)$) and $X_j + \mathcal{E} + \mathcal{E}'$ ($\mathrm{Gamma}(3)$), respectively.
+\end{proof}
+
+\begin{lemma}[Two-Value Rigidity]\label{lem:two-val}
+Let $n \ge 2$ and $q > 2$. Every critical point $a^* \in (0, \infty)^n \cap \mathbb{S}^{n-1}$ of $F|_{\mathbb{S}^{n-1}}$ takes at most two distinct coordinate values.
+\end{lemma}
+
+\begin{proof}
+Lagrange multipliers yield $\lambda \in \R$ with $\frac{\partial F}{\partial a_j}(a^*) + 2\lambda a_j^* = 0$ for all $j$. Multiplying by $a_j^*$, summing over $j$, and applying Euler's identity $\sum_j a_j^* \frac{\partial F}{\partial a_j}(a^*) = q F(a^*)$ gives $-2\lambda = q F(a^*)$. By Lemma~\ref{lem:ibp}(3), every coordinate $u = a_j^*$ is a positive zero of
+\[
+\phi(u) := \E[(S_{a^*} + u\mathcal{E})^{q-1}] - u\,F(a^*).
+\]
+On any $[c, C] \subset (0, \infty)$, domination by $(q-1)\mathcal{E}(S_{a^*}+C\mathcal{E})^{q-2}$ and (for second derivatives) $c^{q-3}\mathcal{E}^{q-1}$ when $2 < q < 3$ or $\mathcal{E}^2(S_{a^*}+C\mathcal{E})^{q-3}$ when $q \ge 3$ gives $\phi \in C^2((0, \infty))$ with $\phi''(u) = (q-1)(q-2)\,\E[\mathcal{E}^2(S_{a^*} + u\mathcal{E})^{q-3}] > 0$. Strict convexity limits $\phi$ to at most two positive zeros.
+\end{proof}
+
+\begin{lemma}[Spherical Second-Variation Exclusion]\label{lem:hessian}
+Let $n \ge 3$ and $q > 2$. If $a^* \in (0, \infty)^n \cap \mathbb{S}^{n-1}$ is a local minimum of $F|_{\mathbb{S}^{n-1}}$ whose coordinates take two distinct values $x > y > 0$, then $y$ occurs exactly once.
+\end{lemma}
+
+\begin{proof}
+Suppose $y$ occurs at least twice. By permutation symmetry of $F$, assume $a_1^* = x$ and $a_i^* = a_j^* = y$ for distinct $i, j \ge 2$. Since $\phi(x) = \phi(y) = 0$ in Lemma~\ref{lem:two-val}, applying Lemma~\ref{lem:ibp}(2) to $\Phi(t) = t^{q-1}$ yields
+\[
+F(a^*) = \frac{\E[(S_{a^*} + x\mathcal{E})^{q-1}] - \E[(S_{a^*} + y\mathcal{E}')^{q-1}]}{x - y} = (q-1)\,\E\big[(S_{a^*} + x\mathcal{E} + y\mathcal{E}')^{q-2}\big].
+\]
+Consider the spherical curve $\gamma(t) := (1 + 2t^2)^{-1/2}(a^* + tv)$ with $v = e_i - e_j$, which satisfies $\gamma(0) = a^*$, $\gamma'(0) = v$, and $\gamma''(0) = -2a^*$. Using $\langle \nabla F(a^*), a^* \rangle = q F(a^*)$ and Lemma~\ref{lem:ibp}(3), the local minimum condition gives
+\begin{align*}
+0 \le \left.\frac{d^2}{dt^2}\right|_{t=0} F(\gamma(t))
+&= -2q F(a^*) + \frac{\partial^2 F}{\partial a_i^2}(a^*) - 2\frac{\partial^2 F}{\partial a_i \partial a_j}(a^*) + \frac{\partial^2 F}{\partial a_j^2}(a^*) \\
+&= 2q(q-1)\,\E\Big[(S_{a^*} + y\mathcal{E} + y\mathcal{E}')^{q-2} - (S_{a^*} + x\mathcal{E} + y\mathcal{E}')^{q-2}\Big] < 0,
+\end{align*}
+since $0 < y < x$, $\mathcal{E} > 0$ a.s., and $t \mapsto t^{q-2}$ is strictly increasing for $q > 2$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Exact Beta--Gamma ODE and Envelope]\label{lem:ode}
+For every integer $n \ge 2$ and real $q > 2$, let $G_1 \sim \mathrm{Gamma}(n-1, 1)$ and $G_2 \sim \mathrm{Gamma}(1, 1)$ be independent, and set
+\[
+H_{n, q}(t) := \frac{\E\big[(t G_1 + G_2)^q\big]}{\big((n-1)t^2 + 1\big)^{q/2}}, \qquad t \in [1, \infty).
+\]
+Then $H_{n, q}(1) = \rho(n, q)$, $\lim_{t \to \infty} H_{n, q}(t) = \rho(n-1, q)$, and $H_{n, q}(t) > \min\{\rho(n, q), \rho(n-1, q)\}$ strictly for every $t > 1$.
+\end{lemma}
+
+\begin{proof}
+Transforming $g_1 = ru$, $g_2 = r(1-u)$ ($r > 0$, $u \in (0, 1)$, Jacobian $r$) yields
+\[
+\E\big[(t G_1 + G_2)^q\big] = \frac{\Gamma(n+q)}{\Gamma(n-1)}\,I_0(t), \qquad I_0(t) := \int_0^1 u^{n-2}\big(1 + (t-1)u\big)^q\,du.
+\]
+Directly, $I_0(1) = (n-1)^{-1}$ gives $H_{n,q}(1) = \rho(n, q)$, and dominated convergence on $t^{-q}I_0(t) \to (n-1+q)^{-1}$ gives $\lim_{t\to\infty} H_{n,q}(t) = \rho(n-1, q)$. Moreover, integrating $\frac{d}{du}[u^{n-1}(1 + (t-1)u)^q]$ over $[0, 1]$ (using $n \ge 2$ at $u = 0$) produces the exact ODE
+\[
+(t - 1)I_0'(t) + (n - 1)I_0(t) = t^q \qquad (t \ge 1).
+\]
+At any critical point $t^* \in (1, \infty)$ of $H_{n,q}$, setting $(\log H_{n,q})'(t^*) = 0$ gives $I_0'(t^*)/I_0(t^*) = \frac{q(n-1)t^*}{(n-1)(t^*)^2 + 1}$. Eliminating $I_0'(t^*)$ via the ODE forces $H_{n,q}(t^*) = \Phi_{n,q}(t^*)$, where
+\[
+\Phi_{n,q}(t) := \frac{\Gamma(n+q)}{\Gamma(n)}\,\frac{t^q}{\big((n-1)t^2 + 1\big)^{q/2 - 1}\big((n-1+q)t^2 - qt + 1\big)}, \qquad t \in [1, \infty).
+\]
+Note that $\Phi_{n,q}(1) = \rho(n, q)$, $\lim_{t\to\infty}\Phi_{n,q}(t) = \rho(n-1, q)$, and $(n-1+q)t^2 - qt + 1 = (n-1)t^2 + qt(t-1) + 1 > 0$ on $[1, \infty)$. Differentiating $\log\Phi_{n,q}(t)$ with $m := n - 1 \ge 1$ simplifies cleanly to
+\[
+\frac{\Phi'_{n,q}(t)}{\Phi_{n,q}(t)} = \frac{q(t-1)\big[-(n-1)t^2 + (q-2)t - 1\big]}{t\bigl((n-1)t^2 + 1\bigr)\bigl((n-1+q)t^2 - qt + 1\bigr)}.
+\]
+Let $Q(t) := -(n-1)t^2 + (q-2)t - 1$. If $2 < q \le n + 2$, then $Q(1) = q - n - 2 \le 0$, $Q'(1) = q - 2n \le 2 - n \le 0$, and $Q''(t) = -2(n-1) < 0$, so $Q < 0$ on $(1, \infty)$ and $\Phi_{n,q}(t) > \rho(n-1, q)$ for all $t \ge 1$. If $q > n + 2$, then $Q(1) > 0$ and $Q(\infty) = -\infty$, so $Q$ has a unique root $t_+ > 1$: $\Phi_{n,q}$ increases on $[1, t_+]$ and decreases on $[t_+, \infty)$, giving $\Phi_{n,q}(t) > \min\{\Phi_{n,q}(1), \lim_{s\to\infty}\Phi_{n,q}(s)\} = \min\{\rho(n, q), \rho(n-1, q)\}$ for all $t > 1$. Since $s \mapsto H_{n,q}(1/s)$ extends continuously to $[0, 1]$, any interior global minimum $t^* \in (1, \infty)$ of $H_{n,q}$ would satisfy $H_{n,q}(t^*) = \Phi_{n,q}(t^*) > \min\{H_{n,q}(1), \lim_{t\to\infty} H_{n,q}(t)\}$, a contradiction. Thus $H_{n,q}(t) > \min\{\rho(n, q), \rho(n-1, q)\}$ strictly on $(1, \infty)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $0 < q \le 2$, Corollary~\ref{cor:low} settles the theorem completely. Fix any $q > 2$ and induct on $n \ge 1$. For $n = 1$, $a_1 = 1$ gives $F(a) = \rho(1, q)$ always. Let $n \ge 2$ and assume the claim holds in dimension $n - 1$. Since $\mathbb{S}_+^{n-1}$ is compact and $F$ is continuous on $\R_{\ge 0}^n$, $F$ attains its global minimum on $\mathbb{S}_+^{n-1}$ at some $a^*$.
+\begin{itemize}
+\item If $a_j^* = 0$ for some $j$, dropping $a_j^*$ yields $F(a^*) \ge \min_{1 \le k \le n-1} \rho(k, q) \ge \min_{1 \le k \le n} \rho(k, q)$, with equality iff the remaining $n - 1$ weights permute $(k^{-1/2}, \dots, k^{-1/2}, 0, \dots, 0)$ for some $k \le n - 1$ attaining $\min_{1 \le j \le n} \rho(j, q)$.
+\item If $a^* \in (0, \infty)^n \cap \mathbb{S}^{n-1}$, then by Lemma~\ref{lem:two-val} and Lemma~\ref{lem:hessian} (vacuous for $n = 2$), $a^*$ is either $(n^{-1/2}, \dots, n^{-1/2})$ (with value $\rho(n, q)$) or a permutation of $(x, \dots, x, y)$ with $x > y > 0$ and $(n-1)x^2 + y^2 = 1$. Setting $t = x/y > 1$, Lemma~\ref{lem:ode} gives $F(a^*) = H_{n, q}(t) > \min\{\rho(n, q), \rho(n-1, q)\}$, contradicting that $a^*$ minimizes $F$ on $\mathbb{S}_+^{n-1}$.
+\end{itemize}
+\end{proof}
+
+\begin{remark}
+Exact rational polynomial identities and $60$-digit \texttt{mpmath} quadrature checks across Lemmas~\ref{lem:low}--\ref{lem:ode}, Corollary~\ref{cor:low}, and Theorem~\ref{thm:main} ($1 \le n \le 6$) are implemented in \texttt{scripts/brazitikos\_pandis\_real\_exponent\_exponential\_moment/verify.py}.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BrazitikosPandis2025}
+S.~Brazitikos and C.~Pandis, \emph{Sharp inequalities for symmetric polynomials, Hunter's conjecture, and moments of exponential random variables}, preprint, \href{https://arxiv.org/abs/2512.12254}{arXiv:2512.12254}, Dec.~2025.
+
+\bibitem{BrazitikosTangTkocz2026}
+S.~Brazitikos, C.~Tang, and T.~Tkocz, \emph{Moments of sums of exponentials, beyond CHS}, preprint, \href{https://arxiv.org/abs/2602.03058}{arXiv:2602.03058}, Feb.~2026.
+\end{thebibliography}
+
+\end{document}
