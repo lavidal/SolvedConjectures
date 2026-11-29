@@ -16,6 +16,7 @@ Self-contained proofs, counterexamples, LaTeX preprints, Lean 4 formalizations, 
 | 5 | [Zombie damage number of cographs (`arXiv:2607.16382` Conj. 20)](papers/zombie-damage-cograph-exact/) | Graph Theory | Complete proof of $\operatorname{zdmg}(G) = q(H_{(1)}) + q(H_{(2)})$ for all finite simple connected universal-free cographs | Complete proof + exact verifier | [Paper](papers/zombie-damage-cograph-exact/paper.tex) · [Proof](papers/zombie-damage-cograph-exact/PROOF.md) · [Script](scripts/zombie_damage_cograph_exact/verify.py) |
 | 6 | [Sun 2D zero-sum conjecture (`arXiv:2606.18234` Conj. 1.2)](papers/sun-2606-18234-zero-sum/) | Additive Combinatorics | Hypercube bound $s_r(n) \ge 2(2^r-1)(n-1)+1$; disproof of $s_2(n)=4n+1$ ($n \ge 4$) and $t_2(n)=4n+1$ ($\gcd(n,6)=1, n \ge 5$); Howell certificates ($s_2(3)=13, s_1(4\text{--}7)$) | Complete proof + exact verifier | [Paper](papers/sun-2606-18234-zero-sum/paper.tex) · [Proof](papers/sun-2606-18234-zero-sum/PROOF.md) · [Script](scripts/sun_2606_18234_zero_sum/verify.py) |
 | 7 | [Real-exponent exponential moments (`arXiv:2512.12254` Conj. 4.8)](papers/brazitikos-pandis-real-exponent-exponential-moment/) | Analysis / Probability | Complete proof of $\mathbb{E}[(\sum a_i X_i)^q] \ge \min_{k \le n} \rho(k,q)$ for **all** $n \ge 1$ and **all** real $q > 0$, closing $q > 4, n \ge 3$, plus equality characterization | Complete proof + exact / 60-digit verifier | [Paper](papers/brazitikos-pandis-real-exponent-exponential-moment/paper.tex) · [Proof](papers/brazitikos-pandis-real-exponent-exponential-moment/PROOF.md) · [Script](scripts/brazitikos_pandis_real_exponent_exponential_moment/verify.py) |
+| 8 | [Chordal zombie damage bound (`arXiv:2607.16382` Conj. 21 & Prob. 25)](papers/zombie-damage-chordal-bound/) | Graph Theory / Pursuit-Evasion | Proof of $\operatorname{dmg}(G)=\operatorname{zdmg}(G) \le \gamma_c(G)-1$ for all connected chordal $G$; disproof of $\lfloor \gamma_c(G)/2 \rfloor$ bound via 12-vertex $G_3$ & infinite family $G_t$ | Complete proof + exact verifier | [Paper](papers/zombie-damage-chordal-bound/paper.tex) · [Proof](papers/zombie-damage-chordal-bound/PROOF.md) · [Script](scripts/zombie_damage_chordal_bound/verify.py) |
 
 See each entry's overview page and `paper.tex` for full theorem statements, Lean declaration maps, and prior-work attribution.
 
@@ -70,6 +71,9 @@ PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/sun_2606_18234_zero
 
 python -B scripts/brazitikos_pandis_real_exponent_exponential_moment/verify.py
 PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/brazitikos_pandis_real_exponent_exponential_moment/test_verify.py -v
+
+python -B scripts/zombie_damage_chordal_bound/verify.py
+PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/zombie_damage_chordal_bound/test_verify.py -v
 ```
 
 ### LaTeX Preprints

@@ -1,0 +1,277 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\dmg}{dmg}
+\DeclareMathOperator{\zdmg}{zdmg}
+
+\title[Cop and Zombie Damage Numbers on Chordal Graphs]{Equality of Cop and Zombie Damage Numbers and Sharp Connected-Domination Bounds on Chordal Graphs}
+\author{Enze Long}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 05C57, 05C75; Secondary 05C12, 05C69}
+\keywords{Zombie damage number, cop damage number, chordal graphs, connected domination number, pursuit--evasion}
+
+\begin{document}
+
+\begin{abstract}
+We completely resolve Conjecture~21 and the chordal case of Problem~25 of Davila (\texttt{arXiv:2607.16382}). First, we prove that $\dmg(G) = \zdmg(G)$ for every finite simple connected chordal graph $G$, answering the equality question positively. Second, we prove the sharp upper bound $\dmg(G) = \zdmg(G) \le \gamma_c(G) - 1$, where $\gamma_c(G)$ is the connected domination number of $G$. Third, we disprove the conjectured upper bound $\zdmg(G) \le \lfloor \gamma_c(G)/2 \rfloor$ by constructing an explicit $12$-vertex connected chordal graph $G_3$ with $\gamma_c(G_3) = 3$ and $\dmg(G_3) = \zdmg(G_3) = 2 > 1$, and more generally an infinite family $\{G_t\}_{t \ge 3}$ of finite simple connected chordal graphs satisfying $\gamma_c(G_t) = t$ and $\dmg(G_t) = \zdmg(G_t) = t - 1$. In particular, the ratio $\zdmg(G)/\gamma_c(G)$ approaches $1$ and our $\gamma_c(G) - 1$ bound is best possible for every connected domination number $\gamma_c(G) \ge 1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G = (V(G), E(G))$ be a finite, simple, connected graph. In the \emph{one-cop damage game} introduced in pursuit--evasion on graphs and its \emph{zombie damage} variant studied by Davila~\cite{Davila2026}, a pursuer (cop or zombie) and an evader (robber or survivor) choose initial vertices $p_0, s_0 \in V(G)$ respectively (first the pursuer, then the evader), and then alternate moves in rounds $t = 1, 2, \dots$:
+\begin{enumerate}
+\item \textbf{Pursuer move.} At the start of round $t$ with pursuer at $p$ and evader at $s$, if $p = s$ capture has occurred. Otherwise:
+  \begin{itemize}
+  \item In the cop damage game ($\dmg(G)$), the cop moves to any $p' \in N_G[p] := N_G(p) \cup \{p\}$ (passing $p'=p$ is allowed).
+  \item In the zombie damage game ($\zdmg(G)$), the zombie must move to some $p' \in N_G(p)$ satisfying $d_G(p', s) = d_G(p, s) - 1$ (passing is forbidden).
+  \end{itemize}
+  Capture occurs immediately if $p' = s$ (equivalently, whenever $d_G(p, s) \le 1$ at the start of the round).
+\item \textbf{Evader move.} If not captured ($p' \ne s$), the evader moves to some $s' \in N_G[s]$ and marks $s$ as \emph{damaged}. Repeated visits to an already damaged vertex do not increase the total damage count.
+\end{enumerate}
+The pursuer minimizes and the evader maximizes the total number of distinct damaged vertices; the resulting minimax values are $\dmg(G)$ and $\zdmg(G)$. Because every legal zombie move is a legal cop move, $\dmg(G) \le \zdmg(G)$ for every connected graph $G$~\cite[Proposition~2]{Davila2026}.
+
+In~\cite{Davila2026}, Davila proved equality for trees and split graphs and proposed the following conjecture and open problem for chordal graphs, where $\gamma_c(G)$ denotes the connected domination number of $G$:
+
+\begin{quote}
+\textbf{Conjecture~21 (\cite{Davila2026}).} If $G$ is chordal (finite, simple, and connected), then
+\[
+\dmg(G) = \zdmg(G) \le \left\lfloor \frac{\gamma_c(G)}{2} \right\rfloor.
+\]
+Moreover, this bound is sharp.
+
+\textbf{Problem~25 (\cite{Davila2026}).} Characterize the connected graphs $G$ for which $\zdmg(G) = \dmg(G)$. In particular, determine whether every chordal graph satisfies this equality.
+\end{quote}
+
+We settle both the chordal equality problem and the chordal upper bound completely:
+
+\begin{theorem}\label{thm:equality}
+For every finite simple connected chordal graph $G$, $\dmg(G) = \zdmg(G)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:cds-bound}
+For every finite simple connected chordal graph $G$,
+\[
+\dmg(G) = \zdmg(G) \le \gamma_c(G) - 1.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:counterexample}
+The conjectured upper bound $\zdmg(G) \le \lfloor \gamma_c(G)/2 \rfloor$ in Conjecture~21 of~\cite{Davila2026} is false for connected chordal graphs. Specifically, there exists a $12$-vertex connected chordal graph $G_3$ with $\gamma_c(G_3) = 3$ and $\dmg(G_3) = \zdmg(G_3) = 2 > 1 = \lfloor 3/2 \rfloor$, and more generally for every integer $t \ge 3$ there exists a finite simple connected chordal graph $G_t$ of order $t + \sum_{r=1}^{t-1} t!/(t-r)!$ satisfying
+\[
+\gamma_c(G_t) = t \qquad \text{and} \qquad \dmg(G_t) = \zdmg(G_t) = t - 1.
+\]
+Consequently, $\zdmg(G_t) - \lfloor \gamma_c(G_t)/2 \rfloor = \lceil t/2 \rceil - 1 \to \infty$, $\zdmg(G_t)/\gamma_c(G_t) = (t-1)/t \to 1$, and Theorem~\ref{thm:cds-bound} is sharp for every integer $\gamma_c(G) \ge 1$ ($K_1$ for $t=1$, $P_4$ for $t=2$, and $G_t$ for $t \ge 3$).
+\end{theorem}
+
+\section{Preliminaries}
+
+Throughout, $G$ denotes a finite simple connected graph with shortest-path distance $d(u,v) = d_G(u,v)$, open neighborhood $N(u) = N_G(u)$, closed neighborhood $N[u] = N_G[u] = N(u) \cup \{u\}$, and closed metric ball $B_r(w) := \{u \in V(G) : d(u,w) \le r\}$ for $r \ge 0$. A graph $G$ is \emph{chordal} if it contains no induced cycle of length at least $4$, or equivalently if $G$ admits a perfect elimination ordering (PEO) $(v_1, \dots, v_n)$ such that $N(v_i) \cap \{v_{i+1}, \dots, v_n\}$ is a clique for every $i$. A \emph{connected dominating set} of $G$ is a subset $D \subseteq V(G)$ such that $G[D]$ is connected and $\bigcup_{v \in D} N[v] = V(G)$; $\gamma_c(G)$ is the minimum size of such a set.
+
+\section{Equality of Cop and Zombie Damage Numbers on Chordal Graphs}
+
+We prove $\zdmg(G) \le \dmg(G)$ by coupling a zombie $z$ to an optimal cop strategy via five metric lemmas on chordal graphs.
+
+\begin{lemma}[Ball Convexity]\label{lem:ball}
+Let $G$ be a connected chordal graph, $w \in V(G)$, and $r \ge 1$. If $u, v \in B_r(w)$, then every shortest $u$--$v$ path in $G$ lies entirely in $B_r(w)$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $(G, w, r, P)$ is a counterexample, where $P = (x_0, x_1, \dots, x_m)$ is a shortest $x_0$--$x_m$ path with $x_0, x_m \in B_r(w)$ and $d(x_i, w) > r$ for some $0 < i < m$, chosen first to minimize $r \ge 1$ and then to minimize $m \ge 2$.
+
+By minimality of $m$, every internal vertex $x_1, \dots, x_{m-1}$ satisfies $d(x_i, w) \ge r + 1$. Moreover, $d(x_0, w) = d(x_m, w) = r$, since $d(x_0, w) \le r - 1$ would imply $d(x_1, w) \le r$. Choose neighbors $y_0 \in N(x_0)$ and $y_m \in N(x_m)$ with $d(y_0, w) = d(y_m, w) = r - 1$ (if $r = 1$, then $y_0 = y_m = w$). Let $R$ be a shortest $y_0$--$y_m$ path in $G$ (if $r = 1$, $R = (w)$ has length $0$). By minimality of $r$ when $r \ge 2$ (and trivially when $r = 1$), every vertex $q \in V(R)$ satisfies $d(q, w) \le r - 1$.
+
+Because every internal vertex $x_i$ ($1 \le i \le m - 1$) satisfies $d(x_i, w) \ge r + 1$, no vertex of $V(R)$ equals or is adjacent to any $x_i$ ($1 \le i \le m - 1$); furthermore, $V(R) \cap \{x_0, x_m\} = \emptyset$ since $d(x_0, w) = d(x_m, w) = r$. In $H := G[V(R) \cup \{x_0, x_m\}]$, the walk $x_0 - y_0 - R - y_m - x_m$ connects $x_0$ and $x_m$, so let $P'$ be a shortest $x_0$--$x_m$ path in $H$. Since $P$ is a shortest path in $G$ of length $m \ge 2$, we have $x_0 x_m \notin E(G)$, so $P'$ is an induced path in $G$ of length at least $2$ whose internal vertices lie in $V(R)$. Because $P$ is also an induced path and no internal vertex of $P'$ is adjacent to any internal vertex of $P$, the union $P \cup P'$ is an induced cycle in $G$ of length $m + |E(P')| \ge 4$, contradicting chordality.
+\end{proof}
+
+\begin{lemma}[Triangle-Corner Adjacency]\label{lem:corner}
+Let $G$ be a connected chordal graph, $c \in V(G)$, and $a, b \in N(c)$ with $a \ne b$. Suppose $P = (a = p_0, p_1, \dots, p_\ell = s_1)$ ($\ell \ge 0$) and $Q = (b = q_0, q_1, \dots, q_m = s_2)$ ($m \ge 0$) are paths in $G$ such that $s_1 \in N[s_2]$ and $d(c, p_j) \ge 2$ for all $j \ge 1$.
+\begin{enumerate}
+\item If $d(c, q_j) \ge 2$ for all $j \ge 1$, then $a b \in E(G)$.
+\item If $m \ge 1$, $q_1 \ne c$, $d(c, q_j) \ge 2$ for all $j \ge 2$, and $a b \notin E(G)$, then $q_1 \in N(c) \cap N(b)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Assume $a b \notin E(G)$. Because $s_1 \in N[s_2]$, the subgraph $G[V(P) \cup V(Q)]$ connects $a$ and $b$. Let $R = (a = r_0, r_1, \dots, r_t = b)$ be a shortest $a$--$b$ path in $G[V(P) \cup V(Q)]$. Since $a b \notin E(G)$, $t \ge 2$ and $R$ is an induced path in $G$. Note that $c \notin V(R)$ under either (1) or (2).
+
+If $c$ had no neighbor among $r_1, \dots, r_{t-1}$, then $c - r_0 - r_1 - \dots - r_t - c$ would be an induced cycle of length $t + 2 \ge 4$, impossible. Let $r_i$ ($1 \le i \le t - 1$) be the first internal vertex of $R$ adjacent to $c$, and let $r_k$ ($1 \le k \le t - 1$) be the last internal vertex of $R$ adjacent to $c$. If $i \ge 2$, then $c - r_0 - \dots - r_i - c$ is an induced cycle of length $i + 2 \ge 4$, impossible; thus $i = 1$ and $r_1 \in N(c) \cap N(a)$. Symmetrically, if $k \le t - 2$, then $c - r_k - \dots - r_t - c$ is an induced cycle of length $(t - k) + 2 \ge 4$, impossible; thus $k = t - 1$ and $r_{t-1} \in N(c) \cap N(b)$.
+
+In part~(1), every vertex of $(V(P) \cup V(Q)) \setminus \{a, b\}$ has distance at least $2$ from $c$, contradicting $r_1 \in N(c)$. Hence $a b \in E(G)$. In part~(2), the only vertex of $(V(P) \cup V(Q)) \setminus \{a, b\}$ that can lie in $N(c)$ is $q_1$, so $r_{t-1} = q_1 \in N(c) \cap N(b)$.
+\end{proof}
+
+\begin{lemma}[Pursuer Geodesic Step]\label{lem:step}
+Let $G$ be a connected chordal graph, and let $u, w, v \in V(G)$ satisfy $d(u, w) + d(w, v) = d(u, v)$ with $d(w, v) \ge 2$. Then for every $u' \in N[u]$, there exists $w' \in N(w)$ with $d(w', v) = d(w, v) - 1$ such that
+\[
+d(u', w') + d(w', v) = d(u', v).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $k := d(u, w) \ge 0$ and $d := d(w, v) \ge 2$, so $D := d(u, v) = k + d$. Note that $d(u', v) \in \{D - 1, D, D + 1\}$. If $d(u', v) = D + 1$, any $w' \in N(w)$ with $d(w', v) = d - 1$ satisfies $d(u', w') \le k + 2$, so $d(u', w') + d(w', v) \le k + d + 1 = d(u', v)$ and equality holds by the triangle inequality. Thus assume $d(u', v) \in \{D - 1, D\}$, and induct on $k \ge 0$.
+
+\smallskip
+\noindent\textbf{Base case $k = 0$ ($u = w$, $D = d \ge 2$).}
+\begin{itemize}
+\item If $d(u', v) = d - 1$, then $u' \in N(u) = N(w)$; taking $w' := u'$ gives $0 + (d - 1) = d(u', v)$.
+\item If $u' = u$, any $w' \in N(u)$ with $d(w', v) = d - 1$ gives $1 + (d - 1) = d$.
+\item If $u' \in N(u)$ and $d(u', v) = d$, let $P = (u, p_1, \dots, p_d = v)$ be a shortest $u$--$v$ path and $Q = (u', q_1, \dots, q_d = v)$ be a shortest $u'$--$v$ path. If $p_1 \in N[u']$ (note $p_1 \ne u'$), then $w' := p_1$ satisfies $d(u', w') + d(w', v) = 1 + (d - 1) = d$. Otherwise $u' p_1 \notin E(G)$. Writing $P' = (p_1, \dots, p_d)$, we have $d(u, p_{j+1}) = j + 1 \ge 2$ for $j \ge 1$, while $Q$ has $d \ge 2$ edges, $q_1 \ne u$, and $d(u, q_j) \ge j \ge 2$ for $j \ge 2$. Lemma~\ref{lem:corner}(2) at $c = u$ (with $a = p_1$, $b = u'$) yields $q_1 \in N(u) \cap N(u')$, so $w' := q_1$ satisfies $d(w', v) = d - 1$ and $d(u', w') = 1$.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Inductive step $k \ge 1$.} Let $x \in N(u)$ be the neighbor of $u$ on a shortest $u$--$w$ path, so $d(x, w) = k - 1$ and $d(x, v) = D - 1$. If $u' = u$, any $w' \in N(w)$ with $d(w', v) = d - 1$ lies on a shortest $u$--$v$ path. Assume $u' \in N(u)$.
+\begin{itemize}
+\item If $d(u', v) = D - 1$, then $u', x \in N(u) \cap B_{D-1}(v)$ while $u \notin B_{D-1}(v)$. By Lemma~\ref{lem:ball} on $B_{D-1}(v)$, $u' - u - x$ is not a shortest path, so $u' \in N[x]$, and the induction hypothesis on $(x, w, v)$ with $u' \in N[x]$ gives $w'$.
+\item Suppose $d(u', v) = D$. If $u' \in N(x)$, then $d(u', w) \le k$ and any $w' \in N(w)$ with $d(w', v) = d - 1$ gives $d(u', w') + d(w', v) \le k + d = d(u', v)$. Otherwise $u' \notin N[x]$ (since $d(u', v) \ne d(x, v)$). Let $P = (x = p_0, p_1, \dots, p_{D-1} = v)$ and $Q = (u' = q_0, q_1, \dots, q_D = v)$ be shortest paths. Here $D \ge 3$, $q_1 \ne u$, $d(u, p_j) \ge j + 1 \ge 2$ for $j \ge 1$, and $d(u, q_j) \ge j \ge 2$ for $j \ge 2$. Lemma~\ref{lem:corner}(2) at $c = u$ ($a = x$, $b = u'$) yields $q_1 \in N(u) \cap N(u')$ with $d(q_1, v) = D - 1$. By Lemma~\ref{lem:ball} on $B_{D-1}(v)$ applied to $q_1, x \in N(u) \cap B_{D-1}(v)$, we obtain $q_1 \in N[x]$. Applying the induction hypothesis to $(x, w, v)$ at $q_1 \in N[x]$ yields $w' \in N(w)$ with $d(w', v) = d - 1$ and $d(q_1, w') = k$, whence $d(u', w') \le k + 1$ and $d(u', w') + d(w', v) = d(u', v)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Survivor Move Bound]\label{lem:survivor}
+Let $G$ be a connected chordal graph, and suppose $d(c, z) + d(z, s) = d(c, s)$ with $d(z, s) \ge 1$. If $s' \in N(s)$ satisfies $d(c, s') = d(c, s) - 1$, then $d(z, s') \le d(z, s)$. Consequently, for every $s' \in N[s] \setminus N[z]$,
+\[
+\text{(1) } d(z, s') \le d(c, s') \qquad\text{and}\qquad \text{(2) } d(c, z) + d(z, s') \le d(c, s') + 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $k := d(c, z) \ge 0$ and $d := d(z, s) \ge 1$, so $d(c, s) = k + d$. If $k = 0$, then $z = c$ and $d(z, s') = d - 1 < d$. Assume $k \ge 1$ and suppose for contradiction that $d(z, s') = d + 1$ while $d(c, s') = k + d - 1$. Let $P = (c = x_0, \dots, x_k = z, \dots, x_{k+d} = s)$ be a shortest $c$--$s$ path through $z$, and $Q = (c = y_0, \dots, y_{k+d-1} = s')$ a shortest $c$--$s'$ path.
+
+For $a \in \{k, \dots, k + d\}$ and $b \in \{0, \dots, k + d - 1\}$:
+\begin{itemize}
+\item $x_a \ne y_b$, since $x_a = y_b$ would force $b = a$ and $d(z, s') \le (a - k) + (k + d - 1 - a) = d - 1$;
+\item if $x_a y_b \in E(G)$, then $a \le b + 1$ and $(d + 1) - (a - k) \le d(x_a, s') \le k + d - b$, forcing $b = a - 1$. Moreover, $x_{k+d} y_{k+d-1} = s s' \in E(G)$, whereas $s y_{k+d-2} \notin E(G)$ since $d(c, s) = k + d$.
+\end{itemize}
+Also $x_{a'} s' \notin E(G)$ for all $0 \le a' \le k + d - 1$: for $a' \ge k$, $x_{a'} y_{k+d-1} \in E(G)$ would force $k + d - 1 = a' - 1$, impossible; for $a' < k$, $d(c, s') = k + d - 1$ forbids $x_{a'} s' \in E(G)$ unless $d = 1$ and $a' = k - 1$, which would create an induced $4$-cycle $x_{k-1} - z - s - s' - x_{k-1}$ (as $d(c, s) = k + 1$ and $d(z, s') = 2$).
+
+Choose $(a, b) \in \{0, \dots, k + d - 1\} \times \{0, \dots, k + d - 2\}$ with $x_a = y_b$ or $x_a y_b \in E(G)$ maximizing first $a$ and then $b$ (at least $(0, 0)$ exists). If $x_a = y_b$ (so $a = b < k$), then $x_a - \dots - s - s' - y_{k+d-2} - \dots - y_a$ is an induced cycle of length $2(k + d - a) \ge 4$; if $x_a y_b \in E(G)$, then $x_a - \dots - s - s' - y_{k+d-2} - \dots - y_b - x_a$ is an induced cycle of length $(k + d - a) + (k + d - 1 - b) + 2 \ge 4$. Both contradict chordality, so $d(z, s') \le d(z, s)$.
+
+For the consequence, let $s' \in N[s] \setminus N[z]$. If $s' = s$ or $k = 0$, both (1) and (2) are immediate. If $s' \in N(s) \setminus N[z]$ and $k \ge 1$, then $d(z, s') \le d + 1$: when $d(c, s') \ge k + d$, we have $d(z, s') \le d + 1 \le k + d \le d(c, s')$ and $k + d(z, s') \le k + d + 1 \le d(c, s') + 1$; when $d(c, s') = k + d - 1$, the first part gives $d(z, s') \le d \le k + d - 1 = d(c, s')$ and $k + d(z, s') \le k + d = d(c, s') + 1$.
+\end{proof}
+
+\begin{lemma}[One-Step Geodesic Restoration]\label{lem:restore}
+Let $G$ be a connected chordal graph, and suppose $d(c, z) + d(z, s) = d(c, s)$ with $d(z, s) \ge 1$. Let $s' \in N[s] \setminus N[z]$. Then for every $c' \in N[c]$, there exists $z' \in N(z)$ with $d(z', s') = d(z, s') - 1$ such that
+\[
+d(c', z') + d(z', s') = d(c', s').
+\]
+\end{lemma}
+
+\begin{proof}
+Set $k := d(c, z) \ge 0$ and $d := d(z, s) \ge 1$. Since $s' \notin N[z]$, $d(z, s') \ge 2$. By Lemma~\ref{lem:survivor}, $d(z, s') \le d(c, s')$ and $k + d(z, s') \le d(c, s') + 1$. If $s' = s$ or $k + d(z, s') = d(c, s')$ (excess~$0$), Lemma~\ref{lem:step} applied to $(c, z, s')$ yields the claim directly.
+
+Assume therefore that $s' \in N(s) \setminus N[z]$ and $k + d(z, s') = d(c, s') + 1$ with $k \ge 1$. By Lemma~\ref{lem:survivor}, either:
+\begin{itemize}
+\item \textbf{Subcase~1:} $d(z, s') = d \ge 2$ and $d(c, s') = k + d - 1$; or
+\item \textbf{Subcase~2:} $d(z, s') = d + 1 \ge 2$ and $d(c, s') = k + d$.
+\end{itemize}
+We induct on $k \ge 1$ (with the $k = 0$ excess-$0$ base already proved). Let $x \in N(c)$ be a neighbor of $c$ on a shortest $c$--$z$ path, so $d(x, z) = k - 1$ and $d(x, s) = k + d - 1$. Note first that for $c' \in N[c]$, if $d(c', s') = d(c, s') - 1$, then $c' \in N[x]$: in Subcase~1, $d(c', s) = k + d - 1$ puts $c', x \in N(c) \cap B_{k+d-1}(s)$ while $c \notin B_{k+d-1}(s)$, so Lemma~\ref{lem:ball} gives $c' \in N[x]$; in Subcase~2, $d(c', s') = k + d - 1$ implies $d(c', s) \in \{k + d - 1, k + d\}$, where $d(c', s) = k + d - 1$ again invokes Lemma~\ref{lem:ball}, while $d(c', s) = k + d$ allows applying Lemma~\ref{lem:corner}(1) at $c$ to shortest paths $x$--$s$ and $c'$--$s'$ to conclude $c' \in N[x]$.
+
+\smallskip
+\noindent\textbf{Subcase~1 ($d(z, s') = d \ge 2$, $d(c, s') = k + d - 1$).} Let $Q = (c, q_1, \dots, q_{k+d-1} = s')$ be a shortest $c$--$s'$ path. Since $d(q_1, s') = k + d - 2$, we have $d(q_1, s) = k + d - 1$, so Lemma~\ref{lem:ball} on $B_{k+d-1}(s)$ yields $q_1 \in N[x]$, giving $d(x, s') \le k + d - 1$. By Lemma~\ref{lem:survivor}, $d(x, s') \in \{k + d - 2, k + d - 1\}$, so $(x, z, s, s')$ satisfies Lemma~\ref{lem:restore} at distance $k - 1$.
+\begin{itemize}
+\item If $c' \in N[x]$ (which includes $c' = c$ and $d(c', s') = k + d - 2$), the induction hypothesis on $(x, z, s, s')$ gives $z'$.
+\item If $c' \in N(c) \setminus N[x]$ and $d(c', s') = k + d$, applying the induction hypothesis at $c \in N[x]$ gives $z^* \in N(z)$ with $d(z^*, s') = d - 1$ and $d(c, z^*) = k$, whence $d(c', z^*) \le k + 1$ and $d(c', z^*) + (d - 1) = d(c', s')$.
+\item If $c' \in N(c) \setminus N[x]$ and $d(c', s') = k + d - 1$, then $d(c', s) = k + d$ (since $k + d - 1$ would force $c' \in N[x]$ by Lemma~\ref{lem:ball}). Applying Lemma~\ref{lem:corner}(2) at $c$ to shortest paths $x$--$s$ and $c'$--$s' = (c', q_1, \dots, s')$ yields $q_1 \in N(c) \cap N(c')$ with $d(q_1, s') = k + d - 2$; then $d(q_1, s) = k + d - 1$ forces $q_1 \in N[x]$ by Lemma~\ref{lem:ball}. Applying the induction hypothesis at $q_1 \in N[x]$ yields $z' \in N(z)$ with $d(z', s') = d - 1$ and $d(q_1, z') = k - 1$, so $d(c', z') \le k$ and $d(c', z') + (d - 1) = d(c', s')$.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Subcase~2 ($d(z, s') = d + 1 \ge 2$, $d(c, s') = k + d$).} Since $d(x, s) = k + d - 1$ and $d(c, s') = k + d$, we have $d(x, s') \in \{k + d - 1, k + d\}$, so $(x, z, s, s')$ again satisfies Lemma~\ref{lem:restore} at distance $k - 1$.
+\begin{itemize}
+\item If $c' \in N[x]$ (which includes $c' = c$ and $d(c', s') = k + d - 1$), the induction hypothesis gives $z'$.
+\item If $c' \in N(c) \setminus N[x]$ and $d(c', s') = k + d + 1$, applying the induction hypothesis at $c \in N[x]$ gives $z^* \in N(z)$ with $d(z^*, s') = d$ and $d(c, z^*) = k$, whence $d(c', z^*) \le k + 1$.
+\item If $c' \in N(c) \setminus N[x]$ and $d(c', s') = k + d$, apply Lemma~\ref{lem:corner}(2) at $c$ to shortest paths $x$--$s$ and $c'$--$s' = (c', q_1, \dots, s')$ to get $q_1 \in N(c) \cap N(c')$ with $d(q_1, s') = k + d - 1$. Since $q_1 \in N(c')$ and $c' \notin N[x]$, we have $q_1 \ne x$. Applying Lemma~\ref{lem:corner}(1) at $c$ to shortest paths $x$--$s$ and $q_1$--$s'$ then gives $q_1 \in N(x)$. Finally, applying the induction hypothesis at $q_1 \in N[x]$ yields $z' \in N(z)$ with $d(z', s') = d$ and $d(q_1, z') = k - 1$, giving $d(c', z') \le k$ and $d(c', z') + d = d(c', s')$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equality}]
+Fix an optimal cop strategy $\sigma_{\mathrm{cop}}$ achieving $\dmg(G)$ starting at $c_0 \in V(G)$, and place the zombie at $z_0 := c_0$. Against any survivor strategy, simulate a virtual cop game using $\sigma_{\mathrm{cop}}$ on the same survivor moves. At the start of round $t \ge 1$ with positions $(c, z, s)$, we maintain:
+\begin{enumerate}
+\item $d(z, s) \le d(c, s)$, and
+\item either $t = 1$ (so $c = z$ and $d(c, z) + d(z, s) = d(c, s)$), or $t \ge 2$ and $s \in N[s_{\mathrm{prev}}] \setminus N[z]$ for the previous round's post-pursuer state $(c, z, s_{\mathrm{prev}})$ satisfying $d(c, z) + d(z, s_{\mathrm{prev}}) = d(c, s_{\mathrm{prev}})$ and $d(z, s_{\mathrm{prev}}) \ge 1$.
+\end{enumerate}
+This holds at $t = 1$. In round $t$: if $d(z, s) \le 1$, the zombie captures $s$ immediately. Otherwise $d(c, s) \ge d(z, s) \ge 2$, so $\sigma_{\mathrm{cop}}$ makes a legal move $c \to c' \in N[c]$ with $c' \ne s$. By Lemma~\ref{lem:step} (when $t = 1$) or Lemma~\ref{lem:restore} (when $t \ge 2$), the zombie has a legal move $z \to z' \in N(z)$ with $d(z', s) = d(z, s) - 1 \ge 1$ and $d(c', z') + d(z', s) = d(c', s)$. After the survivor damages $s$ in both games and moves to $s' \in N[s]$, either $s' \in N[z']$ (so the zombie captures on round $t + 1$ before $s'$ is damaged) or Lemma~\ref{lem:survivor} gives $d(z', s') \le d(c', s')$, preserving both invariants. Thus every vertex damaged against the zombie is damaged in the virtual cop game, proving $\zdmg(G) \le \dmg(G)$. Combining with $\dmg(G) \le \zdmg(G)$~\cite[Proposition~2]{Davila2026} yields $\dmg(G) = \zdmg(G)$.
+\end{proof}
+
+\section{Sharp Connected-Domination Upper Bound}
+
+\begin{lemma}[Chordal CDS Separation]\label{lem:cds-sep}
+Let $G$ be a connected chordal graph, let $D \subseteq V(G)$ be a connected dominating set of $G$, and set $H := G[D]$. Suppose $c \in D$ and $s \in V(G) \setminus N_G[c]$. Choose $y \in D \cap N_G(s)$ minimizing $d_H(c, y)$, and let $c' \in N_H(c)$ be the first step of a shortest $c$--$y$ path in $H$. If $s' \in N_G[s] \setminus N_G[c']$, then the connected component $K'$ of $G - N_G[c']$ containing $s'$ is disjoint from $N_G[c]$.
+\end{lemma}
+
+\begin{proof}
+Let $P = (c = c_0, c_1, \dots, c_\ell = y)$ be the chosen shortest path in $H$ with $c_1 = c'$ ($\ell \ge 1$). Because $H = G[D]$ is induced, $P$ is an induced path in $G$, and by minimality of $\ell$ we have $c_j \notin N_G(s)$ for all $0 \le j \le \ell - 1$.
+
+Suppose for contradiction that $K' \cap N_G[c] \ne \emptyset$. Since $c \in N_G[c']$, $c \notin K'$. Choose a shortest path $Q = (s' = q_0, \dots, q_r)$ in $K'$ with $q_r \in K' \cap N_G(c)$. Since $s \in N_G[s']$ and $s \notin N_G[c]$, let $W = (s = w_0, w_1, \dots, w_m = q_r)$ be a shortest $s$--$q_r$ path in $G[V(Q) \cup \{s\}]$ ($m \ge 1$). Then $W$ is an induced path in $G$ with $w_1, \dots, w_m \in K' \subseteq V(G) \setminus N_G[c']$, $w_0, \dots, w_{m-1} \notin N_G(c)$, and $w_m \in N_G(c)$.
+\begin{itemize}
+\item If $\ell = 1$, then $c_1 = c' \in N_G(s)$ has no neighbor in $\{w_1, \dots, w_m\}$, so $c_0 - c_1 - w_0 - w_1 - \dots - w_m - c_0$ is an induced cycle of length $m + 3 \ge 4$, impossible.
+\item Assume $\ell \ge 2$ (so $s \notin N_G[c_1]$). If some vertex in $\{w_1, \dots, w_m\}$ equals or is adjacent to some vertex in $\{c_2, \dots, c_\ell\}$, choose such a pair $(i, a) \in \{1, \dots, m\} \times \{2, \dots, \ell\}$ maximizing $i$ and then minimizing $a$. If $w_i = c_a$, then $i < m$ (as $c_a \notin N_G[c_0]$) and $c_0 - c_1 - \dots - c_a (= w_i) - w_{i+1} - \dots - w_m - c_0$ is an induced cycle of length $a + (m - i) + 1 \ge 4$; if $w_i c_a \in E(G)$, then $c_0 - c_1 - \dots - c_a - w_i - \dots - w_m - c_0$ is an induced cycle of length $(a + 1) + (m - i + 1) \ge 4$.
+\item Otherwise, $c_0 - c_1 - \dots - c_\ell - w_0 - w_1 - \dots - w_m - c_0$ is an induced cycle of length $\ell + m + 2 \ge 5$.
+\end{itemize}
+Every case contradicts chordality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cds-bound}]
+Let $D \subseteq V(G)$ be a minimum connected dominating set of $G$, with $k := |D| = \gamma_c(G) \ge 1$. By Theorem~\ref{thm:equality}, it suffices to show $\dmg(G) \le k - 1$. If $k = 1$, $G$ has a universal vertex and $\dmg(G) = 0$. Assume $k \ge 2$ and set $H := G[D]$. Let the cop start at any $c_0 \in D$ and, whenever at $c_t \in D$ with robber at $s_t \notin N_G[c_t]$ at the start of round $t + 1$ ($t \ge 0$), move to the first step $c_{t+1} \in N_H(c_t)$ on a shortest path in $H$ from $c_t$ to a vertex $y_t \in D \cap N_G(s_t)$ minimizing $d_H(c_t, y_t)$ (capturing immediately if $s_t \in N_G[c_t]$).
+
+Let $K_t$ be the component of $G - N_G[c_t]$ containing $s_t$ whenever $s_t \notin N_G[c_t]$. By induction on $t \ge 0$: (a) $K_t \cap \bigcup_{i=0}^t N_G[c_i] = \emptyset$, and (b) $c_0, \dots, c_t$ are pairwise distinct vertices of $D$. Both hold for $t = 0$. Given $s_t \notin N_G[c_t]$, let $P = (c_t, c_{t+1}, \dots, y_t)$ be the chosen shortest path in $H$. If $y_t \in N_G[c_t]$, then $c_{t+1} = y_t \in N_G(s_t)$ cannot lie in $\{c_0, \dots, c_t\}$ by (a). If $y_t \notin N_G[c_t]$, then $y_t \in K_t$; if $c_{t+1} = c_i$ for some $i < t$, then the vertex $w$ after $c_{t+1}$ on $P$ satisfies $w \in N_G[c_i]$ so $w \notin K_t$, and the suffix $w$--$y_t$ of $P$ must enter $K_t$ through some $u \in N_G[c_t]$ with $u \notin \{c_t, c_{t+1}\}$, giving $d_H(c_t, u) = 1$ while $P$ uses at least two edges to reach $u$, contradicting that $P$ is shortest in $H$. Thus $c_{t+1} \notin \{c_0, \dots, c_t\}$ always. Moreover, if the robber survives to $s_{t+1} \in N_G[s_t] \setminus N_G[c_{t+1}]$, Lemma~\ref{lem:cds-sep} gives $K_{t+1} \cap N_G[c_t] = \emptyset$, forcing $s_{t+1} \in K_t$, hence $K_{t+1} \subseteq K_t$, preserving~(a).
+
+Consequently, if the robber survives $m$ cop moves (damaging at most $m$ vertices $s_0, \dots, s_{m-1}$), then $c_0, c_1, \dots, c_m$ are $m + 1$ distinct vertices of $D$, so $m + 1 \le |D| = k$ and $\dmg(G) \le k - 1$.
+\end{proof}
+
+\section{Counterexample Family and Disproof of Conjecture~21}
+
+For every integer $t \ge 3$, construct $G_t$ by starting with a clique $K_t$ on $[t] := \{1, \dots, t\}$ and, for each $r \in \{1, \dots, t - 1\}$ and each strictly nested chain $[t] \supsetneq S_1 \supsetneq S_2 \supsetneq \dots \supsetneq S_r$ with $|S_j| = t - j$ ($1 \le j \le r$), adding a vertex $v(S_1, \dots, S_r)$ adjacent to $S_1$ if $r = 1$, and adjacent to $S_r \cup \{v(S_1, \dots, S_{r-1})\}$ if $r \ge 2$. Clearly $|V(G_t)| = t + \sum_{r=1}^{t-1} t!/(t-r)!$ (so $|V(G_3)| = 12$ and $|V(G_4)| = 44$). For each $(t-1)$-subset $S_1 \subset [t]$, write $T_{S_1} := \{v(S_1, \dots, S_r) : r \ge 1\}$.
+
+\begin{proposition}\label{prop:gt-chordal}
+For every $t \ge 3$, $G_t$ is connected and chordal.
+\end{proposition}
+
+\begin{proof}
+Every $v(S_1, \dots, S_r)$ is adjacent to the nonempty subset $S_r \subset [t]$ of the clique $[t]$, so $G_t$ is connected. Ordering the added vertices by decreasing $r$ from $t - 1$ down to $1$, followed by $[t]$, gives a PEO: the later neighbors of $v(S_1)$ form the clique $S_1 \subset [t]$, and the later neighbors of $v(S_1, \dots, S_r)$ ($r \ge 2$) form $S_r \cup \{v(S_1, \dots, S_{r-1})\}$, which is a clique since $v(S_1, \dots, S_{r-1})$ is adjacent to $S_{r-1} \supset S_r$.
+\end{proof}
+
+\begin{proposition}\label{prop:gt-cds}
+For every $t \ge 3$, $\gamma_c(G_t) = t$.
+\end{proposition}
+
+\begin{proof}
+The clique $[t]$ is connected and dominates every $v(S_1, \dots, S_r)$ via $S_r \ne \emptyset$, so $\gamma_c(G_t) \le t$. Conversely, let $D \subseteq V(G_t)$ be any dominating set and set $A := [t] \setminus D$, $a := |A|$. If $a = 0$, $|D| \ge t$. If $a = 1$, say $A = \{x\}$, there are $t - 1$ subsets $S_1 \subset [t]$ of size $t - 1$ containing $x$; each $T_{S_1}$ contains a leaf $v(S_1, \dots, \{x\})$ whose sole neighbor outside $T_{S_1}$ is $x \notin D$, forcing $D \cap T_{S_1} \ne \emptyset$ and $|D| \ge (t - 1) + (t - 1) = 2t - 2 > t$. If $a \ge 2$, every $(t - 1)$-subset $S_1 \subset [t]$ contains some $x \in S_1 \cap A$, so a leaf $v(S_1, \dots, \{x\})$ forces $D \cap T_{S_1} \ne \emptyset$ in all $t$ disjoint trees $T_{S_1}$, yielding $|D| \ge (t - a) + t = 2t - a \ge t$.
+\end{proof}
+
+\begin{proposition}\label{prop:gt-dmg}
+For every $t \ge 3$, $\dmg(G_t) = \zdmg(G_t) = t - 1$.
+\end{proposition}
+
+\begin{proof}
+The upper bound $\dmg(G_t) = \zdmg(G_t) \le t - 1$ follows from Theorem~\ref{thm:cds-bound} and Proposition~\ref{prop:gt-cds}. For the lower bound, given any initial cop vertex $c_0 \in V(G_t)$, pick a $(t-1)$-subset $S_1 \subset [t]$ avoiding $c_0$ (if $c_0 \in [t]$, set $S_1 := [t] \setminus \{c_0\}$; if $c_0 \in T_{S_1'}$, choose any $S_1 \ne S_1'$ as $t \ge 3$). Place the robber at $s_1 := v(S_1)$, so $c_0 \notin N_{G_t}[s_1]$.
+
+Inductively, at the start of round $r \in \{1, \dots, t - 2\}$ with robber at $s_r = v(S_1, \dots, S_r)$ ($|S_r| = t - r \ge 2$) and cop at $c_{r-1} \notin N_{G_t}[s_r]$, any cop move $c_r \in N_{G_t}[c_{r-1}]$ misses $s_r$, so $s_r$ is damaged. Because $|S_r| = t - r \ge 2$, the $t - r$ child subtrees $T(S_1, \dots, S_r, S_{r+1})$ (over $(t - r - 1)$-subsets $S_{r+1} \subset S_r$) are pairwise disjoint and non-adjacent. At most one vertex of $S_r$ can equal $c_r$ and at most one child subtree can contain $c_r$ (and not both, since $S_r \cap T_{S_1} = \emptyset$). Since $t - r \ge 2$, there exists a $(t - r - 1)$-subset $S_{r+1} \subset S_r$ such that $c_r \notin S_{r+1}$ and $c_r \notin T(S_1, \dots, S_r, S_{r+1})$. Moving to $s_{r+1} := v(S_1, \dots, S_r, S_{r+1})$ preserves $c_r \notin N_{G_t}[s_{r+1}]$ because $N_{G_t}[s_{r+1}] \subseteq \{s_r\} \cup S_{r+1} \cup T(S_1, \dots, S_r, S_{r+1})$ and $c_r \ne s_r$.
+
+After $t - 2$ rounds, $s_1, \dots, s_{t-2}$ are damaged and $c_{t-2} \notin N_{G_t}[s_{t-1}]$, so on round $t - 1$ the robber passes at $s_{t-1}$ and damages $t - 1$ distinct vertices in total.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counterexample}]
+Combine Theorem~\ref{thm:equality}, Theorem~\ref{thm:cds-bound}, and Propositions~\ref{prop:gt-chordal}--\ref{prop:gt-dmg}. Note that for $t = 1$ ($K_1$) and $t = 2$ ($P_4$), $\gamma_c(K_1) = 1, \zdmg(K_1) = 0$ and $\gamma_c(P_4) = 2, \zdmg(P_4) = 1$, completing sharpness of Theorem~\ref{thm:cds-bound} for every $\gamma_c(G) \ge 1$.
+\end{proof}
+
+\begin{remark}
+Chordality is indispensable in both Theorem~\ref{thm:equality} and Theorem~\ref{thm:cds-bound}: for non-chordal $C_4$, $C_5$, and $K_{2,3}$, exact minimax evaluation gives $\dmg(C_4) = 1 < 2 = \zdmg(C_4)$ ($\gamma_c = 2$), $\dmg(C_5) = 2 < 5 = \zdmg(C_5)$ ($\gamma_c = 3$), and $\dmg(K_{2,3}) = 1 < 3 = \zdmg(K_{2,3})$ ($\gamma_c = 2$).
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{Davila2026}
+Randy Davila,
+\emph{The Zombie Damage Number of a Graph},
+preprint, \texttt{arXiv:2607.16382v1} (2026).
+
+\end{thebibliography}
+
+\end{document}

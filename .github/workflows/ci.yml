@@ -46,6 +46,10 @@ jobs:
         run: |
           python -B scripts/brazitikos_pandis_real_exponent_exponential_moment/verify.py
           PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/brazitikos_pandis_real_exponent_exponential_moment/test_verify.py -v
+      - name: Verify chordal zombie damage bound scripts
+        run: |
+          python -B scripts/zombie_damage_chordal_bound/verify.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/zombie_damage_chordal_bound/test_verify.py -v
 
   build-papers:
     runs-on: ubuntu-latest
@@ -93,6 +97,12 @@ jobs:
           working_directory: papers/brazitikos-pandis-real-exponent-exponential-moment
           root_file: paper.tex
           args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Compile zombie-damage-chordal-bound paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/zombie-damage-chordal-bound
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
       - name: Upload compiled PDFs
         uses: actions/upload-artifact@v4
         with:
@@ -105,3 +115,4 @@ jobs:
             papers/zombie-damage-cograph-exact/paper.pdf
             papers/sun-2606-18234-zero-sum/paper.pdf
             papers/brazitikos-pandis-real-exponent-exponential-moment/paper.pdf
+            papers/zombie-damage-chordal-bound/paper.pdf
