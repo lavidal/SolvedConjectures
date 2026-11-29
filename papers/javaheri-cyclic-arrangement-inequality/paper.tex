@@ -1,0 +1,179 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title[On Javaheri's Cyclic Arrangement Inequality (arXiv:2610.33653)]{Disproof of Javaheri's Cyclic Arrangement Inequality Conjecture and Resolution of $n=2$ and Small Polynomial Cases}
+
+\author{Enze Long}
+\address{Independent Researcher}
+\thanks{Portions of the Lean~4 formalization and computational verification were developed with AI assistance; all formal theorems are machine-checked by the Lean~4 kernel and all finite certificates are verified in exact rational arithmetic. Code and formalization: \url{https://github.com/lavidal/SolvedConjectures}.}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 26D15, 26D05; Secondary 11E25, 68V15}
+\keywords{Cyclic inequalities, arrangement inequalities, sum of squares, quartic resonance, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+For $a, b \ge 0$ with $a + b \ne 1$ and $c := (1+a+b)/2$, let $N(a, b)$ be the largest $n \ge 1$ such that $\bigl(\sum_{i=1}^n x_i\bigr)\bigl(\sum_{i=1}^n x_i^a x_{i+1}^b\bigr) \le \bigl(\sum_{i=1}^n x_i^c\bigr)^2$ holds for all $x_1, \dots, x_n \ge 0$ ($x_{n+1} = x_1$), and set $N^*(a, b) := \max\{n \ge 1 : n = 1 \text{ or } (a+b-1)^2 \le 8ab \sin^2(\pi/n)\}$. Conjecture~1.3 of Javaheri~(\texttt{arXiv:2610.33653}) predicts $N(a, b) = N^*(a, b)$. We refute this conjecture on both the $N^*$ boundary and in the strict interior at $n = 3$ and $n = 4$: we prove $N(a, b) \le 2 < 3 = N^*(a, b)$ along the entire boundary curve $(a+b-1)^2 = 6ab$, give strict-interior integer counterexamples such as $(a,b) = (2,9)$ at $x = (5,6,7)$, and refute the $n = 4$ triangle prediction at $(1,4)$, $(1/4,1/4)$, and strict-interior $(501/500, 1999/500)$ via quartic $k = 1 \leftrightarrow k = 2$ Fourier resonance. On the positive side, we completely characterize $n = 2$ ($N(a,b) \ge 2 \iff (a+b-1)^2 \le 8ab$ for $a,b > 0$) and unconditionally resolve all three highlighted open polynomial subcases: $N(1, 2) = 6$, $N(1, 3) = 4$, and $N(2, 2) = 5$ via exact rational $LDL^T$ Putinar sum-of-squares certificates (and a $\kappa_0 = 1/3 > \cos(2\pi/5)$ spectral step for $(2,2)$). Nine Lean~4 theorems formalize the disproofs, $N^*+1$ witnesses, and the global $(1,2)$, $n=6$ inequality.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $a, b \ge 0$ be real exponents with $a + b \ne 1$, and put $c := (1 + a + b)/2$. For $n \ge 1$ and $x = (x_1, \dots, x_n) \in \R_{\ge 0}^n$ (with cyclic convention $x_{n+1} = x_1$), consider the inequality
+\begin{equation}\label{eq:cyclic}
+\left(\sum_{i=1}^n x_i\right)\left(\sum_{i=1}^n x_i^a x_{i+1}^b\right) \le \left(\sum_{i=1}^n x_i^c\right)^2.
+\end{equation}
+In~\cite{Javaheri2026}, Javaheri proved that if \eqref{eq:cyclic} holds at $n$ then it holds for all $m \le n$ (Proposition~4.1), so the validity set is an initial segment $\{1, \dots, N(a, b)\}$ for $N(a, b) \in \N \cup \{\infty\}$. Local second-variation analysis around $(1, \dots, 1)$ (Theorem~1.2 of~\cite{Javaheri2026}) yields the upper bound $N(a, b) \le N^*(a, b)$, where
+\[
+N^*(a, b) := \max\left\{n \ge 1 \;:\; n = 1 \text{ or } (a + b - 1)^2 \le 8ab \sin^2\frac{\pi}{n}\right\}.
+\]
+Conjecture~1.3 of~\cite{Javaheri2026} conjectured that $N(a, b) = N^*(a, b)$ identically. Section~8 of~\cite{Javaheri2026} also highlighted as open the $n = 4$ case when $\sqrt{a}, \sqrt{b}, 1$ satisfy the triangle inequality $(a+b-1)^2 \le 4ab$, as well as the concrete polynomial exponents $(1, 2)$ at $n = 6$, $(1, 3)$ at $n = 4$, and $(2, 2)$ at $n = 5$.
+
+We summarize our results refuting the general conjecture while settling $n = 2$ and all three open polynomial subcases.
+
+\begin{theorem}[$n = 3$ Boundary Failure and Strict-Interior Counterexamples]\label{thm:n3}
+\leavevmode
+\begin{enumerate}
+\item For all $a, b > 0$ with $a + b \ne 1$ and $(a + b - 1)^2 = 6ab = 8ab \sin^2(\pi/3)$, one has $N^*(a, b) = 3$ yet $N(a, b) \le 2$.
+\item Explicitly, $N(1, 6) = 2 < 3 = N^*(1, 6)$ (witnessed on the boundary by $x = (2, 3, 4)$), and $N(2, 9) = 2 < 3 = N^*(2, 9)$ (witnessed in the strict interior $100 < 108$ by $x = (5, 6, 7)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$n = 4$ Boundary, Symmetric, and Strict-Interior Counterexamples]\label{thm:n4}
+Each of the following satisfies $(a + b - 1)^2 \le 4ab$ and $N^*(a, b) = 4$, yet $N(a, b) \le 3$:
+\begin{enumerate}
+\item $(a, b) = (1, 4)$ ($c = 3$, boundary) with $x = (7, 9, 10, 7)$;
+\item $(a, b) = (1/4, 1/4)$ ($c = 3/4$, boundary) with $x = (11^4, 10^4, 11^4, 13^4)$;
+\item $(a, b) = (501/500, 1999/500)$ ($c = 3$, strict interior $16 < 16.023984$) with $x_i = y_i^{500}$ and $y = (49971, 49993, 50000, 49969)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete $n = 2$ Characterization]\label{thm:n2}
+For all $a, b > 0$, inequality~\eqref{eq:cyclic} holds at $n = 2$ for all $x_1, x_2 \ge 0$ if and only if $(a + b - 1)^2 \le 8ab$, with equality for $x_1, x_2 > 0$ only when $x_1 = x_2$.
+\end{theorem}
+
+\begin{theorem}[Open Polynomial Subcases $(1, 2)$, $(1, 3)$, and $(2, 2)$]\label{thm:poly}
+\leavevmode
+\begin{enumerate}
+\item $N(1, 2) = 6$: for $n = 6$, \eqref{eq:cyclic} holds for all $x \in \R^6$ (with equality iff $x_1 = \dots = x_6$); for $n = 7$, it fails at $x = (21, 21, 20, 19, 19, 20, 21)$.
+\item $N(1, 3) = 4$: for $n = 4$, \eqref{eq:cyclic} holds for all $x \in \R_{\ge 0}^4$ (equality iff constant); for $n = 5$, it fails at $x_i = y_i^2$ with $y = (21, 20, 19, 19, 20)$.
+\item $N(2, 2) = 5$: for $n = 5$, \eqref{eq:cyclic} holds for all $x \in \R_{\ge 0}^5$ (equality iff constant); for $n = 6$, it fails at $x_i = y_i^2$ with $y = (52, 51, 49, 48, 49, 51)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+An earlier boundary counterexample $N(6, 1) = 2 < 3 = N^*(6, 1)$ (equivalent by cyclic reversal to $(1, 6)$) was noted in \texttt{the-omega-institute/trureturing}. Theorem~\ref{thm:n3}(1) establishes failure across the entire $n = 3$ boundary curve, while Theorems~\ref{thm:n3}(2) and~\ref{thm:n4} provide strict-interior counterexamples where $(1, \dots, 1)$ is a strict local maximum modulo scaling, together with full resolution of $n = 2$ and the three open polynomial subcases in Theorem~\ref{thm:poly}.
+\end{remark}
+
+\section{Disproofs at $n = 3$ and $n = 4$}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n3}]
+Along $(a + b - 1)^2 = 6ab$, we have $8ab\sin^2(\pi/3) = 6ab$ and $8ab\sin^2(\pi/4) = 4ab < 6ab$, so $N^*(a, b) = 3$. Set $x_i(\varepsilon) = 1 + \varepsilon v_i$ for $v = (2, -1, -1)$ and $|\varepsilon| < 1/2$, and let
+\[
+\Delta(\varepsilon) := \left(\sum_{i=1}^3 x_i(\varepsilon)\right)\left(\sum_{i=1}^3 x_i(\varepsilon)^a x_{i+1}(\varepsilon)^b\right) - \left(\sum_{i=1}^3 x_i(\varepsilon)^c\right)^2.
+\]
+Since $v_1 + v_2 + v_3 = 0$ and $1 + a + b = 2c$, we have $\Delta(0) = \Delta'(0) = 0$, while $[\varepsilon^2]\Delta(\varepsilon) = \frac{9}{2}\bigl((a+b-1)^2 - 6ab\bigr) = 0$. At third order, writing $s = a + b$ and $p = ab$, direct Taylor expansion gives
+\[
+[\varepsilon^3]\Delta(\varepsilon) = \frac{9}{4}\bigl((s - 1)^3 - 6p(s - 2)\bigr) = \frac{9}{4}\bigl((s - 1)^3 - (s - 1)^2(s - 2)\bigr) = \frac{9}{4}(a + b - 1)^2 > 0,
+\]
+since $a + b \ne 1$. Thus $\Delta(\varepsilon) > 0$ for small $\varepsilon > 0$, proving $N(a, b) \le 2$.
+
+For the explicit witnesses: at $(1, 6)$ and $x = (2, 3, 4)$, LHS $= 9(2\cdot 3^6 + 3\cdot 4^6 + 4\cdot 2^6) = 9 \cdot 14002 = 126018 > 124609 = 353^2 = (2^4 + 3^4 + 4^4)^2 =$ RHS (and $N(1, 6) \ge 2$ by Theorem~\ref{thm:n2}). At $(2, 9)$ ($N^*(2,9)=3$ since $100 < 108$ and $8\cdot 2\cdot 9 \sin^2(\pi/4) = 72 < 100$), $x = (5, 6, 7)$ gives LHS $= 18 \cdot 1800375377 = 32406756786 > 32374804900 = 179930^2 =$ RHS.
+\end{proof}
+
+\begin{proposition}[Quartic $k = 1 \leftrightarrow k = 2$ Resonance at $n = 4$]\label{prop:resonance}
+For $n = 4$, coupling a $k = 1$ perturbation at order $\varepsilon$ with the $k = 2$ mode $(1, -1, 1, -1)$ at order $\varepsilon^2$ gives:
+\begin{enumerate}
+\item Along $\sqrt{a} + \sqrt{b} = 1$ ($a = u^2, b = (1-u)^2$, $u \in (0, 1)$), $x(\varepsilon) = (1 + d_2\varepsilon^2,\, 1 + \varepsilon,\, 1 + d_2\varepsilon^2,\, 1 - \varepsilon)$ with $d_2 = \frac{1}{2}(u-2)(u+1)$ satisfies $\Delta(\varepsilon) = -\frac{1}{3}u^2(u-1)^2(10u^2-10u+1)\varepsilon^4 + O(\varepsilon^5)$, which is positive for $u \in \bigl(\frac{5-\sqrt{15}}{10}, \frac{5+\sqrt{15}}{10}\bigr)$ (and equals $+\frac{1}{32}\varepsilon^4$ at $(1/4, 1/4)$).
+\item At $(a, b) = (1, 4)$, $x(\varepsilon) = (1 + c_\theta\varepsilon + d_2\varepsilon^2,\, 1 + s_\theta\varepsilon - d_2\varepsilon^2,\, 1 - c_\theta\varepsilon + d_2\varepsilon^2,\, 1 - s_\theta\varepsilon - d_2\varepsilon^2)$ with $c_\theta = \cos\theta$, $s_\theta = \sin\theta$, and $d_2 = -\frac{3}{2}c_\theta s_\theta$ satisfies $\Delta(\varepsilon) = (-8\sin(4\theta) - 32\cos^2(2\theta) + 4)\varepsilon^4 + O(\varepsilon^5)$, which equals $+4\varepsilon^4 > 0$ at $\theta = \pi/4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n4} and Proposition~\ref{prop:resonance}]
+The expansions in Proposition~\ref{prop:resonance} vanish through $\varepsilon^3$ (as $(\pm 1)^3$ cannot cancel mod $4$ on the $k=1$ eigenspace) and are verified symbolically in \texttt{verify.py}; positive quartic folds persist slightly into $(a+b-1)^2 < 4ab$. Directly:
+\begin{enumerate}
+\item For $(1, 4)$ and $x = (7, 9, 10, 7)$, LHS $= 33 \cdot 176744 = 5832552 > 5832225 = 2415^2 =$ RHS.
+\item For $(1/4, 1/4)$ and $x_i = y_i^4$ with $y = (11, 10, 11, 13)$, LHS $= 67843 \cdot 506 = 34328558 > 34327881 = 5859^2 =$ RHS.
+\item For $(501/500, 1999/500)$ ($4ab = 4005996/250000 = 16.023984 > 16 = (a+b-1)^2$, while $8ab\sin^2(\pi/5) < 16$), setting $x_i = y_i^{500}$ with $y = (49971, 49993, 50000, 49969)$ gives exact integer excess $\text{LHS} - \text{RHS} > 0$, verified in \texttt{verify.py}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Complete $n = 2$ Characterization}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n2}]
+Necessity follows from $N \le N^*$ (Theorem~1.2 of~\cite{Javaheri2026}). Conversely, assume $(a + b - 1)^2 \le 8ab$ with $a, b > 0$. If $x_1 = 0$ or $x_2 = 0$, the LHS of~\eqref{eq:cyclic} is $0 \le (x_1^c + x_2^c)^2$ (strict unless $x_1 = x_2 = 0$). Assume $x_1, x_2 > 0$; by homogeneity set $x_1 = 1$ and $x_2 = e^u$ ($u \in \R$). Dividing $(1 + e^u)(e^{au} + e^{bu}) \le (1 + e^{cu})^2$ by $e^{cu}$ (where $2c = 1 + a + b$) turns~\eqref{eq:cyclic} into
+\[
+4\cosh\frac{u}{2}\cosh\frac{(a-b)u}{2} \le 4\cosh^2\frac{cu}{2},
+\]
+or equivalently
+\[
+2\cosh\frac{(1+a-b)u}{2} + 2\cosh\frac{(1-a+b)u}{2} \le 2\cosh\frac{(1+a+b)u}{2} + 2.
+\]
+The $k = 0$ Taylor coefficients match ($4 = 4$). For every $k \ge 1$, the coefficient of $u^{2k}/(2k)!$ on the left minus the right is $2^{1-2k}(X^k + Y^k - Z^k)$, where $X := (1 + a - b)^2 \ge 0$, $Y := (1 - a + b)^2 \ge 0$, and $Z := (1 + a + b)^2 > 0$. Since
+\[
+Z - (X + Y) = (1 + a + b)^2 - 2\bigl(1 + (a - b)^2\bigr) = 8ab - (a + b - 1)^2 \ge 0,
+\]
+the binomial theorem gives $X^k + Y^k \le (X + Y)^k \le Z^k$ for all $k \ge 1$. For $k \ge 2$, strict inequality $X^k + Y^k < Z^k$ holds: if $X, Y > 0$ then $X^k + Y^k < (X+Y)^k \le Z^k$, whereas if $X = 0$ (so $b = a + 1$) then $Y = 4 < 4(a + 1)^2 = Z$ because $a > 0$, and symmetrically if $Y = 0$. Hence LHS $\le$ RHS for all $u \in \R$, with equality iff $u = 0$ (i.e.\ $x_1 = x_2$).
+\end{proof}
+
+\section{Exact Sum-of-Squares Proofs for $(1, 2)$, $(1, 3)$, and $(2, 2)$}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poly}]
+Upper bounds follow from the explicit counterexamples at $n = N^* + 1$: $(1,2)$ at $n = 7$ ($8096361 > 2845^2$), $(1,3)$ at $n = 5$ ($x_i = y_i^2$, $238379582219883 > 15436299^2$), and $(2,2)$ at $n = 6$ ($x_i = y_i^2$, $3574854134130510792 > 1890009000^2$). Exact rational $LDL^T$ certificates establishing the matching lower bounds are stored in \texttt{scripts/javaheri\_cyclic\_arrangement\_inequality/sos\_certificates.json} and checked across every monomial in exact \texttt{Fraction} arithmetic by \texttt{verify.py}:
+
+\smallskip\noindent
+\textbf{(1) $N(1, 2) = 6$.} Let $m_2(x) \in \R^{21}$ list the degree-$2$ monomials in $x_1, \dots, x_6$, and let $U \in \Z^{21 \times 18}$ be an integer basis for $V_{18} := \{q \in \R[x]_2 : q(\mathbf{1}) = 0,\ \nabla q(\mathbf{1}) \perp W_{k=1}\}$, where $W_{k=1} = \operatorname{span}\{(2,1,-1,-2,-1,1), (0,1,1,0,-1,-1)\}$. The explicit matrix $H_{1,2} \in \Q^{18 \times 18}$ satisfies
+\[
+\left(\sum_{i=1}^6 x_i^2\right)^2 - \left(\sum_{i=1}^6 x_i\right)\left(\sum_{i=1}^6 x_i x_{i+1}^2\right) = m_2(x)^T U H_{1,2} U^T m_2(x)
+\]
+identically across all $126$ degree-$4$ monomials, with $H_{1,2} = L D L^T$ and all $18$ rational pivots strictly positive. Since $(x_i - x_j)^2 \in V_{18}$ for all $i, j$, equality forces $x_1 = \dots = x_6$.
+
+\smallskip\noindent
+\textbf{(2) $N(1, 3) = 4$.} Substituting $x_i = y_i^2$ ($y_i \ge 0$, indices mod $4$), let $U_0 \in \Z^{56 \times 55}$ and $U_1 \in \Z^{35 \times 34}$ be bases for degree-$5$ and degree-$4$ forms in $y_0, \dots, y_3$ vanishing at $\mathbf{1}$. Explicit positive-definite matrices $H_0 \in \Q^{55 \times 55}$ and $H_1, H_2 \in \Q^{34 \times 34}$ (each with strictly positive rational $LDL^T$ pivots) satisfy
+\[
+\left(\sum_{i=0}^3 y_i^5\right)^2 - \left(\sum_{i=0}^3 y_i^2\right)\left(\sum_{i=0}^3 y_i^2 y_{i+1}^6\right)
+= S_0(y) + \sum_{s=0}^3 y_s y_{s+1} S_{\mathrm{adj}}(\sigma^s y) + \sum_{s=0}^1 y_s y_{s+2} S_{\mathrm{opp}}(\sigma^s y)
+\]
+across all $286$ degree-$10$ monomials, where $S_0 = m_5^T U_0 H_0 U_0^T m_5$, $S_{\mathrm{adj}} = m_4^T U_1 H_1 U_1^T m_4$, $S_{\mathrm{opp}} = m_4^T U_1 H_2 U_1^T m_4$, and $\sigma$ is the cyclic shift. Since $H_0 \succ 0$ and $y_i^5 - y_j^5$ lies in the span of $U_0$, equality holds only when $y_0 = \dots = y_3$.
+
+\smallskip\noindent
+\textbf{(3) $N(2, 2) = 5$.} Applying the $n = 5$ cyclic DFT spectral bound (Lemma~5.1 of~\cite{Javaheri2026}) to $z_i = x_i^2$ with $\kappa := \cos(2\pi/5) = (\sqrt{5}-1)/4 < 1/3 =: \kappa_0$ (as $45 < 49$) yields
+\[
+\sum_{i=0}^4 x_i^2 x_{i+1}^2 \le \frac{1}{3} \sum_{i=0}^4 x_i^4 + \frac{2}{15} \left(\sum_{i=0}^4 x_i^2\right)^2,
+\]
+with strict inequality unless $x_0 = \dots = x_4$. Substituting $x_i = y_i^2$ ($y_i \ge 0$), let $U_0 \in \Z^{126 \times 125}$ and $U_1 \in \Z^{70 \times 69}$ be the integer bases for degree-$5$ and degree-$4$ forms in $y_0, \dots, y_4$ vanishing at $\mathbf{1}$; an $S_5$-symmetric matrix $H_0 \in \Q^{125 \times 125}$ and $S_2 \times S_3$-symmetric matrix $H_1 \in \Q^{69 \times 69}$ (both with strictly positive rational $LDL^T$ pivots) verify
+\[
+15\left(\sum_{i=0}^4 y_i^5\right)^2 - \left(\sum_{i=0}^4 y_i^2\right)\left(5\sum_{i=0}^4 y_i^8 + 2\left(\sum_{i=0}^4 y_i^4\right)^2\right)
+= m_5(y)^T U_0 H_0 U_0^T m_5(y) + \sum_{0 \le i < j < 5} y_i y_j\, m_4^{(ij)}(y)^T U_1 H_1 U_1^T m_4^{(ij)}(y)
+\]
+identically across all $1001$ degree-$10$ monomials. Positivity of $H_0, H_1$ and strictness of the spectral step yield $N(2, 2) = 5$ with equality iff constant.
+\end{proof}
+
+\section{Lean 4 Formalization and Verification}
+
+The module \texttt{SolvedConjectures/JavaheriCyclicIneq.lean} formalizes in Lean~4 (\texttt{v4.33.1}) all four disproof witnesses (\texttt{conjecture1\_false\_boundary\_1\_6\_n3}, \texttt{conjecture1\_false\_strict\_interior\_2\_9\_n3}, \texttt{conjecture1\_false\_boundary\_1\_4\_n4}, \texttt{conjecture1\_false\_symmetric\_quarter\_n4}), the three $N^* + 1$ counterexamples (\texttt{counterexample\_1\_2\_n7}, \texttt{counterexample\_1\_3\_n5}, \texttt{counterexample\_2\_2\_n6}), and the global $n = 6$ polynomial theorem \texttt{ineq\_1\_2\_n6} (and \texttt{ineq\_1\_2\_n6\_rpow}), compiling cleanly with \texttt{-DwarningAsError=true} and relying solely on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{thebibliography}{9}
+\bibitem{Javaheri2026}
+M.~Javaheri, \emph{A new arrangement inequality (revised and extended version)}, preprint, \href{https://arxiv.org/abs/2610.33653}{arXiv:2610.33653}, Oct.~2026.
+\end{thebibliography}
+
+\end{document}
