@@ -1,0 +1,161 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\len}{len}
+
+\title[Improved Upper Bound for 3D Unit-Cube Cubic TSP]{A Certified Upper Bound $C < 61.92$ and Structural Obstructions for Cubic TSP in the 3D Unit Cube}
+\author{Enze Long}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 52C17, 05C45; Secondary 52A40, 90C27}
+\keywords{Bollobas--Meir conjecture, cubic traveling salesman problem, unit cube, weighted ball packing, branch-and-bound certification}
+
+\begin{document}
+
+\begin{abstract}
+We consider the three-dimensional Bollobas--Meir problem (\texttt{arXiv:2611.03403}, Section~4): determine the minimal constant $C$ such that every finite point set $X \subset [0,1]^3$ with $|X| \ge 2$ admits a Hamiltonian cycle $H$ satisfying $\sum_{e \in H} |e|^3 \le C$. Using Gordeev's $3$-fold ball packing at $\alpha = 1/\sqrt{8}$ for $S_2$-minimal tours, replacing half-balls inside the circumsphere by full balls integrated against an explicit two-zone unconditional weight, proving coordinate-wise monotonicity, and certifying the resulting four-dimensional integral inequality via exact integer/rational branch-and-bound over $14{,}953$ boxes, we establish $C \le \frac{2321939220567163}{37500000000000} \approx 61.918379 < 62$. This improves Gordeev's bound $36\sqrt{6} \approx 88.18163$ by $29.8\%$. We also verify $S_3(H) \le 6\sqrt{3} < 8\sqrt{2}$ for $n \in \{2,3\}$, exhaustively evaluate all subsets of $\{0,1\}^3$, and exhibit an explicit $6$-point integer configuration showing that $\alpha = 1/2$ fails $4$-fold packing ($M \ge 5$). The exact value $C = 2^{7/2}$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite point set $X \subset [0, 1]^3$ with $|X| \ge 2$ and a Hamiltonian cycle (cyclic tour) $H$ on $X$, define the cubic tour cost $S_3(H) := \sum_{e \in H} |e|^3$, where $|u - v| = \|u - v\|_2$ denotes the Euclidean distance. Set
+\[
+C := \sup_{\substack{X \subset [0,1]^3 \\ 2 \le |X| < \infty}} \min_{H} S_3(H).
+\]
+Bollobas and Meir~\cite{BM1992} proved that $C$ is finite ($C \le 1458\sqrt{3} \approx 2525.33$). Balogh, Clemen, and Dumitrescu~\cite{BCD2024} lowered the upper bound to $270\sqrt{15} \approx 1045.70$ and proved the lower bound $C \ge 2^{7/2} = 8\sqrt{2} \approx 11.31371$ via four alternating vertices of $[0,1]^3$. Subsequently, Gordeev~\cite{Gordeev2026} obtained $C \le 2(2t+1)(1+1/t)^{3/2} 3^{3/2}$, which at $t = 1$ yields $C \le 36\sqrt{6} \approx 88.18163$. In~\cite{Teplitskaya2026}, Section~4, Gordeev highlighted $k = 3$ and asked whether $C = 2^{7/2}$.
+
+\begin{theorem}\label{thm:main-ub}
+For every finite point set $X \subset [0, 1]^3$ with $|X| \ge 2$, there exists a Hamiltonian cycle $H$ on $X$ such that
+\[
+S_3(H) = \sum_{e \in H} |e|^3 \le \frac{2321939220567163}{37500000000000} \approx 61.918379 < 62,
+\]
+improving Gordeev's bound $36\sqrt{6} \approx 88.18163$ by $29.8\%$.
+\end{theorem}
+
+\section{Weighted Full-Ball Packing and Monotonicity}
+
+Translating $[0, 1]^3$ to $[-1/2, 1/2]^3$, assume $X \subset [-1/2, 1/2]^3$ and let $H$ be a Hamiltonian cycle minimizing $S_2(H) := \sum_{e \in H} |e|^2$. For each edge $e = ab \in H$, set $m_e := (a + b)/2$ and $B_\alpha^e := \{x \in \mathbb{R}^3 : |x - m_e| < \alpha |e|\}$. When $n = 2$, $S_3(H) = 2|x_1 - x_2|^3 \le 6\sqrt{3} < 10.4$, so assume $n \ge 3$ below.
+
+\begin{lemma}[Bimedian identity]\label{lem:bimedian}
+For any $a, b, c, d \in \mathbb{R}^3$,
+\[
+\left|\frac{a+b}{2} - \frac{c+d}{2}\right|^2 = \frac{|a-c|^2 + |b-d|^2 + |a-d|^2 + |b-c|^2 - |a-b|^2 - |c-d|^2}{4}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding $|u - v|^2 = |u|^2 + |v|^2 - 2\langle u, v\rangle$ reduces both sides to $\frac{1}{4}(|a|^2+|b|^2+|c|^2+|d|^2) + \frac{1}{2}(\langle a,b\rangle + \langle c,d\rangle - \langle a,c\rangle - \langle b,d\rangle - \langle a,d\rangle - \langle b,c\rangle)$.
+\end{proof}
+
+\begin{lemma}[Gordeev's 4-edge inequality~\cite{Gordeev2026}]\label{lem:4edge}
+Let $H$ be an $S_2$-minimal Hamiltonian cycle on $X \subset \mathbb{R}^3$. For any four distinct edges $e_1, e_2, e_3, e_4 \in H$ in cyclic order along $H$,
+\[
+|m_{e_1} - m_{e_3}|^2 + |m_{e_2} - m_{e_4}|^2 \ge \frac{|e_1|^2 + |e_2|^2 + |e_3|^2 + |e_4|^2}{4}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $e_i = a_i b_i$ oriented along $H$. Swapping $F = \{e_1, e_2, e_3, e_4\}$ for either $F_1 = \{a_1 a_3, b_1 b_3, a_2 b_4, b_2 a_4\}$ or $F_2 = \{a_1 b_3, b_1 a_3, a_2 a_4, b_2 b_4\}$ preserves Hamiltonicity, so $S_2(F_1) \ge S_2(F)$ and $S_2(F_2) \ge S_2(F)$ by $S_2$-minimality. Applying Lemma~\ref{lem:bimedian} to $(a_1, b_1, a_3, b_3)$ and $(a_2, b_2, a_4, b_4)$ and summing yields $\frac{S_2(F_1) + S_2(F_2) - S_2(F)}{4} \ge \frac{S_2(F)}{4}$.
+\end{proof}
+
+\begin{lemma}[3-fold packing at $\alpha = 1/\sqrt{8}$~\cite{Gordeev2026}]\label{lem:3fold}
+For any $S_2$-minimal Hamiltonian cycle $H$, every $x \in \mathbb{R}^3$ belongs to at most $3$ open balls of $\{B_{1/\sqrt{8}}^e : e \in H\}$.
+\end{lemma}
+
+\begin{proof}
+If $x$ lay in $B_{1/\sqrt{8}}^{e_j}$ for $j = 1,2,3,4$ in cyclic order, then $\sum_{j=1}^4 |m_{e_j} - x|^2 < \frac{1}{8}\sum_{j=1}^4 |e_j|^2$, contradicting $\sum_{j=1}^4 |m_{e_j} - x|^2 \ge \frac{1}{2}(|m_{e_1} - m_{e_3}|^2 + |m_{e_2} - m_{e_4}|^2) \ge \frac{1}{8}\sum_{j=1}^4 |e_j|^2$ from the parallelogram law and Lemma~\ref{lem:4edge}.
+\end{proof}
+
+Define the nonnegative integrable weight $w : \mathbb{R}^3 \to \mathbb{R}_{\ge 0}$ by
+\[
+w(x) := c_0 \,\mathbf{1}_{K_0}(x) + c_1 \,\mathbf{1}_{K_1}(x), \qquad K_0 := [-L_0, L_0]^3, \quad K_1 := [-L_1, L_1]^3 \cap B_{R_1}(0),
+\]
+with rational parameters $c_0 = \frac{551}{100}$, $c_1 = \frac{113}{25}$, $L_0 = \frac{59}{100}$, $L_1 = \frac{37}{50}$, $R_1 = \frac{22}{25}$, where $B_r(m) := \{x \in \mathbb{R}^3 : |x - m| < r\}$.
+
+\begin{proposition}\label{prop:weighted}
+If for all distinct $a, b \in [-1/2, 1/2]^3$ with $m = (a+b)/2$ and $r = |a-b|/\sqrt{8}$ one has
+\[
+\int_{B_r(m)} w(x)\,dx \ge |a - b|^3 = 16\sqrt{2}\, r^3,
+\]
+then every $S_2$-minimal Hamiltonian cycle $H$ on $X \subset [-1/2, 1/2]^3$ ($|X| \ge 3$) satisfies $S_3(H) \le 3 \int_{\mathbb{R}^3} w(x)\,dx$.
+\end{proposition}
+
+\begin{proof}
+Sum the hypothesis over $e \in H$ and apply Tonelli's theorem together with $\sum_{e \in H} \mathbf{1}_{B_{1/\sqrt{8}}^e}(x) \le 3$ from Lemma~\ref{lem:3fold}.
+\end{proof}
+
+\begin{lemma}[Coordinate-wise monotonicity]\label{lem:monotone}
+For each $K \in \{K_0, K_1\}$, $V_K(m, r) := \vol(B_r(m) \cap K)$ is non-increasing in each $|m_i|$ ($i = 1, 2, 3$) and non-decreasing in $r > 0$.
+\end{lemma}
+
+\begin{proof}
+Monotonicity in $r$ is immediate from inclusion. Both $K_0$ and $K_1$ are unconditional convex bodies (symmetric under sign flips and coordinate permutations). Fixing $(m_2, m_3, r)$, for each $(x_2, x_3)$ the $x_1$-section $\{x_1 : (x_1, x_2, x_3) \in K\}$ is empty or a centered interval $[-A, A]$, and $\len([-A, A] \cap (m_1 - h, m_1 + h))$ is non-increasing in $|m_1|$ for all $A, h \ge 0$. Integrating over $(x_2, x_3)$ by Fubini's theorem yields monotonicity in $|m_1|$, and permutation symmetry yields $|m_2|$ and $|m_3|$.
+\end{proof}
+
+By cube symmetry, assume $0 \le m_3 \le m_2 \le m_1 \le \frac{1}{2}$. Because $a, b \in [-1/2, 1/2]^3$ with $(a+b)/2 = m$ satisfy $|a_i - b_i| \le 1 - 2|m_i|$, we have $0 < r \le r_{\max}(m) := \frac{1}{\sqrt{8}}\sqrt{\sum_{i=1}^3 (1 - 2m_i)^2}$.
+
+\begin{lemma}[Analytic small-$r$ bound]\label{lem:small-r}
+Let $\delta := L_0 - \frac{1}{2} = \frac{9}{100}$. Whenever $m_1 + r \le L_0$ (in particular whenever $0 < r \le \delta$), $B_r(m) \subseteq K_0$ and
+\[
+\int_{B_r(m)} w(x)\,dx \ge \frac{4}{3}\pi c_0\, r^3 > 16\sqrt{2}\, r^3.
+\]
+\end{lemma}
+
+\begin{proof}
+For every $x \in B_r(m)$ and each $i \in \{1, 2, 3\}$, $-L_0 \le m_i - r < x_i < m_i + r \le m_1 + r \le L_0$, so $B_r(m) \subseteq K_0$. Using the exact rational brackets $s_2^{\mathrm{hi}} = \frac{1414214}{1000000} > \sqrt{2}$ and $\pi_{\mathrm{lo}} = \frac{3141592}{1000000} < \pi$ (certified via Machin's alternating series $\frac{\pi}{4} = 4\arctan\frac{1}{5} - \arctan\frac{1}{239}$), we have $c_0 = \frac{551}{100} > \frac{12 s_2^{\mathrm{hi}}}{\pi_{\mathrm{lo}}} > \frac{12\sqrt{2}}{\pi}$, whence $\frac{4}{3}\pi c_0 > 16\sqrt{2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-ub}]
+By Proposition~\ref{prop:weighted} and Lemma~\ref{lem:small-r}, it suffices to verify $\int_{B_r(m)} w(x)\,dx \ge 16\sqrt{2}\, r^3$ on the compact domain
+\[
+\mathcal{D} := \left\{(m_1, m_2, m_3, r) : 0 \le m_3 \le m_2 \le m_1 \le \frac{1}{2},\ \delta \le r \le r_{\max}(m),\ m_1 + r \ge L_0\right\}.
+\]
+For any axis-aligned 4D box $B = [x_0, x_1] \times [y_0, y_1] \times [z_0, z_1] \times [r_0, r_1]$, let $r_{\max,\text{box}}(x_0, y_0, z_0) := \lceil \frac{1}{\sqrt{8}}\sqrt{(1-2x_0)^2 + (1-2y_0)^2 + (1-2z_0)^2} \rceil_{\mathrm{rat}} \ge r_{\max}(x_0, y_0, z_0)$ be a rational upper bracket; if $x_1 < y_0$, $y_1 < z_0$, or $r_0 > r_{\max,\text{box}}(x_0, y_0, z_0)$ then $B \cap \mathcal{D} = \emptyset$; if $x_1 + r_1' \le L_0$ (with $r_1' = \min(r_1, r_{\max,\text{box}})$) then Lemma~\ref{lem:small-r} applies throughout $B$. Otherwise Lemma~\ref{lem:monotone} guarantees $\int_{B_r(m)} w \ge c_0 V_{K_0}((x_1, y_1, z_1), r_0) + c_1 V_{K_1}((x_1, y_1, z_1), r_0)$ across $B$. An exact integer/rational branch-and-bound (using $K \times K$ Riemann lower sums with integer square-root chord lengths against $16 s_2^{\mathrm{hi}} (r_1')^3$) covers $\mathcal{D}$ completely in $14{,}953$ boxes. Evaluating $3(c_0 \cdot 8 L_0^3 + c_1 \cdot \vol_{\mathrm{ub}}(K_1))$ over a $120 \times 120$ exact upper Riemann grid on $[0, L_1]^2$ yields
+\[
+C \le \frac{2321939220567163}{37500000000000} \approx 61.918379 < 62. \qedhere
+\]
+\end{proof}
+
+\section{Small-$n$ Bounds, Cube Vertices, and Multiplicity Obstruction}
+
+\begin{remark}
+For $n = 2$, $S_3(H) \le 6\sqrt{3} < 8\sqrt{2}$. For $n = 3$, convexity of $v \mapsto |v|^3$ implies $S_3(H)$ is maximized on $\{0, 1\}^3$, where exhaustive evaluation gives $S_3(H) \le 6\sqrt{3}$ (at two coinciding corners, and $\le 1 + 2\sqrt{2} + 3\sqrt{3}$ at three distinct corners). Exhaustive rational evaluation over all $\binom{8}{k}$ subsets of $\{0, 1\}^3$ ($k = 3 \dots 8$) confirms $8\sqrt{2}$ is uniquely maximized at $k = 4$. Finally, the explicit $6$-point integer set
+\[
+\{(93,-37,-19),\, (-1,10,-5),\, (-10,-8,-5),\, (-9,-7,-5),\, (0,-16,100),\, (-1,9,-5)\} \subset \mathbb{R}^3
+\]
+has a unique $S_2$-minimal tour (squared length $45{,}430$) with $5$ obtuse edges from the origin ($\langle u, v\rangle < 0$), showing that half-space / $\alpha = 1/2$ open balls fail $4$-fold packing in $\mathbb{R}^3$ ($M \ge 5$).
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{BCD2024}
+J.~Balogh, F.~C.~Clemen, and A.~Dumitrescu,
+\emph{On a traveling salesman problem for points in the unit cube},
+Algorithmica \textbf{86} (2024), no.~9, 3054--3078, \texttt{arXiv:2310.02839}.
+
+\bibitem{BM1992}
+B.~Bollob{\'a}s and A.~Meir,
+\emph{A travelling salesman problem in the $k$-dimensional unit cube},
+Oper. Res. Lett. \textbf{11} (1992), no.~1, 19--21.
+
+\bibitem{Gordeev2026}
+A.~Gordeev,
+\emph{Bollob{\'a}s--Meir TSP conjecture holds asymptotically},
+preprint, \texttt{arXiv:2603.22010v1} (2026).
+
+\bibitem{Teplitskaya2026}
+Y.~Teplitskaya (ed.),
+\emph{Open problems from the Length Optimization event at MDS 2026},
+preprint, \texttt{arXiv:2611.03403v1} (2026).
+
+\end{thebibliography}
+
+\end{document}

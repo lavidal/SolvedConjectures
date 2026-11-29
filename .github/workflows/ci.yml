@@ -50,6 +50,14 @@ jobs:
         run: |
           python -B scripts/zombie_damage_chordal_bound/verify.py
           PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/zombie_damage_chordal_bound/test_verify.py -v
+      - name: Verify Bollobas-Meir-Gordeev 3D cubic TSP bound scripts
+        run: |
+          python -B scripts/bollobas_meir_gordeev_3d_cube_cubic_tour/verify.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/bollobas_meir_gordeev_3d_cube_cubic_tour/test_verify.py -v
+      - name: Verify Defant stack-sorting fiber real stability scripts
+        run: |
+          python -B scripts/defant_stack_sorting_fiber_real_rootedness/verify.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/defant_stack_sorting_fiber_real_rootedness/test_verify.py -v
 
   build-papers:
     runs-on: ubuntu-latest
@@ -103,6 +111,18 @@ jobs:
           working_directory: papers/zombie-damage-chordal-bound
           root_file: paper.tex
           args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Compile bollobas-meir-gordeev-3d-cube-cubic-tour paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/bollobas-meir-gordeev-3d-cube-cubic-tour
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Compile defant-stack-sorting-fiber-real-rootedness paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/defant-stack-sorting-fiber-real-rootedness
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
       - name: Upload compiled PDFs
         uses: actions/upload-artifact@v4
         with:
@@ -116,3 +136,5 @@ jobs:
             papers/sun-2606-18234-zero-sum/paper.pdf
             papers/brazitikos-pandis-real-exponent-exponential-moment/paper.pdf
             papers/zombie-damage-chordal-bound/paper.pdf
+            papers/bollobas-meir-gordeev-3d-cube-cubic-tour/paper.pdf
+            papers/defant-stack-sorting-fiber-real-rootedness/paper.pdf

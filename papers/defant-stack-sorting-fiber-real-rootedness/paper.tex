@@ -1,0 +1,143 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Des}{Des}
+\DeclareMathOperator{\des}{des}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title[Stack-Sorting Fibers: Real-Stability Counterexample and $r=2$ Real-Rootedness]{Refutation of Universal Real Stability in Stack-Sorting Fibers and Real-Rootedness for $r=2$ Binary Nestohedra}
+\author{Enze Long}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 05A05, 26C10; Secondary 05B35, 33C45}
+\keywords{Stack-sorting map, descent polynomial, real-rootedness, real-stable polynomials, laminar matroids, Jacobi polynomials}
+
+\begin{document}
+
+\begin{abstract}
+We investigate the open problems in Section~9 of Defant (\texttt{arXiv:2611.13479}) on stack-sorting fibers $s^{-1}(\pi)$. First, we answer the universal real-stability question (Question~9.2) negatively: for $\pi = 2\,1\,4\,5\,6\,3\,7\,8\,9\,10\,11 \in S_{11}$ ($|s^{-1}(\pi)| = 5231$), a positive-real specialization of the basis generating polynomial of the laminar matroid $\mathsf{M}_{\mathcal{F}_\pi, \Des(\pi)}$ produces $2310z^4 + 2200z^3 + 660z^2 + 60z + 1$, which has two nonreal roots, showing that multivariate real stability fails in general. Second, we prove all-negative real-rootedness (and hence log-concavity of the peak-matching polynomial) for infinite families of $r=2$ binary nestohedra sums $S_{p,q,d}(z)$ via Jacobi differential-raising identities, Rolle's theorem, Markov partial fractions, and Turan-type interlacing. Third, we establish an exact Legendre-derivative formula for path open-recurrence coefficients and prove $1$-step real-rootedness preservation under the open-tree rooting operator $R(P)_k = P_{k-1} + P_k + z P_{k+1}$. Conjectures~9.1 and~9.3 remain open in general.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Preliminaries}
+
+Let $s$ denote West's deterministic stack-sorting map ($s(\varnothing) = \varnothing$, $s(L m R) = s(L)s(R)m$ for $m = \max(LmR)$). For $\pi \in S_n$ with nonempty fiber $s^{-1}(\pi)$, Defant~\cite{Defant2026} expresses the descent generating polynomial $D_\pi(x) = \sum_{\sigma \in s^{-1}(\pi)} x^{\des(\sigma)}$ via the peak-matching polynomial $\Gamma_\pi(z)$:
+\[
+D_\pi(x) = (1+x)^{n-1}\Gamma_\pi\!\left(\frac{x}{(1+x)^2}\right).
+\]
+Hence $D_\pi(x)$ is real-rooted if and only if $\Gamma_\pi(z)$ has all roots in $(-\infty, 0)$. In~\cite{Defant2026}, $\Gamma_\pi(z)$ is realized as a specialization of the basis generating polynomial $Z_{\mathcal{F}_\pi, \Des(\pi)}(\mathbf{x}, \mathbf{y}) = B_{\mathsf{M}_{\mathcal{F}_\pi, \Des(\pi)}}(\mathbf{x}, \mathbf{y})$ of a laminar matroid attached to the adoptable plane forest $\mathcal{F}_\pi$, and satisfies the open-tree recurrence $P_{\mathcal{F}, L}(z, t) = \sum_{k \ge 0} P_k(z) t^k$ generated from $P_{L^*} = t$, $P_L = 1+t$, disjoint products, and the rooting operator
+\[
+R(P)_k(z) = P_{k-1}(z) + P_k(z) + z P_{k+1}(z) \qquad (P_{-1} = 0).
+\]
+Equivalently, in binary nestohedron coordinates with $M_m(z) = \sum_{j=0}^{\lfloor m/2 \rfloor} \frac{1}{j+1}\binom{2j}{j}\binom{m}{2j} z^j$, every $r = 2$ binary nestohedron corresponds to a segment $(p, q, d)$ ($p, q, d \ge 0$) with $\Gamma_\pi(z) = z S_{p,q,d}(z)$, where
+\[
+S_{p, q, d}(z) := \sum_{i=0}^d M_{p+i}(z) M_{q+d-i}(z).
+\]
+Section~9 of~\cite{Defant2026} conjectures that $D_\pi(x)$ is always real-rooted (Conjecture~9.1) and $\Gamma_\pi(z)$ is always log-concave (Conjecture~9.3), and asks (Question~9.2) for which $\pi$ the polynomial $B_{\mathsf{M}_{\mathcal{F}_\pi, \Des(\pi)}}(\mathbf{x}, \mathbf{y})$ is real-stable.
+
+\section{Refutation of Universal Real Stability in Question 9.2}
+
+\begin{theorem}\label{thm:q92}
+There exists $\pi = 2\,1\,4\,5\,6\,3\,7\,8\,9\,10\,11 \in S_{11}$ with nonempty stack-sorting fiber ($|s^{-1}(\pi)| = 5231$) such that $B_{\mathsf{M}_{\mathcal{F}_\pi, \Des(\pi)}}(\mathbf{x}, \mathbf{y}) = Z_{\mathcal{F}_\pi, \Des(\pi)}(\mathbf{x}, \mathbf{y})$ is not real-stable.
+\end{theorem}
+
+\begin{proof}
+For $\sigma = 2\,4\,1\,5\,6\,7\,3\,8\,9\,10\,11 \in S_{11}$, West's recursion yields $s(2\,4\,1\,5\,6) = 2\,1\,4\,5\,6$, $s(3) = 3$, and thus $s(\sigma) = 2\,1\,4\,5\,6\,3\,7\,8\,9\,10\,11 = \pi$, so $s^{-1}(\pi) \ne \emptyset$. Here $\Des(\pi) = \{1, 5\}$ ($1$-indexed), corresponding to $\{0, 4\}$ in $0$-indexed postorder on $[0, 9]$. Checking the strong-adoptability edges~\cite{Defant2026} produces the $10$-vertex rooted plane tree with marked leaves $\{0, 4\}$, left branch $0 \to 1 \to 2 \to 3$, right branch $4 \to 5$, $\operatorname{children}(6) = [3, 5]$, and stem $6 \to 7 \to 8 \to 9$.
+
+Because real stability is closed under variable identification and positive real substitutions, specialize $x_v = y_v = z$ on $v \in \{1, 2, 3\}$ ($0$-indexed) and $x_v = y_v = 1$ on $v \in \{5, 6, 7, 8, 9\}$. The open-tree recurrence gives $P^{(3)}(z, t) = t^4 + 6zt^3 + 15z^2 t^2 + 20z^3 t + 14z^4$ at vertex~$3$ and $P^{(5)}(t) = (1+t)^2$ at vertex~$5$; applying $R$ four times at $(1, 1)$ to $P^{(3)} P^{(5)}$ produces the constant term
+\[
+Q(z) = 2310 z^4 + 2200 z^3 + 660 z^2 + 60 z + 1.
+\]
+The exact primitive integer Sturm sequence of $Q(z)$ certifies exactly $2$ distinct real roots across squarefree degree $4$, so $Q(z)$ has a complex conjugate pair of roots. Hence $Z_{\mathcal{F}_\pi, \Des(\pi)}(\mathbf{x}, \mathbf{y})$ is not real-stable.
+\end{proof}
+
+\begin{remark}
+At $n = 12$, $\pi' = 2\,1\,3\,5\,4\,6\,7\,8\,9\,10\,11\,12 \in S_{12}$ (preimage $\sigma' = 2\,3\,1\,5\,6\,4\,7\,8\,9\,10\,11\,12$) specializes to $8008z^3 + 9828z^2 + 3640z + 350 = 14(572z^3 + 702z^2 + 260z + 25)$, whose primitive cubic factor $572z^3 + 702z^2 + 260z + 25$ has discriminant $-35760400 < 0$. Moreover, for general plane trees, the coefficient $P_1(\mathbf{x}, \mathbf{y})$ already fails real stability at $9$ vertices via $z^3(27z^3 + 300z^2 + 825z + 680)$.
+\end{remark}
+
+\section{Jacobi Real-Rootedness for $r=2$ Binary Nestohedra}
+
+Set $t = (1 - 4z)^{-1/2}$ (so $z = \frac{t^2-1}{4t^2}$ maps $(-\infty, 0)$ bijectively onto $t^2 \in (0, 1)$), and define
+\[
+R_m(t) := t^m M_m\!\left(\frac{t^2 - 1}{4 t^2}\right) = \frac{1}{m+1} P_m^{(1, 1)}(t), \qquad G_{p, q, d}(t) := \sum_{i=0}^d R_{p+i}(t) R_{q+d-i}(t),
+\]
+where $P_m^{(\alpha, \beta)}$ denotes the Jacobi polynomial. Whenever $d \ge 1$ (or $d=0$ with not both $p, q$ odd), $G_{p, q, d}(t) = t^{p+q+d} S_{p,q,d}(z)$ has degree $p+q+d$, $G_{p,q,d}(\pm 1) \ne 0$, and $p+q+d$ roots in $(-1, 1)$ (with $t = 0$ at most simple) pair to give all $\lfloor (p+q+d)/2 \rfloor$ negative real roots of $S_{p, q, d}(z)$.
+
+\begin{lemma}\label{lem:jacobi}
+For every integer $d \ge 0$:
+\begin{enumerate}
+\item $G_{0, 0, d}(t) = \frac{2}{d+2} P_d^{(2, 2)}(t)$.
+\item $G_{0, 0, d+1}(t) = \frac{d+2}{d+1} t G_{0, 0, d}(t) - \frac{d+2}{(d+1)(d+5)} (1 - t^2) G'_{0, 0, d}(t)$.
+\item $R_{d+1}(t) = \frac{1}{d+1} t G_{0, 0, d}(t) - \frac{1}{4(d+1)} (1 - t^2) G'_{0, 0, d}(t)$.
+\item $G_{1, 0, d}(t) = t G_{0, 0, d}(t) - \frac{3}{4(d+5)} (1 - t^2) G'_{0, 0, d}(t)$.
+\item $G_{1, 1, d}(t) = \left(t^2 - \frac{d}{2(d+6)}(1-t^2)\right) G_{0, 0, d}(t) - \frac{3(d+4)}{2(d+5)(d+6)} t(1-t^2) G'_{0, 0, d}(t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows from the one-row Jacobi formula in~\cite{Defant2026}, Section~8.2, under $t = (1+x)/(1-x)$. Eliminating $P_{d-1}^{(2,2)}$ between DLMF~\cite{DLMF} 18.9.17 and 18.9.2 at $\alpha=\beta=2$ gives~(2) (with $d=0$ immediate). Substituting $\frac{d}{dt} P_{d+1}^{(1,1)}(t) = \frac{d+4}{2} P_d^{(2,2)}(t)$ into the Jacobi $(1,1)$ ODE gives~(3). Subtracting~(3) from~(2) yields~(4), and substituting~(2) twice and~(3) into $G_{1,1,d} = G_{0,0,d+2} - 2R_{d+2}$ via the Jacobi $(2,2)$ ODE yields~(5).
+\end{proof}
+
+\begin{theorem}\label{thm:r2}
+The polynomial $S_{p, q, d}(z)$ has all roots strictly negative and real in each of the following cases:
+\begin{enumerate}
+\item $(p, q) = (0, 0)$ for all $d \ge 0$;
+\item $(p, q) \in \{(1, 0), (0, 1)\}$ for all $d \ge 0$;
+\item $(p, q) = (1, 1)$ for all $d \ge 0$;
+\item $(p, q) \in \{(d+1, 0), (0, d+1)\}$ for all $d \ge 0$;
+\item $d = 0$ for all $p, q \ge 0$;
+\item $d = 1$ for all $p, q \ge 0$;
+\item $d = 2$ and $p = q$ for all $p \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Immediate from $G_{0,0,d} = \frac{2}{d+2} P_d^{(2,2)}$.
+(2) By Lemma~\ref{lem:jacobi}(4), $G_{1,0,d}(t) = -\frac{3}{4(d+5)}(1-t^2)^{1-\alpha_d}\frac{d}{dt}[(1-t^2)^{\alpha_d} G_{0,0,d}(t)]$ with $\alpha_d = \frac{2(d+5)}{3} > 0$; Rolle's theorem yields $d+1$ simple roots in $(-1, 1)$.
+(3) Base cases $S_{1,1,0} = 1$ and $S_{1,1,1}(z) = 2(1+z)$ are clear. For $d \ge 2$, let $0 < r_1 < \dots < r_m < 1$ ($m = \lfloor d/2 \rfloor$) be the positive simple roots of $G_d := G_{0,0,d}$. By Lemma~\ref{lem:jacobi}(5), $G_{1,1,d}(r_j)$ alternates sign $(-1)^{m-j+1}$ across $r_1, \dots, r_m$, while $G_{1,1,d}(1) = d+1 > 0$. If $d = 2m$ is even, $\sgn(G_{1,1,d}(0)) = (-1)^{m+1}$ opposes $\sgn(G_{1,1,d}(r_1))$, giving $m+1$ roots in $(0,1)$ and $2m+2$ in $(-1,1)$ by symmetry. If $d = 2m+1$ is odd, $G_{1,1,d}(0) = 0$ and $\sgn(G'_{1,1,d}(0)) = (-1)^{m+1} = -\sgn(G_{1,1,d}(r_1))$, giving $m+1$ roots in $(0,1)$, $m+1$ in $(-1,0)$, and a simple root at $0$.
+(4) Follows from $G_{0,0,2d+1} = 2 G_{d+1, 0, d}$.
+(5) $S_{p,q,0}(z) = M_p(z) M_q(z)$.
+(6) Because $R_m, R_{m+1}$ are consecutive orthogonal polynomials, Markov's theorem writes $R_m/R_{m+1} = \sum_{j=1}^{m+1} w_{m,j}/(t - \xi_{m+1,j})$ with $w_{m,j} > 0$ and $\xi_{m+1,j} \in (-1, 1)$. Factoring out $g = \gcd(R_{p+1}, R_{q+1})$ (degree $c$) from $G_{p,q,1} = R_p R_{q+1} + R_{p+1} R_q$ leaves $f(t) = \frac{R_p}{R_{p+1}} + \frac{R_q}{R_{q+1}}$ with $p+q+2-c$ simple poles in $(-1,1)$ and positive residues, forcing $p+q+1-c$ zeros between consecutive poles plus $c$ zeros of $g$.
+(7) Write $m = p+1 \ge 1$, so $G_{p,p,2} = 2R_{m-1}R_{m+1} + R_m^2$ satisfies $G_{p,p,2}(\pm 1) = 3 > 0$. By the Jacobi $(1,1)$ recurrence $(m+3)R_{m+1} = (2m+3)t R_m - m R_{m-1}$, at every root $r_j$ of $R_m$ ($-1 < r_1 < \dots < r_m < 1$) we get $G_{p,p,2}(r_j) = -\frac{2m}{m+3} R_{m-1}(r_j)^2 < 0$. Between $r_j$ and $r_{j+1}$, interlacing places one root $\alpha_j$ of $R_{m-1}$ and one root $\beta_j$ of $R_{m+1}$; at $\alpha_j$ if $\alpha_j = \beta_j$, or in $(\min(\alpha_j,\beta_j), \max(\alpha_j,\beta_j))$ otherwise, $R_{m-1}R_{m+1} \ge 0$ so $G_{p,p,2} > 0$. Sign changes yield all $2m$ roots in $(-1, 1)$.
+\end{proof}
+
+\section{Path Legendre-Derivative Formula and One-Step Root Operator}
+
+\begin{theorem}\label{thm:path-leg}
+Let $P_{\operatorname{path}(p)}(z, t) = \sum_{k=0}^p B_{p, k}(z) t^k$ for the unmarked path on $p \ge 1$ vertices ($P_{\operatorname{path}(p)} = R^p(1)$). Under $z = \frac{s^2 - 1}{4s^2}$, for all $p \ge 1$ and $0 \le k \le p$,
+\[
+s^{p-k} B_{p, k}\!\left(\frac{s^2 - 1}{4s^2}\right) = \frac{p!\, 2^{k+1}(k+1)}{(p+k+2)!} P_{p+1}^{(k+1)}(s),
+\]
+where $P_{p+1}$ is the Legendre polynomial. Thus every $B_{p,k}$ has all roots in $(-\infty, 0)$ and consecutive coefficients interlace: $B_{p, k+1} \preceq B_{p, k}$.
+\end{theorem}
+
+\begin{proof}
+Set $c_{p,k} := \frac{p! 2^{k+1}(k+1)}{(p+k+2)!}$ ($c_{p,-1} := 0$). The base case $p=1$ checks $B_{1,0} = B_{1,1} = 1$. Inducting on $p$ via $B_{p+1, k}(z) = B_{p, k-1}(z) + B_{p, k}(z) + z B_{p, k+1}(z)$, the cases $k = p+1$ and $k = p$ follow directly from leading coefficients of $P_{p+2}$. For $0 \le k \le p-1$, differentiating the Legendre ODE $(1-s^2)P''_{p+1} - 2s P'_{p+1} + (p+1)(p+2)P_{p+1} = 0$ $k$ times by Leibniz's rule gives $(1-s^2)P_{p+1}^{(k+2)} = 2(k+1)s P_{p+1}^{(k+1)} - (p+1-k)(p+k+2)P_{p+1}^{(k)}$. Substituting into $s^{p+1-k} B_{p+1,k}$ simplifies the linear combination to $c_{p+1,k}(s P_{p+1}^{(k+1)} + (p+k+2)P_{p+1}^{(k)}) = c_{p+1,k} P_{p+2}^{(k+1)}(s)$ (differentiating $P'_{p+2} - s P'_{p+1} = (p+2)P_{p+1}$ $k$ times). Rolle's theorem on $P_{p+1}$ in $(-1, 1)$ gives interlacing in $s$, hence $B_{p,k+1} \preceq B_{p,k}$ in $(-\infty, 0)$.
+\end{proof}
+
+\begin{theorem}\label{thm:step-R}
+Let $P(z, t) = \sum_{k=0}^N P_k(z) t^k$ consist of nonzero nonnegative-coefficient real-rooted polynomials with all roots in $(-\infty, 0)$ and strict interlacing $P_{k+1} \preceq P_k$ ($0 \le k < N$, largest root of $P_{k+1} <$ largest root of $P_k$, $\deg P_k - \deg P_{k+1} \in \{0, 1\}$). Then every coefficient $R(P)_k(z) = P_{k-1}(z) + P_k(z) + z P_{k+1}(z)$ ($0 \le k \le N+1$, $P_{-1} = P_{N+1} = 0$) is real-rooted with all roots in $(-\infty, 0)$.
+\end{theorem}
+
+\begin{proof}
+The cases $N = 0$ and $k = N + 1$ ($R(P)_{N+1} = P_N$) hold immediately. Let $0 \le k \le N$ and $m = \deg P_k$. If $m = 0$, $\deg R(P)_k \le 1$ with nonnegative coefficients. For $m \ge 1$, let $r_1 < \dots < r_m < 0$ be the roots of $P_k$, so $\sgn(P'_k(r_j)) = (-1)^{m-j}$. By $P_k \preceq P_{k-1}$ (if $k \ge 1$) and $P_{k+1} \preceq P_k$ (if $k < N$), $\sgn(P_{k-1}(r_j)) = (-1)^{m-j+1}$ and $\sgn(r_j P_{k+1}(r_j)) = (-1)^{m-j+1}$ whenever nonzero, with at least one nonzero. Thus $R(P)_k(r_j)$ alternates signs $(-1)^{m-j+1}$, yielding $m - 1$ roots in $(r_1, r_m)$, one root in $(r_m, 0)$ since $R(P)_k(0) > 0 > R(P)_k(r_m)$, and if $\deg R(P)_k = m + 1$, one further root in $(-\infty, r_1)$ by leading sign $(-1)^{m+1}$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Defant2026}
+C.~Defant,
+\emph{Log-concavity in Narayana transforms and stack-sorting fibers},
+preprint, \texttt{arXiv:2611.13479v1} (2026).
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, \url{https://dlmf.nist.gov/18.9}.
+
+\end{thebibliography}
+
+\end{document}

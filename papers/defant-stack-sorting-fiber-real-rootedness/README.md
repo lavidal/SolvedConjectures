@@ -1,0 +1,24 @@
+# Refutation of Universal Real Stability in Question 9.2 and Partial Real-Rootedness for Stack-Sorting Fibers (`arXiv:2611.13479` Sec. 9)
+
+**Problem:** Section 9 (Conjectures 9.1 & 9.3 and Questions 9.2 & 9.4) of Colin Defant, *Log-Concavity in Narayana Transforms and Stack-Sorting Fibers*, [`arXiv:2611.13479`](https://arxiv.org/abs/2611.13479) (2026).
+
+**Status:** **Partial Result (`Question 9.2 Universal Real Stability Refuted`; new $r=2$ Jacobi/Turán real-rootedness families & path Legendre formula proved; general Conjectures 9.1 & 9.3 remain open).**
+
+- **Theorem 1 (Negative Answer to Universal Real Stability in Question 9.2):** Exhibits $\pi = 2\,1\,4\,5\,6\,3\,7\,8\,9\,10\,11 \in S_{11}$ ($|s^{-1}(\pi)| = 5231$) whose laminar matroid basis generating polynomial $Z_{\mathcal{F}_\pi, \operatorname{Des}(\pi)}(\mathbf{x}, \mathbf{y})$ specializes to $2310 z^4 + 2200 z^3 + 660 z^2 + 60 z + 1$ with exact primitive Sturm root count `2` across squarefree degree `4` (a complex conjugate pair). Thus universal multivariate real stability cannot establish Conjecture 9.1 in full generality (additional $n = 12$ cubic and $N = 9$ plane-forest $P_1$ counterexamples verified).
+- **Theorem 2 (Jacobi/Rolle/Herglotz/Turán Real-Rootedness for $r = 2$ Binary Nestohedra):** Proves exact Jacobi $(2,2)$ differential-raising identities and establishes all-negative real-rootedness of $S_{p,q,d}(z)$ (and hence log-concavity of $\Gamma_\pi(z)$) for $(p,q) \in \{(0,0), (1,0), (0,1), (1,1), (d+1,0), (0,d+1)\}$ (all $d \ge 0$), all $p, q \ge 0$ when $d \in \{0, 1\}$, and all $p = q \ge 0$ when $d = 2$.
+- **Theorem 3 (Path Legendre-Derivative Formula):** Proves the exact closed form $s^{p-k} B_{p,k}((s^2-1)/(4s^2)) = \frac{p! 2^{k+1}(k+1)}{(p+k+2)!} P_{p+1}^{(k+1)}(s)$ and consecutive interlacing $B_{p, k+1} \preceq B_{p, k}$.
+- **Theorem 4 ($1$-Step Root Operator):** Proves $1$-step real-rootedness preservation under $R(P)_k = P_{k-1} + P_k + z P_{k+1}$ for interlacing sequences in $(-\infty, 0]$.
+
+## Files
+
+- [`paper.tex`](paper.tex) — Self-contained AMS LaTeX manuscript.
+- [`PROOF.md`](PROOF.md) — Complete line-by-line mathematical exposition.
+- [`../../scripts/defant_stack_sorting_fiber_real_rootedness/verify.py`](../../scripts/defant_stack_sorting_fiber_real_rootedness/verify.py) — Exact primitive integer/rational & Sturm PRS verifier (zero floats).
+- [`../../scripts/defant_stack_sorting_fiber_real_rootedness/test_verify.py`](../../scripts/defant_stack_sorting_fiber_real_rootedness/test_verify.py) — Automated regression suite (`pytest`, 8 tests).
+
+## Verification
+
+```sh
+python -B scripts/defant_stack_sorting_fiber_real_rootedness/verify.py
+PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/defant_stack_sorting_fiber_real_rootedness/test_verify.py -v
+```
