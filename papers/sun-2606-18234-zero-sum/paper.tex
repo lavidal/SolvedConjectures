@@ -1,0 +1,121 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+
+\title[Hypercube Lower Bounds and Sun's Zero-Sum Conjecture 1.2 (arXiv:2606.18234)]{Hypercube Lower Bounds and Disproof of Sun's Two-Dimensional Zero-Sum Conjecture}
+
+\author{Enze Long}
+\address{Independent Researcher}
+\thanks{Portions of the computational verification were developed with AI assistance; all finite certificates are verified in exact modular integer arithmetic. Code: \url{https://github.com/lavidal/SolvedConjectures}.}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 11B75, 11B50; Secondary 05D99, 11D79}
+\keywords{Zero-sum problems, Davenport-type constants, Howell normal form, modular arithmetic, arXiv:2606.18234}
+
+\begin{document}
+
+\begin{abstract}
+For integers $n > 1$ and $r \ge 1$, let $s_r(n)$ be the least $k \ge 1$ such that every sequence $\mathbf{a}_1, \dots, \mathbf{a}_k \in \Z^r$ with $\mathbf{a}_i \not\equiv \mathbf{0} \pmod{n}$ contains an $n$-element subsequence whose sum is $\equiv \mathbf{0} \pmod{n}$ and $\not\equiv \mathbf{0} \pmod{n^2}$, and let $t_r(n)$ be the corresponding constant when every coordinate of every term is coprime to $n$. Conjecture~1.2 of Sun~(\texttt{arXiv:2606.18234}) asserts $s_1(n) = 2n + 1$ and $s_2(n) = 4n + 1$ for all $n > 2$ (implying $t_2(n) = 4n + 1$ for odd $n > 2$). We prove the general lower bound $s_r(n) \ge 2(2^r - 1)(n - 1) + 1$ for all $r \ge 1, n \ge 2$. Setting $r = 2$ gives $s_2(n) \ge 6n - 5 > 4n + 1$ for every $n \ge 4$, refuting Conjecture~1.2 for $s_2(n)$, while for $r \ge 3$ this improves Sun's bound $s_r(n) \ge 2nr + 1$ exponentially in $r$. Applying $\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 2 \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\Z)$ yields $t_2(n) \ge 6n - 5 > 4n + 1$ for all $n \ge 5$ with $\gcd(n, 6) = 1$, refuting $t_2(n) = 4n + 1$ for infinitely many odd $n$. Finally, exhaustive Howell normal form checks certify $s_2(3) = 13$, $w_2(2) = 5$, and $s_1(n) = 2n + 1$ for $4 \le n \le 7$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+In~\cite{Sun2026}, Sun introduced higher-order modular zero-sum constants combining divisibility by $n$ with non-divisibility by $n^2$. For integers $n > 1$ and $r \ge 1$:
+\begin{itemize}
+\item $s_r(n)$ is the least integer $k \ge 1$ such that any $\mathbf{a}_1, \dots, \mathbf{a}_k \in \Z^r$ with $\mathbf{a}_i \not\equiv \mathbf{0} \pmod{n}$ for all $i$ admits $I \subseteq \{1, \dots, k\}$ with $|I| = n$ satisfying
+\[
+\sum_{i \in I} \mathbf{a}_i \equiv \mathbf{0} \pmod{n} \qquad \text{and} \qquad \sum_{i \in I} \mathbf{a}_i \not\equiv \mathbf{0} \pmod{n^2};
+\]
+\item $t_r(n)$ is defined identically with the stronger hypothesis that every coordinate $a_{i, j}$ ($1 \le i \le k$, $1 \le j \le r$) satisfies $\gcd(a_{i, j}, n) = 1$;
+\item $w_r(n)$ is defined as for $s_r(n)$ with the length condition $|I| = n$ relaxed to $I \neq \emptyset$.
+\end{itemize}
+Conjecture~1.2 of~\cite{Sun2026} predicts $s_1(n) = 2n + 1$ and $s_2(n) = 4n + 1$ for all $n > 2$ (which together with Theorem~1.3(ii) of~\cite{Sun2026} would imply $t_2(n) = 4n + 1$ for every odd $n > 2$; an earlier version stated $s_2(n) = 4n - 3$ for even $n > 2$). Building on the earlier $1$-dimensional theory of Gao et~al.~\cite{Gao2025} and classical Kemnitz-type bounds~\cite{Reiher2007}, we refute the two-dimensional part of Conjecture~1.2 completely for $n \ge 4$ and prove exponential lower bounds in~$r$.
+
+\begin{theorem}[Hypercube Lower Bound]\label{thm:hypercube}
+For all integers $r \ge 1$ and $n \ge 2$,
+\[
+s_r(n) \ge 2(2^r - 1)(n - 1) + 1.
+\]
+\end{theorem}
+
+\begin{corollary}[Disproof for $s_2(n)$ and Exponential Growth in $r$]\label{cor:s2}
+Setting $r = 2$ gives $s_2(n) \ge 6n - 5$ for all $n \ge 2$; hence $s_2(n) \ge 6n - 5 > 4n + 1 > 4n - 3$ for every integer $n \ge 4$, disproving Conjecture~1.2 for $s_2(n)$. Moreover, for every $r \ge 3$ and $n \ge 3$ (e.g.\ $s_3(3) \ge 29 > 25$), Theorem~\ref{thm:hypercube} improves Sun's lower bound $s_r(n) \ge 2nr + 1$ exponentially in $r$.
+\end{corollary}
+
+\begin{theorem}[Disproof for $t_2(n)$ when $\gcd(n, 6) = 1$]\label{thm:t2}
+For every integer $n \ge 5$ with $\gcd(n, 6) = 1$ (in particular, every prime $p \ge 5$),
+\[
+t_2(n) \ge 6n - 5 > 4n + 1.
+\]
+Hence $t_2(n) = 4n + 1$ is false for infinitely many odd integers $n$ (for instance $t_2(5) \ge 25 > 21$).
+\end{theorem}
+
+\begin{theorem}[Exact Howell Certifications for Small Parameters]\label{thm:howell}
+Exhaustive reduction of the $\Z/n\Z$-linear lifting systems yields:
+\begin{enumerate}
+\item $s_2(3) = 13$ (certifying the remark following Theorem~1.4 of~\cite{Sun2026});
+\item $s_1(4) = 9$, $s_1(5) = 11$, $s_1(6) = 13$, and $s_1(7) = 15$;
+\item Conjecture~1.1(i) of~\cite{Sun2026} ($|I| \in \{n, n+1\}$ out of $2n - 1$ elements) for $n \in \{3, 4, 5, 6, 7\}$;
+\item $w_2(2) = 5$.
+\end{enumerate}
+The general $1$-dimensional conjecture $s_1(n) = 2n + 1$ ($n > 2$) remains open for $n \ge 8$.
+\end{theorem}
+
+\section{Proofs of Theorems~\ref{thm:hypercube} and~\ref{thm:t2}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hypercube}]
+Let $E_r := \{0, 1\}^r \setminus \{\mathbf{0}\}$, so $|E_r| = 2^r - 1$ and $E_r \cap (-E_r) = \emptyset$. Form the sequence $S$ of length $k = 2(2^r - 1)(n - 1)$ consisting of $n - 1$ copies of every vector in $E_r \cup (-E_r)$. Each $\mathbf{v} \in S$ has coordinates in $\{-1, 0, 1\}$ and at least one nonzero coordinate, so $\mathbf{v} \not\equiv \mathbf{0} \pmod{n}$ since $n \ge 2$.
+
+Suppose $I$ is an $n$-element subsequence of $S$ with $\mathbf{s} = (s_1, \dots, s_r) := \sum_{\mathbf{v} \in I} \mathbf{v} \equiv \mathbf{0} \pmod{n}$. We show $\mathbf{s} = \mathbf{0}$ in $\Z^r$ (whence $\mathbf{s} \equiv \mathbf{0} \pmod{n^2}$). Assume for contradiction that $s_j \ne 0$ for some $j \in \{1, \dots, r\}$. Since $|I| = n$ and each coordinate lies in $\{-1, 0, 1\}$, $|s_j| \le n$ together with $n \mid s_j$ and $s_j \ne 0$ forces $s_j \in \{n, -n\}$. Negating every element of $I$ if necessary (which preserves membership in $S = -S$), we may assume $s_j = n$. This forces every $\mathbf{v} \in I$ to have $j$-th coordinate $+1$, eliminating all vectors of $-E_r$; hence $I \subseteq E_r \subseteq \{0, 1\}^r$. Consequently $0 \le s_m \le n$ and $n \mid s_m$ for every coordinate $m \in \{1, \dots, r\}$, forcing $s_m \in \{0, n\}$: either all $n$ vectors in $I$ have $m$-th coordinate $0$, or all $n$ have $m$-th coordinate $1$. Thus all $n$ vectors in $I$ are identical, contradicting multiplicity $n - 1$ in $S$. Hence $\mathbf{s} = \mathbf{0}$, so $s_r(n) \ge |S| + 1 = 2(2^r - 1)(n - 1) + 1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:s2}]
+At $r = 2$, $2(2^2 - 1)(n - 1) + 1 = 6n - 5 > 4n + 1 > 4n - 3$ for all $n \ge 4$, using the six vectors $\pm(1, 0), \pm(0, 1), \pm(1, 1)$ each repeated $n - 1$ times. For $r \ge 3$ and $n \ge 3$, $\frac{n-1}{n}(2^r - 1) \ge \frac{2}{3}(2^r - 1) > r$, so $(2^r - 1)(n - 1) > nr$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:t2}]
+Apply $A = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 2 \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\Z)$ to the six generators of the $r = 2$ construction $S_2(n)$:
+\[
+A(1, 0) = (1, 1), \quad A(0, 1) = (1, 2), \quad A(1, 1) = (2, 3),
+\]
+together with their negatives, forming $T_2(n) = A(S_2(n))$ of length $6n - 6$. All coordinates lie in $\{\pm 1, \pm 2, \pm 3\}$, hence are coprime to $n$ whenever $\gcd(n, 6) = 1$. Since $A^{-1} = \bigl(\begin{smallmatrix} 2 & -1 \\ -1 & 1 \end{smallmatrix}\bigr)$ is an integer matrix, for any $n$-element subsequence $I' = A(I)$ of $T_2(n)$, the condition $\sum_{\mathbf{w} \in I'} \mathbf{w} \equiv \mathbf{0} \pmod{n}$ implies $\sum_{\mathbf{v} \in I} \mathbf{v} \equiv \mathbf{0} \pmod{n}$, which by Theorem~\ref{thm:hypercube} forces $\sum_{\mathbf{v} \in I} \mathbf{v} = \mathbf{0}$, and hence $\sum_{\mathbf{w} \in I'} \mathbf{w} = \mathbf{0} \equiv \mathbf{0} \pmod{n^2}$. Thus $t_2(n) \ge 6n - 5 > 4n + 1$ for $n \ge 5$.
+\end{proof}
+
+\section{Linear-Algebraic Characterization and Small-Case Certificates}
+
+\begin{proposition}\label{prop:howell}
+Fix $n > 1$, $r \ge 1$, $k \ge n$, and nonzero residue vectors $\bar{\mathbf{a}}_1, \dots, \bar{\mathbf{a}}_k \in (\Z/n\Z)^r \setminus \{\mathbf{0}\}$ with standard representatives $\mathbf{r}_i \in \{0, \dots, n-1\}^r$. Let $\mathcal{I}_0 := \{I \subseteq \{1, \dots, k\} : |I| = n,\, \sum_{i \in I} \mathbf{r}_i \equiv \mathbf{0} \pmod{n}\}$, let $M \in \{0, 1\}^{|\mathcal{I}_0| \times k}$ be its incidence matrix, and for each $d \in \{1, \dots, r\}$ define $c_I^{(d)} := \frac{1}{n}\sum_{i \in I} r_{i, d} \pmod{n}$. Then $(\bar{\mathbf{a}}_1, \dots, \bar{\mathbf{a}}_k)$ lifts to an avoider $\mathbf{a}_i = \mathbf{r}_i + n\mathbf{q}_i \in (\Z/n^2\Z)^r$ if and only if $M\mathbf{q}^{(d)} \equiv -\mathbf{c}^{(d)} \pmod{n}$ is consistent over $\Z/n\Z$ for every $d \in \{1, \dots, r\}$.
+\end{proposition}
+
+\begin{proof}
+For $I \in \mathcal{I}_0$, $\sum_{i \in I} a_{i, d} \equiv n\bigl(c_I^{(d)} + \sum_{i \in I} q_{i, d}\bigr) \pmod{n^2}$, so divisibility by $n^2$ for all $I \in \mathcal{I}_0$ is equivalent to $M\mathbf{q}^{(d)} \equiv -\mathbf{c}^{(d)} \pmod{n}$. By the Chinese Remainder Theorem, consistency over $\Z/n\Z$ is equivalent to consistency modulo each prime-power factor $p^e \parallel n$, which is decided exactly by Howell normal form reduction.
+\end{proof}
+
+Applying Proposition~\ref{prop:howell} up to unit scaling $(\Z/n\Z)^\times$ and the multiplicity bound $m(\bar{\mathbf{a}}) \le n$ (Lemma~2.1 of~\cite{Sun2026}) in \texttt{scripts/sun\_2606\_18234\_zero\_sum/verify.py} yields Theorem~\ref{thm:howell}: $s_2(3) = 13$ (all $112$ surviving profiles unsatisfiable), $s_1(n) = 2n+1$ for $n = 4, 5, 6, 7$ ($6, 35, 674, 1794$ profiles), Conjecture~1.1(i) for $n = 3, \dots, 7$, and $w_2(2) = 5$ ($21$ profiles vs.\ the $4$-element avoider $\{(\pm 1, 0), (0, \pm 1)\}$).
+
+\begin{thebibliography}{9}
+\bibitem{Sun2026}
+Z.-W.~Sun, \emph{On zero-sum problems of new types}, preprint, \href{https://arxiv.org/abs/2606.18234}{arXiv:2606.18234} (v5), 2026.
+
+\bibitem{Gao2025}
+W.~Gao, Y.~Li, P.~Yuan, and J.~Zeng, \emph{On zero-sum subsequences of restricted size}, Acta Arith.~\textbf{219} (2025), 347--363.
+
+\bibitem{Reiher2007}
+C.~Reiher, \emph{On Kemnitz' conjecture concerning lattice-points in the plane}, Ramanujan J.~\textbf{13} (2007), 333--337.
+\end{thebibliography}
+
+\end{document}
