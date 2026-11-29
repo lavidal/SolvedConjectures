@@ -1,0 +1,133 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\zdmg}{\operatorname{zdmg}}
+\newcommand{\diam}{\operatorname{diam}}
+
+\title[Zombie Damage Number of Cographs (arXiv:2607.16382)]{Exact Formula for the Zombie Damage Number of Cographs}
+
+\author{Enze Long}
+\address{Independent Researcher}
+\thanks{Portions of the computational verification were developed with AI assistance; all finite minimax and induction invariants are verified in exact integer arithmetic. Code: \url{https://github.com/lavidal/SolvedConjectures}.}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 05C57, 05C75; Secondary 05C12}
+\keywords{Zombie damage number, cops and robbers, cographs, pursuit-evasion, graph theory}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Conjecture~20 of Davila~(\texttt{arXiv:2607.16382}) in full generality. Let $G$ be a finite simple connected cograph ($P_4$-free graph) with no universal vertex, and let $H_1, \dots, H_t$ ($t \ge 2$) be its co-components (the subgraphs induced by the connected components of the complement $\overline{G}$), ordered so that $q(H_{(1)}) \le q(H_{(2)}) \le \dots \le q(H_{(t)})$, where $q(H) := n(H) - 1 - \Delta(H)$. Davila proved the upper bound $\zdmg(G) \le q(H_{(1)}) + q(H_{(2)})$ and conjectured equality. We establish the matching lower bound $\zdmg(G) \ge q(H_{(1)}) + q(H_{(2)})$ for every finite simple connected universal-free cograph by mutual strong induction on $n(G)$ using a pre-damaged variant of the game, thereby proving $\zdmg(G) = q(H_{(1)}) + q(H_{(2)})$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Preliminaries}
+
+All graphs $G = (V, E)$ considered are finite and simple, with order $n(G) = |V(G)|$, open neighborhood $N_G(v)$, closed neighborhood $N_G[v] = N_G(v) \cup \{v\}$, and maximum degree $\Delta(G) = \max_{v \in V(G)} |N_G(v)|$. A vertex $v$ is \emph{universal} in $G$ if $N_G[v] = V(G)$. A graph $G$ is a \emph{cograph} if it has no induced $4$-vertex path $P_4$; equivalently, every induced subgraph on at least two vertices is either disconnected or has disconnected complement. A \emph{co-component} of $G$ is the subgraph $G[X]$ induced by a connected component $X$ of $\overline{G}$, and $G = H_1 + \dots + H_t$ is the complete join of its co-components. Set $q(H) := \min_{v \in V(H)} |V(H) \setminus N_H[v]| = n(H) - 1 - \Delta(H)$.
+
+In the \emph{zombie damage game} on a connected graph $G$ (Definition~1 of~\cite{Davila2026}), the zombie chooses $z_0 \in V(G)$ and then the survivor chooses $s_0 \in V(G)$ (if $s_0 = z_0$, capture occurs with $0$ damage). In each subsequent round, the zombie moves first from $z$ to a neighbor $z' \in N_G(z)$ satisfying $d_G(z', s) = d_G(z, s) - 1$ (no passing); if $z' = s$, capture ends the game, and otherwise the survivor moves from $s$ to $s' \in N_G[s]$ (passing $s' = s$ is allowed), damaging $s$. Repeated visits to a damaged vertex do not add to the score. The minimax number of damaged vertices (zombie minimizing, survivor maximizing) is $\zdmg(G)$.
+
+\begin{theorem}[Conjecture 20 of~\cite{Davila2026}]\label{thm:main}
+Let $G$ be a finite simple connected cograph with no universal vertex, and order its co-components $H_1, \dots, H_t$ ($t \ge 2$) so that $q(H_{(1)}) \le q(H_{(2)}) \le \dots \le q(H_{(t)})$. Then
+\[
+\zdmg(G) = q(H_{(1)}) + q(H_{(2)}).
+\]
+\end{theorem}
+
+The upper bound $\zdmg(G) \le q(H_{(1)}) + q(H_{(2)})$ is Proposition~9 of~\cite{Davila2026} (alternating the zombie along an edge joining minimum-nonneighborhood vertices in $H_{(1)}$ and $H_{(2)}$). Thus it remains to prove the matching lower bound.
+
+\section{Structural Lemmas}
+
+\begin{lemma}[Co-component Structure and Geodesics]\label{lem:cocomp}
+Let $G$ be a connected universal-free cograph with co-components $H_1, \dots, H_t$. Then $t \ge 2$, each $H_i$ is a disconnected cograph with $n(H_i) \ge 2$ and $q(H_i) \ge 1$, and $\diam(G) = 2$. Moreover, for nonadjacent $z, s \in V(G)$, both lie in the same co-component $H_k$ and the legal zombie moves from $z$ toward $s$ are
+\[
+N_G(z) \cap N_G(s) = \bigl(N_{H_k}(z) \cap N_{H_k}(s)\bigr) \cup \bigcup_{\ell \ne k} V(H_\ell).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $G$ is connected and $n(G) \ge 2$, $\overline{G}$ is disconnected ($t \ge 2$). Each $H_i$ is an induced subgraph of $G$, hence a cograph. If $n(H_i) = 1$, its vertex would be universal in $G$; if $n(H_i) \ge 2$ and $H_i$ were connected, $\overline{H_i}$ would be disconnected, contradicting connectivity of the component $V(H_i)$ in $\overline{G}$. Hence each $H_i$ is disconnected, $\Delta(H_i) \le n(H_i) - 2$, and $q(H_i) \ge 1$. Distinct co-components are completely joined, so $d_G(z, s) = 2$ iff $z, s$ lie in the same $H_k$ and $zs \notin E(H_k)$, giving the stated formula for $N_G(z) \cap N_G(s)$.
+\end{proof}
+
+\begin{lemma}[Component Degree Bound and Induced Sub-game]\label{lem:comp}
+Let $G = H_1 + \dots + H_t$ ($t \ge 2$) be a connected universal-free cograph, let $C$ be a connected component of some $H_k$, and set $R := V(H_k) \setminus V(C)$ (so $|R| \ge 1$).
+\begin{enumerate}
+\item If $C$ has a universal vertex, then $q(H_k) \le |R|$.
+\item Otherwise, $C$ is a connected universal-free cograph with co-components $A_1, \dots, A_m$ ($m \ge 2$); putting $q_1(C) := \min_j q(A_j)$, one has $\Delta(C) = |V(C)| - 1 - q_1(C)$ and $q(H_k) \le |R| + q_1(C)$.
+\item Furthermore, for nonadjacent $z, s \in V(C)$, $d_C(z, s) = d_G(z, s) = 2$, legal zombie moves inside $V(C)$ coincide with $N_C(z) \cap N_C(s)$, every survivor move in $C$ is legal in $G$, and any zombie move from $z$ outside $V(C)$ lands in $V(H_\ell)$ ($\ell \ne k$), where $s$ is adjacent to every vertex and not captured.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $C$ is a component of $H_k$, $\Delta(H_k) \ge \Delta(C)$. If $C$ has a universal vertex, $\Delta(C) = |V(C)| - 1$ gives $q(H_k) \le |V(H_k)| - |V(C)| = |R|$. Otherwise $C$ is a connected universal-free cograph; by Lemma~\ref{lem:cocomp}, any $v \in V(A_j)$ satisfies $|V(C)| - 1 - \deg_C(v) = |V(A_j) \setminus N_{A_j}[v]|$, so taking minima over $v \in V(C)$ yields $\Delta(C) = |V(C)| - 1 - q_1(C)$ and $q(H_k) \le |R| + q_1(C)$. Part~(3) follows immediately from Lemma~\ref{lem:cocomp} since $z$ has no neighbors in $R$.
+\end{proof}
+
+\section{Pre-Damaged Game and Mutual Strong Induction}
+
+For a connected graph $X$ and $D \subseteq V(X)$, the \emph{pre-damaged game} $(X, D)$ follows the exact rules of the zombie damage game except that vertices in $D$ count as already damaged at the start, so the survivor maximizes $|D \cup W|$ where $W$ is the set of vertices damaged during play (note $D$ updates monotonically via $D \mapsto D \cup \{u\}$ whenever the survivor completes a move from $u$). Write $q_1(G) := q(H_{(1)})$, $q_2(G) := q(H_{(2)})$, and $T(G) := q_1(G) + q_2(G)$.
+
+\begin{theorem}[Mutual Induction Statements]\label{thm:ind}
+For every integer $n \ge 1$, every connected universal-free cograph $G$ with $n(G) \le n$, every $D \subseteq V(G)$, and every $z_0 \in V(G)$:
+\begin{enumerate}
+\item \textbf{Theorem A($n$):} There exist $s_0 \in V(G) \setminus N_G[z_0]$ and a non-self-capturing survivor strategy in $(G, D)$ guaranteeing a final damaged set of size at least $T(G)$.
+\item \textbf{Theorem B($n$):} Whenever $|D| < q_1(G)$, there exist an \emph{undamaged} vertex $s_0 \in V(G) \setminus (N_G[z_0] \cup D)$ and a non-self-capturing survivor strategy in $(G, D)$ guaranteeing a final damaged set of size at least $2\, q_1(G) - |D|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $n \le 3$, no connected universal-free cograph exists by Lemma~\ref{lem:cocomp} ($t \ge 2$ and $n(H_i) \ge 2$ force $n(G) \ge 4$), so both claims hold vacuously. Let $n \ge 4$, assume Theorem~A($m$) and Theorem~B($m$) for all $m < n$, and take $G = H_1 + \dots + H_t$ ($t \ge 2$) of order $n$.
+
+\smallskip\noindent
+\textbf{Proof of Theorem~A($n$).} If $|D_0| \ge T(G)$, pick any $s_0 \in V(G) \setminus N_G[z_0]$ and pass repeatedly without self-capture. Assume $|D_0| < T(G)$. Whenever the zombie enters (or starts at) $z \in V(C) \subseteq V(H_k)$ from outside $H_k$ with current damaged set $D$ ($|D| < T(G)$), let $C$ be the component of $H_k$ containing $z$, $R := V(H_k) \setminus V(C) \ne \emptyset$, $D_k := D \cap V(H_k)$, and $D_C := D \cap V(C)$:
+
+\emph{Rule 1 ($R \setminus D \ne \emptyset$).} Pick $s \in R \setminus D$. Since $z \in V(C)$ and $s \in R$ have no common neighbor in $H_k$, Lemma~\ref{lem:cocomp} forces the zombie onto some $z' \in V(H_\ell)$ ($\ell \ne k$, $z' \ne s$). The survivor moves from $s$ (adjacent to all of $H_\ell$) to the next state prescribed at $(z', D \cup \{s\})$, increasing $|D|$ by $1$.
+
+\emph{Rule 2a ($R \subseteq D$, $|D_k| < q(H_k)$, and $|D \setminus V(C)| + 2q_1(C) - |D_C| \ge T(G)$).} Here $|R| \le |D_k| < q(H_k)$, so Lemma~\ref{lem:comp} shows that $C$ is universal-free with $|V(C)| < n$, $q(H_k) \le |R| + q_1(C)$, and $|D_C| = |D_k| - |R| < q_1(C)$. By Theorem~B($|V(C)|$) on $(C, D_C)$, there exist an undamaged $s^* \in V(C) \setminus (N_C[z] \cup D_C)$ and a strategy $\sigma_C$ in $(C, D_C)$ guaranteeing at least $2q_1(C) - |D_C|$ damaged vertices in $C$. The survivor starts at $s^*$ and follows $\sigma_C$ while the zombie remains in $C$ (legal by Lemma~\ref{lem:comp}(3)). If the zombie stays in $C$ forever, total damage in $G$ reaches at least $|D \setminus V(C)| + 2q_1(C) - |D_C| \ge T(G)$. If the zombie leaves $C$ after $r \ge 0$ rounds inside $C$ from $z_r \in V(C)$ to $z' \notin V(C)$ while the survivor is at $s_r \in V(C)$, then $z_r \ne s_r$ and $z_r s_r \notin E(C)$ (otherwise $d_G(z_r, s_r) = 1$ forces $z_r \to s_r \in V(C)$). By Lemma~\ref{lem:comp}(3), $z' \in V(H_\ell)$ ($\ell \ne k$) and $s_r$ is adjacent to all of $H_\ell$. Whether $r = 0$ (damaging $s^* = s_r$ on departure) or $r \ge 1$ ($s^*$ already damaged on round~$1$), the resulting damaged set $D'$ satisfies $D' \supseteq D \cup \{s^*\}$, so $|D'| \ge |D| + 1$; the survivor moves into $H_\ell$ and continues recursively (or passes once $|D'| \ge T(G)$).
+
+\emph{Rule 2b ($R \subseteq D$ and Rule~2a fails).} Pick any $s \in R$; as in Rule~1, the zombie must move to some $z' \in V(H_\ell)$ ($\ell \ne k$), keeping $D$ unchanged.
+
+Crucially, Rule~2b cannot fire twice in succession at any fixed $D$ with $|D| < T(G)$. Indeed, suppose Rule~2b holds in two distinct co-components $H_{k_1} \ne H_{k_2}$ (components $C_1, C_2$ and exteriors $R_1, R_2 \subseteq D$). For each $i \in \{1, 2\}$, either (i) $|D_{k_i}| \ge q(H_{k_i})$ or (ii) $|D_{k_i}| < q(H_{k_i})$ and $|D \setminus V(C_i)| + 2q_1(C_i) - |D_{C_i}| < T(G)$ (where $q(H_{k_i}) \le |R_i| + q_1(C_i)$ and $|D_{C_i}| < q_1(C_i)$).
+\begin{itemize}
+\item If both satisfy (i), then $|D| \ge q(H_{k_1}) + q(H_{k_2}) \ge T(G)$, contradicting $|D| < T(G)$.
+\item If $H_{k_1}$ satisfies (i) and $H_{k_2}$ satisfies (ii), then $|D \setminus V(C_2)| \ge q(H_{k_1}) + |R_2|$, giving
+\[
+|D \setminus V(C_2)| + 2q_1(C_2) - |D_{C_2}| \ge q(H_{k_1}) + |R_2| + q_1(C_2) + \bigl(q_1(C_2) - |D_{C_2}|\bigr) \ge q(H_{k_1}) + q(H_{k_2}) + 1 > T(G),
+\]
+contradicting (ii).
+\item If both satisfy (ii), then $|D \setminus V(C_1)| \ge |R_1| + |R_2| + |D_{C_2}|$ and $|D \setminus V(C_2)| \ge |R_1| + |R_2| + |D_{C_1}|$; adding both inequalities from (ii) yields
+\[
+2T(G) > 2\bigl(|R_1| + q_1(C_1) + |R_2| + q_1(C_2)\bigr) \ge 2\bigl(q(H_{k_1}) + q(H_{k_2})\bigr) \ge 2T(G),
+\]
+a contradiction.
+\end{itemize}
+Thus $|D|$ strictly increases at least once every two transitions until $|D| \ge T(G)$ (or stays inside some $C$ forever reaching $\ge T(G)$), proving Theorem~A($n$).
+
+\smallskip\noindent
+\textbf{Proof of Theorem~B($n$).} Let $|D| < q_1(G)$ and $z_0 \in V(C) \subseteq V(H_k)$ with $R = V(H_k) \setminus V(C)$. If $R \setminus D \ne \emptyset$, pick $s_0 \in R \setminus D$; the zombie exits to $z_1 \in V(H_\ell)$ ($\ell \ne k$), and moving to $s_1$ from Theorem~A($n$) on $(G, D \cup \{s_0\}, z_1)$ guarantees total damage $\ge T(G) \ge 2q_1(G) - |D|$. Otherwise $R \subseteq D$, so $|R| \le |D_k| \le |D| < q_1(G) \le q(H_k)$; Lemma~\ref{lem:comp} implies $C$ is universal-free with $|V(C)| < n$ and $|D_C| < q_1(C)$. Applying Theorem~B($|V(C)|$) to $(C, D_C, z_0)$ yields an undamaged $s_0 \in V(C) \setminus (N_C[z_0] \cup D_C)$ and strategy $\sigma_C$: if the zombie stays in $C$ forever, writing $d_{\mathrm{out}} := |D \setminus V(H_k)| \ge 0$ gives
+\[
+|D \setminus V(C)| + 2q_1(C) - |D_C| = 2\bigl(|R| + q_1(C)\bigr) - |D| + 2d_{\mathrm{out}} \ge 2q(H_k) - |D| \ge 2q_1(G) - |D|;
+\]
+if the zombie exits $C$ to $H_\ell$ ($\ell \ne k$), then $s_0$ has been damaged into $D' \supseteq D \cup \{s_0\}$ and continuing via Theorem~A($n$) guarantees $\ge T(G) \ge 2q_1(G) - |D|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Proposition~9 of~\cite{Davila2026} with Theorem~\ref{thm:ind}(1) (Theorem~A($n(G)$)) at $D = \emptyset$. Exact minimax and strategy verification across all $1{,}393$ checks on small cographs and non-cograph sharpness controls ($P_4 + P_4$, $\zdmg = 1 < 2$, and $(P_4 \cup K_1) + (P_4 \cup K_1)$, $\zdmg = 3 < 4$) is provided in \texttt{scripts/zombie\_damage\_cograph\_exact/verify.py}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Davila2026}
+R.~Davila, \emph{The zombie damage number of a graph}, preprint, \href{https://arxiv.org/abs/2607.16382}{arXiv:2607.16382}, July~2026.
+\end{thebibliography}
+
+\end{document}
