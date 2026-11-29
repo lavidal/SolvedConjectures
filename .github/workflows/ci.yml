@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install --upgrade pytest
+      - name: Verify OEIS A357567 / Bala mod p^5 scripts
+        run: |
+          python -B scripts/bala_apery_mod_p5/verify.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/bala_apery_mod_p5/test_verify.py -v
+      - name: Verify OEIS A008793 scripts
+        run: |
+          python -B scripts/macmahon_a008793/verify.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/macmahon_a008793/test_verify.py -v
+
+  build-papers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile bala-apery-mod-p5 paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/bala-apery-mod-p5
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Compile macmahon-a008793 paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/macmahon-a008793
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: papers-pdf
+          path: |
+            papers/bala-apery-mod-p5/paper.pdf
+            papers/macmahon-a008793/paper.pdf

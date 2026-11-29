@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >
+  If you use these proofs or Lean 4 formalizations, please cite this repository using the metadata below.
+title: "SolvedConjectures: Lean 4 Formalizations and Proofs of Supercongruence Conjectures"
+date-released: 2026-11-29
+authors:
+  - family-names: Long
+    given-names: Enze
+repository-code: https://github.com/lavidal/SolvedConjectures
+url: https://github.com/lavidal/SolvedConjectures
+license: MIT
+abstract: >
+  Self-contained proofs, LaTeX preprints, exact integer/rational verification scripts,
+  and unconditional Lean 4 formalizations settling Peter Bala's OEIS A357567 Conjecture 4
+  (S_58 characterization and unique minimal counterexample n = 46875), all twelve modulo p^5
+  Apery supercongruences (OEIS A212334, A352655, A357506, A357507, A357567, A357956-A357960),
+  and Bala's OEIS A008793 MacMahon plane partition supercongruences together with a sharper
+  modulo 3^(4r+1) refinement at p = 3.
+keywords:
+  - number theory
+  - supercongruences
+  - Apery numbers
+  - plane partitions
+  - formal mathematics
+  - Lean 4

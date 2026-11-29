@@ -1,0 +1,249 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Zp}{\mathbb{Z}_{(p)}}
+
+\title[Bala's Ap\'ery Supercongruences and OEIS A357567]{Disproof and Characterization of OEIS A357567 Conjecture 4 and an Elementary Lean~4 Formalization of Bala's Modulo $p^5$ Ap\'ery Supercongruences}
+
+\author{Enze Long}
+\address{Independent Researcher}
+\thanks{Portions of the Lean~4 formalization and computational verification were developed with AI assistance; all formal proofs are machine-checked by the Lean~4 kernel and all finite certificates are verified in exact integer arithmetic. Code and formalization: \url{https://github.com/lavidal/SolvedConjectures}.}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 11B65, 11A07; Secondary 11Y55, 68V15}
+\keywords{Ap\'ery numbers, supercongruences, OEIS A357567, $p$-adic valuations, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+Let $A(n) = \sum_{k=0}^{n} \binom{n}{k}^2 \binom{n+k}{k}^2$ (OEIS \texttt{A005259}) and $B(n) = \sum_{k=0}^{n} \binom{n}{k}^2 \binom{n+k}{k}$ (OEIS \texttt{A005258}) be the classical Ap\'ery numbers, and put $u(n) = 3^{42} A(n)^{25} - 5^{25} B(n)^{42}$. First, we settle Peter Bala's divisibility conjecture (OEIS \texttt{A357567}, Conjecture~4, October 2022) asserting that $n^5 \mid u(n)$ for every $n = 3^i 5^j$ (OEIS \texttt{A003593}): we prove unconditionally in Lean~4 that $v_3(u(3^i)) = 45$ for all $i \ge 1$ (disproving the conjecture for every $n = 3^i$ with $i \ge 10$, starting at $3^{10} = 59049$), and via general $3$-adic and $5$-adic binomial block congruences together with Lucas's congruence $A(n) \equiv (-1)^n \pmod{3}$, we characterize the exact $58$-element surviving set
+\[
+S_{58} = \{(i,j) \in \N^2 : (i = 0 \land j \le 6) \lor (1 \le i \le 8 \land j \le 5) \lor (i = 9 \land j \le 2)\}
+\]
+on the entire region $i \le 9 \lor j \le 6$ (plus all corner pairs $i \ge 10, j \ge 7$ with $v_3(B(5^j)) \ne 1$, verified directly for $j \in \{7,8,9\}$). Relative to a finite deterministic modular certificate up to $n = 98415$, we prove that $n = 46875 = 3 \cdot 5^6$ is the unique smallest counterexample to \texttt{A357567} Conjecture~4. Second, we give a self-contained elementary proof modulo $p^5$ of all twelve coupled congruences \textbf{C1(a)--C6(b)} across ten OEIS entries from Bala's October 27, 2022 table, without $p$-adic Gamma functions, Bernoulli numbers, or creative-telescoping certificates, providing an unconditional Lean~4 formalization including \texttt{A357506}, \texttt{A357956}, \texttt{A357957}, \texttt{A357959}, and \texttt{A357960}. All 168 public theorems and lemmas across these modules compile in Lean~4 (\texttt{v4.33.1}) using solely \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+The Ap\'ery number sequences
+\[
+A(n) = \sum_{k=0}^{n} \binom{n}{k}^2 \binom{n+k}{k}^2 \quad (\text{OEIS A005259}),
+\qquad
+B(n) = \sum_{k=0}^{n} \binom{n}{k}^2 \binom{n+k}{k} \quad (\text{OEIS A005258})
+\]
+satisfy rich $p$-adic supercongruences first studied modulo $p^3$ by Gessel~\cite{Gessel1982}, Beukers~\cite{Beukers1985}, Coster~\cite{Coster1988}, and Straub~\cite{Straub2014}, and modulo $p^4$ and $p^5$ in terms of Bernoulli numbers by Z.-H.~Sun~\cite{Sun2018} and J.-C.~Liu~\cite{Liu2018}. In October 2022, Peter Bala~\cite{Bala2022,OEISA357567} compiled a unified table of twelve sequences---six linear combinations \textbf{C1(a)--C6(a)} and six companion products or quotients \textbf{C1(b)--C6(b)} across ten OEIS entries (\texttt{A212334}, \texttt{A357507}, \texttt{A352655}, \texttt{A357506}, \texttt{A357567}, \texttt{A357956}--\texttt{A357960})---conjecturing $u(p) \equiv u(1) \pmod{p^5}$ for all primes $p \ge 5$ (and $p \ge 3$ for \texttt{A357507}, \texttt{A357506}, \texttt{A357960}), together with a separate composite divisibility conjecture (\texttt{A357567}, Conjecture~4) for
+\begin{equation}\label{eq:u-def}
+u(n) := 3^{42} A(n)^{25} - 5^{25} B(n)^{42} \qquad (n \ge 0).
+\end{equation}
+
+\subsection{Prior work and distinct contributions}
+On October 18, 2026, Roberto Blanco G\'omez~\cite{BlancoGomez2026} proved all twelve modulo $p^5$ congruences \textbf{C1(a)--C6(b)} (and higher prime-power lifts $u(p^r) \equiv u(p^{r-1}) \pmod{p^{3r+3}}$ for $r \ge 2$ and $p \ge 7$) using $p$-adic Gamma expansions and SymPy-verified creative-telescoping identities, without Lean~4 formalization and without addressing \texttt{A357567} Conjecture~4. Independent Lean~4 formalizations of individual modulo $p^5$ entries have recently appeared on \texttt{formal-conjectures} (\texttt{tanclary} PR~\#8325 for \texttt{A212334}) and \texttt{lefttosolve2/open-math-agents} (\texttt{A357507}, \texttt{A352655}, \texttt{A357958}, and an unmerged PR~\#72263 disproving \texttt{A357567} Conjecture~4 at $n = 3^{10} = 59049$).
+
+The present work contributes:
+\begin{enumerate}
+\item \textbf{Complete $S_{58}$ characterization and unique minimal counterexample $46875$ (Theorem~\ref{thm:char}):} Neither~\cite{BlancoGomez2026} nor PR~\#72263 characterizes the full $3^i 5^j$ grid or identifies the true smallest counterexample $46875 = 3^1 \cdot 5^6 < 59049$.
+\item \textbf{Unconditional Lean~4 disproof at $3^i$ (Theorem~\ref{thm:disproof3}):} $v_3(u(3^i)) = 45$ for every $i \ge 1$.
+\item \textbf{Elementary coupled modulo $p^5$ framework (Theorem~\ref{thm:master} and Corollary~\ref{cor:bala12}):} A single zero-Bernoulli, zero-$\log\Gamma_p$ proof yielding all twelve rows \textbf{C1(a)--C6(b)} simultaneously, including unconditional Lean~4 formalizations of \texttt{A357506}, \texttt{A357567} (Conj~1 and~3), \texttt{A357956}, \texttt{A357957}, \texttt{A357959}, and \texttt{A357960}.
+\end{enumerate}
+
+\subsection{Statements of main theorems}
+
+\begin{theorem}[Master Ap\'ery Modulo $p^5$ Theorem]\label{thm:master}
+For every prime $p \ge 5$, let $H_2 = \sum_{k=1}^{p-1} k^{-2} \in \Zp$ and $W = p^2 H_2 \in p^3 \Zp$. Then in $\Zp$ (equivalently modulo $p^5$),
+\begin{align*}
+A(p-1) &\equiv 1 + W \pmod{p^5}, &
+A(p) &\equiv 5 - 7W \pmod{p^5}, \\
+2 B(p-1) &\equiv 2 + 5W \pmod{p^5}, &
+2 B(p) &\equiv 6 - 5W \pmod{p^5}.
+\end{align*}
+\end{theorem}
+
+\begin{corollary}[All Twelve Bala Rows Modulo $p^5$]\label{cor:bala12}
+Every sequence in Table~\ref{tab:bala12} satisfies $v(p) \equiv v(1) \pmod{p^5}$ for all primes $p \ge 5$, and additionally at $p = 3$ for \textbf{C1(b)}, \textbf{C2(b)}, \textbf{C6(b)}, and the cleared-denominator integer forms of \textbf{C1(a)} and \textbf{C3(b)}. For \textbf{C3(b)} and \textbf{C4(b)}, the $\Zp$-quotient congruences $A(p)^{25}/B(p)^{42} \equiv 5^{25}/3^{42}$ and $A(p-1)^5/B(p-1)^2 \equiv 1 \pmod{p^5}$ also hold for all $p \ge 5$.
+\end{corollary}
+
+\begin{table}[ht]
+\centering
+\caption{The twelve coupled sequences in Bala's modulo $p^5$ Ap\'ery table.}
+\label{tab:bala12}
+\small
+\begin{tabular}{@{}llllc@{}}
+\toprule
+Row & Sequence $v(n)$ & OEIS & Mod $p^5$ value & Prime scope \\
+\midrule
+\textbf{C1(a)} & $A(n) + 7 A(n-1)$ (and $/12$) & \texttt{A212334} & $12$ (and $1$) & $p \ge 3$ ($p \ge 5$ quot) \\
+\textbf{C1(b)} & $A(n)^5 A(n-1)^7$ & \texttt{A357507} & $3125$ & $p \ge 3$ \\
+\textbf{C2(a)} & $\frac{1}{2}(B(n) + B(n-1))$ & \texttt{A352655} & $2$ & $p \ge 5$ \\
+\textbf{C2(b)} & $B(n)^3 B(n-1)$ & \texttt{A357506} & $27$ & $p \ge 3$ \\
+\textbf{C3(a)} & $5 A(n) - 14 B(n)$ & \texttt{A357567} & $-17$ & $p \ge 5$ \\
+\textbf{C3(b)} & $3^{42} A(n)^{25} - 5^{25} B(n)^{42}$ (and $A^{25}/B^{42}$) & \texttt{A357567} & $0$ ($5^{25}/3^{42}$) & $p \ge 3$ ($p \ge 5$ quot) \\
+\textbf{C4(a)} & $5 A(n-1) - 2 B(n-1)$ & \texttt{A357956} & $3$ & $p \ge 5$ \\
+\textbf{C4(b)} & $A(n-1)^5 - B(n-1)^2$ (and $A^5/B^2$) & \texttt{A357957} & $0$ (and $1$) & $p \ge 5$ \\
+\textbf{C5(a)} & $5 A(n) + 14 B(n-1)$ & \texttt{A357958} & $39$ & $p \ge 5$ \\
+\textbf{C5(b)} & $A(n)^{25} B(n-1)^{14}$ & \texttt{A357958} & $5^{25}$ & $p \ge 5$ \\
+\textbf{C6(a)} & $5 A(n-1) + 2 B(n)$ & \texttt{A357959} & $11$ & $p \ge 5$ \\
+\textbf{C6(b)} & $A(n-1)^5 B(n)^6$ & \texttt{A357960} & $729$ & $p \ge 3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Unconditional Disproof of OEIS \texttt{A357567} Conjecture~4]\label{thm:disproof3}
+For every integer $i \ge 1$, the sequence $u(n)$ in~\eqref{eq:u-def} satisfies
+\[
+v_3\bigl(u(3^i)\bigr) = 45.
+\]
+Consequently, $(3^i)^5 \nmid u(3^i)$ for every $i \ge 10$; in particular, $n = 3^{10} = 59049$ is a counterexample to \texttt{A357567} Conjecture~4.
+\end{theorem}
+
+\begin{theorem}[Characterization of \texttt{A357567} Conjecture~4 on $3^i 5^j$]\label{thm:char}
+Define the $58$-element subset $S_{58} \subset \N^2$ by
+\[
+S_{58} := \{(i,j) \in \N^2 : (i = 0 \land j \le 6) \lor (1 \le i \le 8 \land j \le 5) \lor (i = 9 \land j \le 2)\}.
+\]
+Then:
+\begin{enumerate}
+\item If $(i, j) \in S_{58}$, then $(3^i 5^j)^5 \mid u(3^i 5^j)$.
+\item For all $(i, j) \in \N^2$ with $i \le 9 \lor j \le 6$, one has $(3^i 5^j)^5 \mid u(3^i 5^j) \iff (i, j) \in S_{58}$.
+\item For all $i \ge 10$ and $j \ge 7$, if $v_3(B(5^j)) \ne 1$ then $(3^i 5^j)^5 \nmid u(3^i 5^j)$ (and direct computation verifies $9 \mid B(5^j)$ for $j \in \{7, 8, 9\}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Unique Minimal Counterexample]\label{cor:min46875}
+Every $n = 3^i 5^j < 46875$ satisfies $n^5 \mid u(n)$, whereas $(3^1 \cdot 5^6)^5 \nmid u(46875)$ because $v_5(u(46875)) = 25 < 30$. Thus $n = 46875$ is the unique smallest counterexample to OEIS \texttt{A357567} Conjecture~4.
+\end{corollary}
+
+\section{Elementary Harmonic and Binomial Engine for Theorem~\ref{thm:master}}
+
+For $p = 5$, direct integer arithmetic modulo $3125$ gives $H_2 \equiv 1195$, $W = 25 H_2 \equiv 1750$, $A(4) = 33001 \equiv 1 + W$, $A(5) = 819005 \equiv 5 - 7W$, $2 B(4) = 2502 \equiv 2 + 5W$, and $2 B(5) = 22506 \equiv 6 - 5W \pmod{3125}$.
+
+Assume henceforth that $p \ge 7$ is prime. Write $H_s = \sum_{k=1}^{p-1} k^{-s}$, $H_{k-1}^{(s)} = \sum_{j=1}^{k-1} j^{-s}$, $e_2(k-1) = \sum_{1 \le i < j < k} (ij)^{-1}$, $S_{2,1} = \sum_{k=1}^{p-1} H_{k-1}^{(1)}/k^2$, $S_{2,2} = \sum_{1 \le j < k < p} (jk)^{-2}$, and $S_{3,1} = \sum_{1 \le j < k < p} j^{-1} k^{-3}$ in $\Zp$.
+
+\begin{lemma}[Dual Binomial Identity]\label{lem:dual}
+For every $n \in \N$, $B(n) = \sum_{k=0}^{n} (-1)^{n-k} \binom{n}{k} \binom{n+k}{k}^2$. In particular, $B(n) \equiv 1 \pmod{2}$.
+\end{lemma}
+
+\begin{proof}
+Induction on $d$ gives the forward-difference identity $\sum_{m=0}^{d} (-1)^{d-m} \binom{d}{m} \binom{a+m}{n} = \binom{a}{n-d}$ ($0 \le d \le n$). Expanding one factor $\binom{n+k}{k} = \sum_{j=0}^{k} \binom{n}{j}\binom{k}{j}$ via Chu--Vandermonde, swapping summation order, and applying $\binom{n}{k}\binom{k}{j} = \binom{n}{j}\binom{n-j}{k-j}$ evaluates the alternating sum at $d = a = n - j$ to $\sum_{j=0}^{n} \binom{n}{j}^2 \binom{n+j}{j} = B(n)$. Reducing modulo $2$ via $\binom{n}{k}^2 \equiv (-1)^{n-k}\binom{n}{k} \pmod{2}$ at $d = a = n$ yields $B(n) \equiv \binom{n}{0} = 1 \pmod{2}$.
+\end{proof}
+
+\begin{lemma}[Harmonic Congruences]\label{lem:harm}
+For every prime $p \ge 7$:
+(1) $p \mid H_s$ for $1 \le s \le 4$;
+(2) $p^2 \mid H_3$;
+(3) $2 H_1 + p H_2 \equiv 0 \pmod{p^4}$, so $p^2 \mid H_1$ and $2 p H_1 \equiv -W \pmod{p^5}$;
+(4) $p \mid S_{2,2}$ and $p \mid S_{3,1}$.
+\end{lemma}
+
+\begin{proof}
+Since $(\Z/p\Z)^\times$ is cyclic of order $p - 1 \ge 6$, multiplying by a generator proves (1). Pairing $k$ with $p - k$ via $k^{-3} + (p-k)^{-3} \equiv -3p k^{-4} \pmod{p^2}$ gives $2 H_3 \equiv -3 p H_4 \equiv 0 \pmod{p^2}$, proving (2). Summing the exact identity $\frac{1}{k} + \frac{1}{p-k} + \frac{p}{k^2} + \frac{p^2}{k^3} + \frac{p^3}{k^4} = \frac{p^4}{k^4(p-k)}$ over $1 \le k \le p-1$ and applying (1)--(2) proves (3). Finally, $2 S_{2,2} = H_2^2 - H_4 \equiv 0 \pmod{p}$, and the involution $(j,k) \mapsto (p-k,p-j)$ shows $S_{3,1} \equiv S_{1,3} \pmod{p}$ with $S_{3,1} + S_{1,3} = H_1 H_3 - H_4 \equiv 0 \pmod{p}$, proving (4).
+\end{proof}
+
+\begin{lemma}[Generalized Central Binomials]\label{lem:binom}
+For every prime $p \ge 7$ and $a \ge 1$, $\binom{ap}{p} \equiv a - \frac{a^2(a-1)}{2} W \pmod{p^5}$. Consequently, $-3\binom{p}{p} + 3\binom{2p}{p} - \binom{3p}{p} \equiv 3W$ and $4\binom{p}{p} - 6\binom{2p}{p} + 4\binom{3p}{p} - \binom{4p}{p} \equiv 0 \pmod{p^5}$.
+\end{lemma}
+
+\begin{proof}
+Write $\binom{ap}{p} = a \prod_{k=1}^{p-1}(1 + \frac{(a-1)p}{k}) = a \sum_{m=0}^{p-1} ((a-1)p)^m e_m$. Newton's identities and Lemma~\ref{lem:harm} give $e_1 = H_1$, $2 e_2 \equiv -H_2 \pmod{p^4}$, $p^2 \mid e_3$, and $p \mid e_4$, leaving only $m \le 2$ modulo $p^5$. Evaluating at $a = 1, 2, 3, 4$ proves both finite-difference identities.
+\end{proof}
+
+\begin{lemma}[The $g(x)$ Polynomial Method]\label{lem:gx}
+For every prime $p \ge 7$, $\sum_{m=1}^{p-1} m^{-2} (H_{m-1}^{(1)})^2 \equiv 0 \pmod{p}$, $\sum_{m=1}^{p-1} m^{-2} e_2(m-1) \equiv 0 \pmod{p}$, and $2 p^3 S_{2,1} \equiv 3 W \pmod{p^5}$.
+\end{lemma}
+
+\begin{proof}
+Define $g(x) = \sum_{k=1}^{p-1} g_k x^k \in \Z[x]$ by $p \cdot g(x) = (1-x)^p - 1 + x^p$. For $1 \le k \le p-1$, $g_k = \frac{(-1)^k}{k}\binom{p-1}{k-1} \equiv -k^{-1} + p k^{-1} H_{k-1}^{(1)} \pmod{p^2}$. Write $g(x) \equiv f(x) + p d(x) \pmod{p^2}$ with $f_k = -k^{-1}$ and $d_k = k^{-1} H_{k-1}^{(1)}$. Then $[x^m] f(x)^2 = \sum_{i=1}^{m-1} \frac{1}{i(m-i)} = \frac{2}{m} H_{m-1}^{(1)}$, and modulo $p$, $H_{p-m-1}^{(1)} \equiv H_{m-1}^{(1)} + \frac{1}{m} \pmod{p}$.
+
+Extracting $[x^p]$ from $(p \cdot g(x))^4 = ((1-x)^p - 1 + x^p)^4$ leaves only the $(x^p)^0$ term $((1-x)^p - 1)^4$, which by Lemma~\ref{lem:binom} gives $p^4 [x^p] g(x)^4 \equiv 0 \pmod{p^5}$, so $[x^p] f(x)^4 \equiv 0 \pmod{p}$. Expanding $[x^p] f(x)^4 = \sum_{m=1}^{p-1} ([x^m]f^2)([x^{p-m}]f^2) \equiv -4\sum_{m=1}^{p-1} m^{-2} (H_{m-1}^{(1)})^2 - 4 S_{3,1} \pmod{p}$ and applying Lemma~\ref{lem:harm}(4) yields $\sum_{m=1}^{p-1} m^{-2} (H_{m-1}^{(1)})^2 \equiv 0 \pmod{p}$; since $2 e_2(m-1) = (H_{m-1}^{(1)})^2 - H_{m-1}^{(2)}$, subtracting $S_{2,2} \equiv 0 \pmod{p}$ gives $\sum_{m=1}^{p-1} m^{-2} e_2(m-1) \equiv 0 \pmod{p}$.
+
+Similarly, extracting $[x^p]$ from $(p \cdot g(x))^3$ and applying Lemma~\ref{lem:binom} gives $p^3 [x^p] g(x)^3 \equiv 3 W \pmod{p^5}$. Modulo $p^2$, $[x^p] g(x)^3 \equiv [x^p] f(x)^3 + 3p [x^p](f(x)^2 d(x))$. The $3p$-term vanishes modulo $p^2$ by the preceding identity, and using $-(p-m)^{-1} \equiv m^{-1} + p m^{-2} \pmod{p^2}$ gives $[x^p] f(x)^3 \equiv 2 S_{2,1} + 2p S_{3,1} \equiv 2 S_{2,1} \pmod{p^2}$. Multiplying by $p^3$ gives $2 p^3 S_{2,1} \equiv 3W \pmod{p^5}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master} and Corollary~\ref{cor:bala12}]
+Expanding $\binom{p-1}{k}^2 \binom{p-1+k}{k}^2$ and $\binom{p}{k}^2 \binom{p+k}{k}^2$ for $1 \le k \le p-1$ modulo $p^5$ and applying Lemma~\ref{lem:harm} and Lemma~\ref{lem:binom} yields $A(p-1) \equiv 1 + W$ and $A(p) \equiv 1 + (2-2W)^2 + W \equiv 5 - 7W \pmod{p^5}$. Expanding $\binom{p}{k}^2 \binom{p+k}{k}$ and (via Lemma~\ref{lem:dual}) $(-1)^k \binom{p-1}{k} \binom{p-1+k}{k}^2$ modulo $p^5$ and substituting Lemmas~\ref{lem:harm}, \ref{lem:binom}, and \ref{lem:gx} yields $2 B(p) \equiv 2(3 - W) - 2 p^3 S_{2,1} \equiv 6 - 5W$ and $2 B(p-1) \equiv 2(1 + W) + 2 p^3 S_{2,1} \equiv 2 + 5W \pmod{p^5}$.
+
+For Corollary~\ref{cor:bala12}, note $W^2 \equiv 0 \pmod{p^5}$, so $(u_0 + \alpha W)^e (v_0 + \beta W)^f \equiv u_0^e v_0^f + u_0^{e-1} v_0^{f-1} (e \alpha v_0 + f \beta u_0) W \pmod{p^5}$. In every row of Table~\ref{tab:bala12}, the linear $W$-coefficients cancel identically ($e \alpha v_0 \pm f \beta u_0 = 0$). For \textbf{C2(a)}, Lemma~\ref{lem:dual} modulo $2$ gives $2 \mid (B(n) + B(n-1))$. Base values at $p = 3$ and unit conditions $B(p), B(p-1) \not\equiv 0 \pmod{p}$ ($p \ge 5$) complete the proof.
+\end{proof}
+
+\section{3-Adic and 5-Adic Stabilization and Proof of Theorems~\ref{thm:disproof3} and~\ref{thm:char}}
+
+\begin{lemma}[General $3$-Adic Blocks and Lucas Mod $3$]\label{lem:3adic}
+Let $m \ge 0$ and $i \ge 1$.
+\begin{enumerate}
+\item For $0 \le r \le m \cdot 3^{i-1}$, $\binom{m \cdot 3^i}{3r} \equiv \binom{m \cdot 3^{i-1}}{r} \pmod{3^{i+1}}$; for all $r \ge 0$, $\binom{m \cdot 3^i + 3r}{3r} \equiv \binom{m \cdot 3^{i-1} + r}{r} \pmod{3^{i+1}}$; and $3^i \mid \binom{m \cdot 3^i}{k}$ whenever $k \ge 1$ and $3 \nmid k$. Hence for $K = \min(2i, i+1)$ (in particular $K = 4$ for $i \ge 3$ and $K = 2$ for all $i \ge 1$),
+\[
+A(m \cdot 3^i) \equiv A(m \cdot 3^{i-1}) \pmod{3^K}, \qquad B(m \cdot 3^i) \equiv B(m \cdot 3^{i-1}) \pmod{3^K}.
+\]
+\item For every $n \in \N$, $A(n) \equiv (-1)^n \pmod{3}$, and hence $3 \nmid A(n)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $N = m \cdot 3^{i-1}$. Three applications of Pascal's multiplicative identity $(k+1)\binom{M}{k+1} = (M-k)\binom{M}{k}$ and cancellation of $3$ and $r+1$ in $\N$ prove by induction on $r$ the exact integer identities
+\begin{align*}
+\left(\prod_{a=0}^{r-1}(3a+1)(3a+2)\right)\binom{3N}{3r} &= \left(\prod_{a=0}^{r-1}(3N-3a-1)(3N-3a-2)\right)\binom{N}{r}, \\
+\left(\prod_{a=0}^{r-1}(3a+1)(3a+2)\right)\binom{3N+3r}{3r} &= \left(\prod_{a=0}^{r-1}(3N+3a+1)(3N+3a+2)\right)\binom{N+r}{r}.
+\end{align*}
+Since $9N = m \cdot 3^{i+1} \equiv 0 \pmod{3^{i+1}}$ and $9N^2 = m^2 \cdot 3^{2i} \equiv 0 \pmod{3^{i+1}}$, reducing modulo $3^{i+1}$ and cancelling the unit product proves the binomial congruences; splitting $A(3N)$ and $B(3N)$ into $3 \nmid k$ and $k = 3r$ proves (1). For (2), strong induction on $n = 3q + s$ ($s \in \{0, 1, 2\}$) using Lucas's theorem modulo $3$ yields $A(3q) \equiv A(q)$, $A(3q+1) \equiv (1+4)A(q) \equiv -A(q)$, and $A(3q+2) \equiv A(q) \pmod{3}$.
+\end{proof}
+
+\begin{lemma}[General $5$-Adic Blocks]\label{lem:5adic}
+For every $m \ge 0$, $j \ge 1$, and $K = \min(2j, j+2)$, $5^j \mid \binom{m \cdot 5^j}{k}$ whenever $k \ge 1$ and $5 \nmid k$, and
+\[
+A(m \cdot 5^j) \equiv A(m \cdot 5^{j-1}) \pmod{5^K}, \qquad B(m \cdot 5^j) \equiv B(m \cdot 5^{j-1}) \pmod{5^K}.
+\]
+\end{lemma}
+
+\begin{proof}
+Putting $N = m \cdot 5^{j-1}$, five steps of Pascal's identity establish the analogous exact product identities with factors $\prod_{c=1}^{4} (5N \mp 5a - c)$ and $\prod_{c=1}^{4}(5a+c)$. Expanding $\prod_{c=1}^4 (5N \mp 5x - c) - \prod_{c=1}^4 (5x + c)$ yields a multiple of $125N = m \cdot 5^{j+2}$ (the $25N$-term cancels identically), and $5^{2j} \mid \binom{5N}{k}^2$ for $5 \nmid k$ completes the block reduction modulo $5^{\min(2j, j+2)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:disproof3} and~\ref{thm:char} and Corollary~\ref{cor:min46875}]
+For Theorem~\ref{thm:disproof3}, $A(3) = 1445 \equiv 68$, $B(3) = 147 \equiv 66$, $A(9) \equiv 68$, and $B(9) \equiv 66 \pmod{81}$. By Lemma~\ref{lem:3adic}(1) with $m = 1$, $A(3^i) \equiv 68$ and $B(3^i) \equiv 66 \pmod{81}$ for all $i \ge 1$. Writing $B(3^i) = 3 b_i$ with $b_i \equiv 22 \pmod{27}$, we have $b_i^3 \equiv 22^3 \pmod{81}$ and therefore $u(3^i) = 3^{42}(A(3^i)^{25} - 5^{25} b_i^{42})$ satisfies $A(3^i)^{25} - 5^{25} b_i^{42} \equiv 68^{25} - 5^{25} \cdot 22^{42} \equiv 27 \pmod{81}$, so $v_3(u(3^i)) = 45$. At $i \ge 10$, $n^5 = 3^{5i}$ requires $5i \ge 50 > 45$.
+
+For Theorem~\ref{thm:char}, a finite deterministic modular base certificate up to $n = 98415 = 3^9 \cdot 5$ (checked in exact integer arithmetic in \texttt{scripts/bala\_apery\_mod\_p5/verify.py}), combined with Lemma~\ref{lem:3adic} ($\bmod 81$ and $\bmod 9$) and Lemma~\ref{lem:5adic} ($\bmod 5^4, 5^5, 5^9$), yields exact $p$-adic valuations across every line outside the $(i \ge 10, j \ge 7)$ corner:
+\begin{itemize}
+\item $v_3(u(3^i 5^j)) = 45$ for all $i \ge 1, j \in \{0, 1, 2\}$ (from $(15, 45)$ and $(75, 225)$ modulo $81$).
+\item $v_3(u(3^i 5^j)) = 42$ unconditionally whenever $9 \mid B(5^j)$ (including $j \in \{3,\dots,9\}$), and $v_3(u(3^i 5^j)) = 0$ whenever $3 \nmid B(5^j)$, via Lemma~\ref{lem:3adic}(1)--(2).
+\item $v_5(u(5^j)) = 33$ for all $j \ge 1$ (from $j \in \{1,\dots,5\}$ and $5^6$ modulo $5^9$).
+\item $v_5(u(3^i 5^j)) = 25$ for $i \in \{1,3,4,5,7,8,9\}, j \ge 1$ ($\bmod 5^4$), and $25 \le v_5(u(3^i 5^j)) \le 29$ for $i \in \{2,6\}, j \ge 1$ ($\bmod 5^5$).
+\end{itemize}
+Comparing $(v_3(u), v_5(u))$ against $(5i, 5j)$ yields $(3^i 5^j)^5 \mid u(3^i 5^j) \iff (i, j) \in S_{58}$ on all of $i \le 9 \lor j \le 6$, and proves $(3^i 5^j)^5 \nmid u(3^i 5^j)$ whenever $i \ge 10, j \ge 7$ and $v_3(B(5^j)) \ne 1$. Since $3^{10} = 59049 > 46875$, $5^7 = 78125 > 46875$, and $3^9 \cdot 5^3 = 2460375 > 46875$, every $n = 3^i 5^j < 46875$ lies in $S_{58}$, whereas $(1, 6) \notin S_{58}$ fails at $46875 = 3^1 \cdot 5^6$ since $v_5(u(46875)) = 25 < 30$.
+\end{proof}
+
+\section{Lean~4 Formalization and Exact Verification}
+
+All results are formalized in Lean~4 (\texttt{v4.33.1}, Mathlib \texttt{v4.33.1}, \texttt{autoImplicit = false}):
+\begin{itemize}
+\item \texttt{SolvedConjectures/HarmonicModP5.lean} (64 public theorems/lemmas: 23 theorems and 41 helper lemmas) and \texttt{SolvedConjectures/BalaAperyModP5.lean} (55 public theorems/lemmas: 43 theorems and 12 helper lemmas): complete unconditional formalization of Theorem~\ref{thm:master}, Corollary~\ref{cor:bala12}, and Theorem~\ref{thm:disproof3}.
+\item \texttt{SolvedConjectures/A357567Characterization.lean} (49 public theorems/lemmas, plus \texttt{S58} and \texttt{FiniteBaseCertificate}): formalizes Theorem~\ref{thm:char} and Corollary~\ref{cor:min46875} relative to \texttt{FiniteBaseCertificate} (checked deterministically in \texttt{scripts/bala\_apery\_mod\_p5/verify.py}) and the single open $(i \ge 10, j \ge 7, v_3(B(5^j)) = 1)$ corner condition \texttt{htail} in \texttt{theorem4\_full\_characterization\_conditional}.
+\end{itemize}
+Both \texttt{lake --wfail build} and \texttt{AuditAxioms.lean} pass with zero warnings and confirm all 168 public theorems/lemmas in these three modules (and all 224 repository-wide) depend solely on \texttt{[propext, Classical.choice, Quot.sound]}. Exact Python verification (\texttt{scripts/bala\_apery\_mod\_p5/verify.py}, 4,821 integer/rational checks, zero floats) and \texttt{pytest} (10 tests) independently check every lemma, all 16 fields of \texttt{FiniteBaseCertificate}, and negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{Bala2022} P.~Bala, \emph{Some conjectural supercongruences for the Ap\'ery numbers}, October 27, 2022, \url{https://oeis.org/A357956/a357956.pdf}.
+\bibitem{Beukers1985} F.~Beukers, \emph{Some congruences for the Ap\'ery numbers}, J.\ Number Theory \textbf{21} (1985), 141--155.
+\bibitem{BlancoGomez2026} R.~Blanco G\'omez, \emph{Second-order supercongruences: Ap\'ery numbers, sums of binomial powers and Bala's $p^{3r+3}$ conjectures}, Zenodo, October 18, 2026, \texttt{doi:10.5281/zenodo.23444846}.
+\bibitem{Coster1988} M.~J.~Coster, \emph{Supercongruences}, PhD thesis, Universiteit Leiden, 1988.
+\bibitem{Gessel1982} I.~Gessel, \emph{Some congruences for Ap\'ery numbers}, J.\ Number Theory \textbf{14} (1982), 362--368.
+\bibitem{Liu2018} J.-C.~Liu, \emph{On two supercongruences for Ap\'ery numbers}, \texttt{arXiv:1803.11442} (2018).
+\bibitem{OEISA357567} OEIS Foundation Inc., \emph{Entry A357567}, \url{https://oeis.org/A357567} (accessed November 29, 2026).
+\bibitem{Straub2014} A.~Straub, \emph{Multivariate Ap\'ery numbers and supercongruences of rational functions}, Algebra \& Number Theory \textbf{8} (2014), no.~8, 1985--2008.
+\bibitem{Sun2018} Z.-H.~Sun, \emph{Supercongruences involving Ap\'ery numbers}, \texttt{arXiv:1803.10051} (2018).
+\end{thebibliography}
+
+\end{document}

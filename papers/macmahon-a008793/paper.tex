@@ -1,0 +1,153 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title[MacMahon Plane Partition Supercongruences (OEIS A008793)]{MacMahon Box Plane Partition Supercongruences and a Sharper Modulo $3^{4r+1}$ Refinement}
+
+\author{Enze Long}
+\address{Independent Researcher}
+\thanks{Portions of the Lean~4 formalization and computational verification were developed with AI assistance; all formal proofs are machine-checked by the Lean~4 kernel and all finite certificates are verified in exact integer arithmetic. Code and formalization: \url{https://github.com/lavidal/SolvedConjectures}.}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 11B65, 11A07; Secondary 05A17, 68V15}
+\keywords{Plane partitions, MacMahon formula, hyperfactorials, supercongruences, OEIS A008793, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+Let $H(n) = \prod_{k=0}^{n-1} k!$ denote the hyperfactorial and let $a(n) = H(n)^3 H(3n) / H(2n)^3$ (OEIS \texttt{A008793}) be MacMahon's count of plane partitions inside an $n \times n \times n$ box. We present an unconditional, self-contained proof and Lean~4 (\texttt{v4.33.1}) formalization of Peter Bala's April 2022 supercongruence conjecture $a(n p^r) \equiv a(n p^{r-1})^p \pmod{p^{4r}}$ for every prime $p$ and all integers $n, r \ge 1$, together with a strictly sharper refinement at $p = 3$:
+\[
+a(n \cdot 3^r) \equiv a(n \cdot 3^{r-1})^3 \pmod{3^{4r+1}} \qquad (\forall\, n, r \ge 1).
+\]
+Our proof derives integrality and $2$-adic parity $2 \mid a(n)$ ($n \ge 1$) directly from a four-interval divisor kernel, cancels all prime powers via $3\binom{N}{2} + \binom{3N}{2} - 3\binom{2N}{2} = 0$, collapses paired residue-block ratios by nilpotence to modular inverse-square sums, and vanishes via elementary finite sums of squares without external classical theorems. Earlier proofs of the $\bmod p^{4r}$ statement were posted in~\cite{rbajaj5} and~\cite{oma13260}, whereas the sharper $\bmod 3^{4r+1}$ refinement appears to be new. All 56 public theorems and lemmas compile in Lean~4 using solely \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+By MacMahon's box plane partition formula~\cite{MacMahon1916} (whose arithmetic and $2$-adic divisibility properties were further studied in~\cite{AmdeberhanMoll2011}), the number of plane partitions contained in an $n \times n \times n$ box (OEIS \texttt{A008793}~\cite{OEISA008793}, equivalently lozenge tilings of a regular hexagon of side length $n$) is
+\[
+a(n) = \prod_{i=1}^{n} \prod_{j=1}^{n} \frac{n + i + j - 1}{i + j - 1} = \frac{H(n)^3 H(3n)}{H(2n)^3} \qquad (n \ge 0),
+\]
+where $H(m) = \prod_{k=0}^{m-1} k!$ ($H(0) = 1$). On April 7, 2022, Peter Bala conjectured on OEIS \texttt{A008793} that $a(n p^r) \equiv a(n p^{r-1})^p \pmod{p^{4r}}$ for every prime $p$ and all $n, r \ge 1$. Prior to our publication, an informal proof with Python checks was posted in~\cite{rbajaj5} (July 30, 2026) and a Lean~4 proof of the $\bmod p^{4r}$ statement was merged in~\cite{oma13260} (November 28, 2026). Neither source proves the strictly stronger congruence at $p = 3$ in Theorem~\ref{thm:three}.
+
+\begin{theorem}[Bala's OEIS \texttt{A008793} Supercongruence]\label{thm:main}
+For every prime $p$ and all integers $n, r \ge 1$,
+\[
+a(n p^r) \equiv a(n p^{r-1})^p \pmod{p^{4r}}.
+\]
+\end{theorem}
+
+\begin{theorem}[Sharper $p = 3$ Refinement]\label{thm:three}
+For all integers $n, r \ge 1$,
+\[
+a(n \cdot 3^r) \equiv a(n \cdot 3^{r-1})^3 \pmod{3^{4r+1}}.
+\]
+\end{theorem}
+
+\section{Divisor Kernel, Integrality, and Cleared Prime-Power Identity}
+
+Swapping the order of product in $H(m)$ gives $H(m) = \prod_{t=1}^{m-1} t^{m-t}$.
+
+\begin{lemma}[Divisor Kernel, Integrality, and Parity]\label{lem:kernel}
+For integers $m \ge 0$ and $d \ge 1$, set $Q = \lfloor m/d \rfloor$, $T(m, d) = \sum_{j=1}^{Q} (m - jd)$, and $S_d(n, d) = 3 T(n, d) + T(3n, d) - 3 T(2n, d)$. Then:
+\begin{enumerate}
+\item $2\,T(m, d) = \lfloor m/d \rfloor (m + (m \bmod d) - d)$.
+\item Writing $n = q d + r$ with $0 \le r < d$, $S_d(n, d) \in \{0, 3r - d, 2d - 3r\}$ according to the four intervals for $r/d$; in particular $S_d(n, d) \ge 0$, and $S_d(n, 2) = 1$ for odd $n$.
+\item $H(2n)^3 \mid H(n)^3 H(3n)$ for all $n \ge 0$, so $a(n) \in \Z_{>0}$.
+\item $2 \mid a(n)$ for every $n \ge 1$ (and hence $4 \mid a(n)^2$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Reindexing $j \mapsto Q - 1 - j$ in $T(m, d)$ yields (1), and substituting $n = qd + r$ cancels all $q$-terms in $2 S_d(n, d)$ across the four intervals $[0, d/3)$, $[d/3, d/2)$, $[d/2, 2d/3)$, and $[2d/3, d)$, proving (2). By Legendre's formula, $v_p(H(m)) = \sum_{e \ge 1} T(m, p^e)$, so $v_p(H(n)^3 H(3n)) - v_p(H(2n)^3) = \sum_{e \ge 1} S_d(n, p^e) \ge 0$ for every prime $p$, establishing (3). For odd $n$, $v_2(a(n)) \ge S_d(n, 2) = 1$; general $n = 2^r m$ ($m$ odd) follows by induction on $r$ via Lemma~\ref{lem:cleared} at $p = 2$.
+\end{proof}
+
+For a prime $p$ and $m \ge 0$, define the $p$-coprime hyperfactorial $H_p^*(m) := \prod_{1 \le t < m,\, p \nmid t} t^{m-t}$.
+
+\begin{lemma}[Cleared Identity]\label{lem:cleared}
+For every prime $p$ and integer $N \ge 0$, $H(pN) = p^{p\binom{N}{2}} H(N)^p H_p^*(pN)$, and consequently
+\[
+a(pN)\, H_p^*(2pN)^3 = a(N)^p\, H_p^*(pN)^3\, H_p^*(3pN).
+\]
+\end{lemma}
+
+\begin{proof}
+Splitting $H(pN)$ into $p \mid t$ and $p \nmid t$ pulls out $p^{p\binom{N}{2}} H(N)^p$. Since $3\binom{N}{2} + \binom{3N}{2} - 3\binom{2N}{2} = 0$ identically, all powers of $p$ cancel in the ratio definition of $a(pN)$.
+\end{proof}
+
+\section{Unit-Group Pairing, Nilpotent Collapse, and Block Sums}
+
+Fix a prime $p$, exponent $E \ge 1$, and $M = p N$ ($N \ge 1$) with $p^{k+1} \mid M$ ($k = r - 1$). Put
+\[
+E = \begin{cases} 4k + 4 & \text{if } p \ge 5, \\ 4k + 5 & \text{if } p = 3, \\ 4k + 2 & \text{if } p = 2. \end{cases}
+\]
+In $(\Z/p^E\Z)^\times$, let $R = H_p^*(M)^3 H_p^*(3M) H_p^*(2M)^{-3}$, and define $\mathrm{unitPow}(t, z)$ as $(t \bmod p^E)^z$ when $p \nmid t$ and $1$ when $p \mid t$. Grouping $[0, 3M)$ into three blocks of length $M$ gives $R = \prod_{u=1}^{M-1} T(u)$, where
+\[
+T(u) := \mathrm{unitPow}(u, -u)\, \mathrm{unitPow}(M+u, 2u-M)\, \mathrm{unitPow}(2M+u, M-u).
+\]
+
+\begin{lemma}[Pairing and Nilpotent Collapse]\label{lem:collapse}
+For $1 \le u < M$ with $p \nmid u$, set $x = M u^{-1} \in \Z/p^E\Z$. Then $T(u) T(M - u) = (1 + \delta_A)^u (1 + \delta_B)^M$, where
+\[
+\delta_A = \frac{3 x^3 (x - 2)}{(1 + 2x)(1 - 2x)^2}, \qquad \delta_B = \frac{-3 x^2}{1 - x^2}.
+\]
+Under each choice of $(p, E)$ above, $3 x^4 = 3 M x^4 = \delta_A^2 = \delta_B^2 = \delta_A \delta_B = (-9 M^3)^2 = 0$ in $\Z/p^E\Z$, so for every $L \ge 1$,
+\[
+\prod_{u=1}^{L-1} T(u) T(M - u) = 1 + (-9 M^3) \sum_{\substack{1 \le u < L \\ p \nmid u}} u^{-2} \qquad \text{in } \Z/p^E\Z.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $-u + (2u - M) + (M - u) = 0$, the factors of $u$ and $-u$ cancel in $T(u) T(M-u) = A^u B^M$, and polynomial expansion gives $A - 1 = \delta_A$ and $B - 1 = \delta_B$. Checking $p$-adic valuations shows $v_p(3x^4), v_p(\delta_A^2), v_p(\delta_B^2), v_p(\delta_A\delta_B) \ge E$ in all three regimes ($p \ge 5$, $p=3$, $p=2$). Hence $\delta_A = -6x^3$, $M \delta_B = -3 M x^2$, and $(1 + \delta_A)^u (1 + \delta_B)^M = 1 - 6u x^3 - 3M x^2 = 1 - 9 M^3 u^{-2}$. Squaring $(-9M^3)^2 = 0$ linearizes the finite product.
+\end{proof}
+
+\begin{lemma}[Block Inverse-Square Sums]\label{lem:blocks}
+For any prime $p$, $1 \le a \le E$, and $p^a \mid L$,
+\[
+\sum_{\substack{1 \le u < L \\ p \nmid u}} u^{-2} \equiv \frac{L}{p^a} \sum_{\substack{0 \le v < p^a \\ p \nmid v}} v^2 \pmod{p^a},
+\qquad \text{and} \qquad
+p^a \;\Big|\; 6 \sum_{\substack{0 \le v < p^a \\ p \nmid v}} v^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Partitioning $[0, L)$ into $L/p^a$ blocks of length $p^a$ and applying $u \mapsto u^{-1}$ on $(\Z/p^a\Z)^\times$ proves the congruence. For $a \ge 2$, subtracting the $p \mid v$ sub-sum via $6 \sum_{v=0}^{m-1} v^2 = (m-1)m(2m-1)$ gives $(p^a - 1) p^a (2p^a - 1) - p^2 (p^{a-1}-1) p^{a-1} (2p^{a-1}-1)$, which is divisible by $p^a$ (and similarly $(p-1)p(2p-1)$ at $a = 1$).
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:three}]
+Write $N = n p^{r-1}$, $M = p N = n p^r$, and $k = r - 1$.
+
+\emph{Case $p \ge 5$ ($E = 4r$):} By Lemma~\ref{lem:collapse} with $L = M$ and Lemma~\ref{lem:blocks} with $a = k + 1$ (since $\gcd(p, 6) = 1$), $p^{k+1}$ divides $\sum_{1 \le u < M,\, p \nmid u} u^{-2}$, while $p^{3(k+1)} \mid -9 M^3$, so $R^2 = 1$ in $\Z/p^{4r}\Z$. Since $M \equiv 0 \pmod{p}$ implies $T(u) \equiv 1 \pmod{p}$, we have $R \equiv 1 \pmod{p}$, so $R + 1 \equiv 2$ is a unit and $R = 1$ in $\Z/p^{4r}\Z$. Lemma~\ref{lem:cleared} finishes the case.
+
+\emph{Case $p = 3$ ($E = 4r + 1$, Theorem~\ref{thm:three}):} If $k = 0$ ($r = 1$), $3^5 \mid -9 M^3$ directly. If $k = k' + 1 \ge 1$, Lemma~\ref{lem:blocks} with $a = k' + 1$ and $\gcd(3, 2) = 1$ gives $3^{k'} \mid \sum_{3 \nmid v} v^2$, and $3 \mid (M/3^{k'+1})$ yields $3^{k'+1} \mid \sum_{1 \le u < M,\, 3 \nmid u} u^{-2}$. Together with $3^{2 + 3(k'+2)} \mid -9 M^3$, we get $R^2 = 1$ and again $R = 1$ in $\Z/3^{4r+1}\Z$.
+
+\emph{Case $p = 2$ ($E = 4r - 2$):} Pairing $u \leftrightarrow 2N - u$ directly gives $R = T(N) \prod_{u=1}^{N-1} T(u) T(2N-u)$. For $k = 0$ ($r = 1, E = 2$), direct evaluation gives $T(N) = 1$ and $R = 1 \pmod{4}$. For $k = k' + 1 \ge 1$, $N$ is even so $T(N) = 1$, and Lemma~\ref{lem:blocks} at $L = N$, $a = k' + 1$ gives $2^{k'} \mid \sum_{1 \le u < N,\, 2 \nmid u} u^{-2}$, yielding $R = 1$ in $\Z/2^{4r-2}\Z$. Finally, Lemma~\ref{lem:kernel}(4) gives $4 \mid a(N)^2$, so multiplying $a(N)^2 (H_2^*(2N)^3 H_2^*(6N) - H_2^*(4N)^3)$ lifts divisibility from $2^{4r-2}$ to $2^{4r}$, and cancelling the odd unit $H_2^*(4N)^3$ proves $a(2N) \equiv a(N)^2 \pmod{2^{4r}}$.
+\end{proof}
+
+\section{Lean~4 Formalization and Exact Verification}
+
+Everything above is formalized unconditionally in \texttt{SolvedConjectures/MacMahonA008793.lean} (Lean~4 \texttt{v4.33.1}, Mathlib \texttt{v4.33.1}, \texttt{autoImplicit = false}): 64 public declarations (8 definitions and 56 theorems/lemmas, with \texttt{bala\_A008793\_supercongruence} and \texttt{bala\_A008793\_three} as main theorems), zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms. Both \texttt{lake --wfail build} and \texttt{AuditAxioms.lean} pass with all 56 public theorems/lemmas (and all 224 repository-wide) depending solely on \texttt{[propext, Classical.choice, Quot.sound]}. The deterministic verifier \texttt{scripts/macmahon\_a008793/verify.py} (5,657 exact integer/rational checks, zero floats) and \texttt{pytest} (7 tests) verify all lemmas, composite $n$, sharpness at $p = 2, 3, 5$, and negative controls.
+
+\begin{thebibliography}{9}
+\bibitem{AmdeberhanMoll2011} T.~Amdeberhan and V.~H.~Moll, \emph{Arithmetic Properties of Plane Partitions}, Electron.\ J.\ Combin.\ \textbf{18}(2) (2011), \texttt{doi:10.37236/1997}.
+\bibitem{MacMahon1916} P.~A.~MacMahon, \emph{Combinatory Analysis}, Vol.~2, Cambridge University Press, 1916.
+\bibitem{OEISA008793} OEIS Foundation Inc., \emph{Entry A008793} (Peter Bala formula entry, April 7, 2022), \url{https://oeis.org/A008793}.
+\bibitem{oma13260} \texttt{lefttosolve2/open-math-agents}, \emph{PR \#13260: oeis-a008793}, merged November 28, 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/13260}.
+\bibitem{rbajaj5} \texttt{rbajaj5/a183068-supercongruence}, \emph{PR \#78: Prove the A008793 cube-plane-partition tower}, July 30, 2026, \url{https://github.com/rbajaj5/a183068-supercongruence/pull/78}.
+\end{thebibliography}
+
+\end{document}
