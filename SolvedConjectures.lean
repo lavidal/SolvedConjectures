@@ -2,3 +2,5 @@ import SolvedConjectures.HarmonicModP5
 import SolvedConjectures.BalaAperyModP5
 import SolvedConjectures.A357567Characterization
 import SolvedConjectures.MacMahonA008793
+import SolvedConjectures.ProductMetricCovering
+import SolvedConjectures.JavaheriCyclicIneq

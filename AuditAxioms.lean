@@ -11,7 +11,7 @@ example : ¬ ((59049 : ℤ) ^ 5 ∣ BalaAperyModP5.uA357567 59049) := by
     exact pow_dvd_pow (3 : ℤ) (by omega : 46 ≤ 50)
   exact (BalaAperyModP5.uA357567_three_pow_valuation 10 (by omega)).2 (dvd_trans h46 h)
 
--- Axiom audit covering all 224 public theorem/lemma declarations across SolvedConjectures.
+-- Axiom audit covering all 243 public theorem/lemma declarations across SolvedConjectures.
 
 -- SolvedConjectures/HarmonicModP5.lean (64: 23 theorems + 41 lemmas)
 #print axioms BalaAperyModP5.add_one_mul_choose_eq
@@ -244,3 +244,26 @@ example : ¬ ((59049 : ℤ) ^ 5 ∣ BalaAperyModP5.uA357567 59049) := by
 #print axioms MacMahonA008793.bala_A008793_three
 #print axioms MacMahonA008793.bala_A008793_two
 #print axioms MacMahonA008793.bala_A008793_supercongruence
+
+-- SolvedConjectures/ProductMetricCovering.lean (10: 2 theorems + 8 lemmas)
+#print axioms ProductMetricCovering.cov_le_card
+#print axioms ProductMetricCovering.exists_not_covered_of_lt_cov
+#print axioms ProductMetricCovering.sumProd_dist_def
+#print axioms ProductMetricCovering.cov_two_two_ge_four
+#print axioms ProductMetricCovering.x4_dist_eq
+#print axioms ProductMetricCovering.y7_dist_eq
+#print axioms ProductMetricCovering.cov_X4_eq_two
+#print axioms ProductMetricCovering.cov_Y7_eq_three
+#print axioms ProductMetricCovering.cov_X4_Y7_le_five
+#print axioms ProductMetricCovering.not_cieliebak_covering_conjecture
+
+-- SolvedConjectures/JavaheriCyclicIneq.lean (9: 9 theorems + 0 lemmas)
+#print axioms JavaheriCyclicIneq.conjecture1_false_boundary_1_6_n3
+#print axioms JavaheriCyclicIneq.conjecture1_false_strict_interior_2_9_n3
+#print axioms JavaheriCyclicIneq.conjecture1_false_boundary_1_4_n4
+#print axioms JavaheriCyclicIneq.conjecture1_false_symmetric_quarter_n4
+#print axioms JavaheriCyclicIneq.counterexample_1_2_n7
+#print axioms JavaheriCyclicIneq.counterexample_1_3_n5
+#print axioms JavaheriCyclicIneq.counterexample_2_2_n6
+#print axioms JavaheriCyclicIneq.ineq_1_2_n6
+#print axioms JavaheriCyclicIneq.ineq_1_2_n6_rpow

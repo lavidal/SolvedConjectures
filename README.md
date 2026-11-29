@@ -11,6 +11,10 @@ Self-contained proofs, counterexamples, LaTeX preprints, Lean 4 formalizations, 
 | :---: | :--- | :--- | :--- | :---: | :--- |
 | 1 | [OEIS A357567 Conj. 4 & Bala mod $p^5$ Apéry supercongruences](papers/bala-apery-mod-p5/) | Number Theory | Disproof ($v_3(u(3^i)) = 45$); $S_{58}$ characterization & unique minimal counterexample $46875 = 3 \cdot 5^6$; unified elementary proof of C1(a)–C6(b) | Lean 4 (Thms 1–3 complete; Thm 4 formal + exact cert) | [Paper](papers/bala-apery-mod-p5/paper.tex) · [Proof](papers/bala-apery-mod-p5/PROOF.md) · [Lean](SolvedConjectures/A357567Characterization.lean) · [Script](scripts/bala_apery_mod_p5/verify.py) |
 | 2 | [OEIS A008793 MacMahon plane partition supercongruences](papers/macmahon-a008793/) | Combinatorics / Number Theory | Proof of $a(np^r) \equiv a(np^{r-1})^p \pmod{p^{4r}}$ for all primes $p$, plus sharper $\bmod\, 3^{4r+1}$ refinement at $p = 3$ | Lean 4 (complete, unconditional) | [Paper](papers/macmahon-a008793/paper.tex) · [Proof](papers/macmahon-a008793/PROOF.md) · [Lean](SolvedConjectures/MacMahonA008793.lean) · [Script](scripts/macmahon_a008793/verify.py) |
+| 3 | [Product metric covering numbers (`arXiv:2611.15599` Conj. 1.1)](papers/cieliebak-product-metric-covering/) | Metric & Discrete Geometry | Minimal $4 \times 7$ circle disproof ($\operatorname{cov} = 5 < 2 \cdot 3$), minimality & manifold/hybrid variants, plus general $(2, 2) \to \ge 4$ theorem | Lean 4 (Disproof & $(2,2)$ bound) + Z3 | [Paper](papers/cieliebak-product-metric-covering/paper.tex) · [Proof](papers/cieliebak-product-metric-covering/PROOF.md) · [Lean](SolvedConjectures/ProductMetricCovering.lean) · [Script](scripts/cieliebak_product_metric_covering/verify.py) |
+| 4 | [Cyclic arrangement inequality (`arXiv:2610.33653` Conj. 1.3)](papers/javaheri-cyclic-arrangement-inequality/) | Analysis / Inequalities | Disproof on boundary & interior ($n = 3, 4$), full $n = 2$ characterization, and exact SOS proofs of $N(1, 2) = 6$, $N(1, 3) = 4$, $N(2, 2) = 5$ | Lean 4 (Disproofs & $N(1,2)$) + Exact SOS | [Paper](papers/javaheri-cyclic-arrangement-inequality/paper.tex) · [Proof](papers/javaheri-cyclic-arrangement-inequality/PROOF.md) · [Lean](SolvedConjectures/JavaheriCyclicIneq.lean) · [Script](scripts/javaheri_cyclic_arrangement_inequality/verify.py) |
+| 5 | [Zombie damage number of cographs (`arXiv:2607.16382` Conj. 20)](papers/zombie-damage-cograph-exact/) | Graph Theory | Complete proof of $\operatorname{zdmg}(G) = q(H_{(1)}) + q(H_{(2)})$ for all finite simple connected universal-free cographs | Complete proof + exact verifier | [Paper](papers/zombie-damage-cograph-exact/paper.tex) · [Proof](papers/zombie-damage-cograph-exact/PROOF.md) · [Script](scripts/zombie_damage_cograph_exact/verify.py) |
+| 6 | [Sun 2D zero-sum conjecture (`arXiv:2606.18234` Conj. 1.2)](papers/sun-2606-18234-zero-sum/) | Additive Combinatorics | Hypercube bound $s_r(n) \ge 2(2^r-1)(n-1)+1$; disproof of $s_2(n)=4n+1$ ($n \ge 4$) and $t_2(n)=4n+1$ ($\gcd(n,6)=1, n \ge 5$); Howell certificates ($s_2(3)=13, s_1(4\text{--}7)$) | Complete proof + exact verifier | [Paper](papers/sun-2606-18234-zero-sum/paper.tex) · [Proof](papers/sun-2606-18234-zero-sum/PROOF.md) · [Script](scripts/sun_2606_18234_zero_sum/verify.py) |
 
 See each entry's overview page and `paper.tex` for full theorem statements, Lean declaration maps, and prior-work attribution.
 
@@ -19,11 +23,11 @@ See each entry's overview page and `paper.tex` for full theorem statements, Lean
 | Path | Description |
 | :--- | :--- |
 | [`lean-toolchain`](lean-toolchain), [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json) | Root Lean 4 (`v4.33.1`) / Mathlib (`v4.33.1`) Lake project (`autoImplicit = false`) |
-| [`SolvedConjectures.lean`](SolvedConjectures.lean), [`SolvedConjectures/`](SolvedConjectures/) | Lean 4 library modules (`HarmonicModP5`, `BalaAperyModP5`, `A357567Characterization`, `MacMahonA008793`) |
-| [`AuditAxioms.lean`](AuditAxioms.lean) | Axiom audit checking all 224 public `theorem`/`lemma` declarations (`[propext, Classical.choice, Quot.sound]`) |
+| [`SolvedConjectures.lean`](SolvedConjectures.lean), [`SolvedConjectures/`](SolvedConjectures/) | Lean 4 library modules (`HarmonicModP5`, `BalaAperyModP5`, `A357567Characterization`, `MacMahonA008793`, `ProductMetricCovering`, `JavaheriCyclicIneq`) |
+| [`AuditAxioms.lean`](AuditAxioms.lean) | Axiom audit checking all 243 public `theorem`/`lemma` declarations (`[propext, Classical.choice, Quot.sound]`) |
 | [`papers/`](papers/) | AMS LaTeX preprints (`paper.tex`), complete written proofs (`PROOF.md`), and declaration maps |
-| [`scripts/`](scripts/) | Exact standard-library integer/rational verification scripts (`verify.py`, zero floats) and `pytest` suites |
-| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Continuous integration: exact verification suites and `pdflatex` compilation of both papers |
+| [`scripts/`](scripts/) | Exact integer, rational, symbolic (`sympy`), and SMT (`z3-solver`) verification scripts (`verify.py`, zero floats) and `pytest` suites |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Continuous integration: exact verification suites and `pdflatex` compilation of all preprints |
 
 ## Building and Verifying
 
@@ -37,9 +41,11 @@ lake --wfail build
 lake env lean AuditAxioms.lean
 ```
 
-All **224** public `theorem` and `lemma` declarations across the four modules (`64 + 55 + 49 + 56`) compile with zero `sorry`, zero `native_decide`, and zero custom axioms, depending solely on Lean's three standard axioms `[propext, Classical.choice, Quot.sound]`.
+All **243** public `theorem` and `lemma` declarations across the six modules (`64 + 55 + 49 + 56 + 10 + 9`) compile with zero `sorry`, zero `native_decide`, and zero custom axioms, depending solely on Lean's three standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 ### Exact Computational Certificates (Python, Zero Floats)
+
+Requires `pytest`, `sympy` (for symbolic/SOS checks), and `z3-solver` (for finite-metric minimality checks):
 
 ```sh
 python -B scripts/bala_apery_mod_p5/verify.py
@@ -47,13 +53,25 @@ PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/bala_apery_mod_p5/t
 
 python -B scripts/macmahon_a008793/verify.py
 PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/macmahon_a008793/test_verify.py -v
+
+python -B scripts/cieliebak_product_metric_covering/verify.py
+python -B scripts/cieliebak_product_metric_covering/verify_minimality_z3.py
+PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/cieliebak_product_metric_covering/test_verify.py -v
+
+python -B scripts/javaheri_cyclic_arrangement_inequality/verify.py
+PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/javaheri_cyclic_arrangement_inequality/test_verify.py -v
+
+python -B scripts/zombie_damage_cograph_exact/verify.py
+PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/zombie_damage_cograph_exact/test_verify.py -v
+
+python -B scripts/sun_2606_18234_zero_sum/verify.py
+PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/sun_2606_18234_zero_sum/test_verify.py -v
 ```
 
 ### LaTeX Preprints
 
 ```sh
-cd papers/bala-apery-mod-p5 && pdflatex -interaction=nonstopmode -halt-on-error paper.tex
-cd ../macmahon-a008793 && pdflatex -interaction=nonstopmode -halt-on-error paper.tex
+for d in papers/*; do (cd "$d" && pdflatex -interaction=nonstopmode -halt-on-error paper.tex); done
 ```
 
 ## Acknowledgments

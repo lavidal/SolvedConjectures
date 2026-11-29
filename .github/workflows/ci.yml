@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install pytest
-        run: python -m pip install --upgrade pytest
+      - name: Install verification dependencies
+        run: python -m pip install --upgrade pytest sympy z3-solver
       - name: Verify OEIS A357567 / Bala mod p^5 scripts
         run: |
           python -B scripts/bala_apery_mod_p5/verify.py
@@ -25,6 +25,23 @@ jobs:
         run: |
           python -B scripts/macmahon_a008793/verify.py
           PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/macmahon_a008793/test_verify.py -v
+      - name: Verify Cieliebak product metric covering scripts
+        run: |
+          python -B scripts/cieliebak_product_metric_covering/verify.py
+          python -B scripts/cieliebak_product_metric_covering/verify_minimality_z3.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/cieliebak_product_metric_covering/test_verify.py -v
+      - name: Verify Javaheri cyclic arrangement inequality scripts
+        run: |
+          python -B scripts/javaheri_cyclic_arrangement_inequality/verify.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/javaheri_cyclic_arrangement_inequality/test_verify.py -v
+      - name: Verify Davila zombie damage cograph scripts
+        run: |
+          python -B scripts/zombie_damage_cograph_exact/verify.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/zombie_damage_cograph_exact/test_verify.py -v
+      - name: Verify Sun 2D zero-sum scripts
+        run: |
+          python -B scripts/sun_2606_18234_zero_sum/verify.py
+          PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider scripts/sun_2606_18234_zero_sum/test_verify.py -v
 
   build-papers:
     runs-on: ubuntu-latest
@@ -42,6 +59,30 @@ jobs:
           working_directory: papers/macmahon-a008793
           root_file: paper.tex
           args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Compile cieliebak-product-metric-covering paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/cieliebak-product-metric-covering
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Compile javaheri-cyclic-arrangement-inequality paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/javaheri-cyclic-arrangement-inequality
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Compile zombie-damage-cograph-exact paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/zombie-damage-cograph-exact
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Compile sun-2606-18234-zero-sum paper.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/sun-2606-18234-zero-sum
+          root_file: paper.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
       - name: Upload compiled PDFs
         uses: actions/upload-artifact@v4
         with:
@@ -49,3 +90,7 @@ jobs:
           path: |
             papers/bala-apery-mod-p5/paper.pdf
             papers/macmahon-a008793/paper.pdf
+            papers/cieliebak-product-metric-covering/paper.pdf
+            papers/javaheri-cyclic-arrangement-inequality/paper.pdf
+            papers/zombie-damage-cograph-exact/paper.pdf
+            papers/sun-2606-18234-zero-sum/paper.pdf
