@@ -11,7 +11,7 @@ example : ¬ ((59049 : ℤ) ^ 5 ∣ BalaAperyModP5.uA357567 59049) := by
     exact pow_dvd_pow (3 : ℤ) (by omega : 46 ≤ 50)
   exact (BalaAperyModP5.uA357567_three_pow_valuation 10 (by omega)).2 (dvd_trans h46 h)
 
--- Axiom audit covering all 243 public theorem/lemma declarations across SolvedConjectures.
+-- Axiom audit covering all 395 public theorem/lemma declarations across SolvedConjectures.
 
 -- SolvedConjectures/HarmonicModP5.lean (64: 23 theorems + 41 lemmas)
 #print axioms BalaAperyModP5.add_one_mul_choose_eq
@@ -267,3 +267,163 @@ example : ¬ ((59049 : ℤ) ^ 5 ∣ BalaAperyModP5.uA357567 59049) := by
 #print axioms JavaheriCyclicIneq.counterexample_2_2_n6
 #print axioms JavaheriCyclicIneq.ineq_1_2_n6
 #print axioms JavaheriCyclicIneq.ineq_1_2_n6_rpow
+
+-- SolvedConjectures/SunZeroSum2D.lean (24 public theorem/lemma declarations)
+#print axioms SunZeroSum2D.pigeonhole_forcesBadNSum
+#print axioms SunZeroSum2D.forcesBadNSum_nonempty
+#print axioms SunZeroSum2D.forcesCoprimeBadNSum_nonempty
+#print axioms SunZeroSum2D.forcesBadNonemptySum_nonempty
+#print axioms SunZeroSum2D.sThreshold_ge_of_avoider
+#print axioms SunZeroSum2D.tThreshold_ge_of_avoider
+#print axioms SunZeroSum2D.wThreshold_ge_of_avoider
+#print axioms SunZeroSum2D.hypercubeVec_sum_eq_zero
+#print axioms SunZeroSum2D.hypercubeIdx_card
+#print axioms SunZeroSum2D.hypercubeAvoider_isSunAvoider
+#print axioms SunZeroSum2D.hypercube_avoider_exists
+#print axioms SunZeroSum2D.sr_lower_bound
+#print axioms SunZeroSum2D.s2_lower_bound
+#print axioms SunZeroSum2D.disproof_sun_conj12_s2
+#print axioms SunZeroSum2D.hypercube_beats_2nr_plus_1
+#print axioms SunZeroSum2D.s3_3_ge_29
+#print axioms SunZeroSum2D.unimodularAvoider_isCoprimeSunAvoider
+#print axioms SunZeroSum2D.unimodular_transfer_t2
+#print axioms SunZeroSum2D.disproof_sun_conj12_t2
+#print axioms SunZeroSum2D.disproof_sun_conj12_t2_prime
+#print axioms SunZeroSum2D.lift_avoids_bad_n_sums_iff
+#print axioms SunZeroSum2D.affine_lift_iff_linear_system
+#print axioms SunZeroSum2D.w2Avoider_isSunWeakAvoider
+#print axioms SunZeroSum2D.w2_2_ge_5
+
+-- SolvedConjectures/DefantStackSorting.lean (28 public theorem/lemma declarations)
+#print axioms DefantStackSorting.westS_pi11
+#print axioms DefantStackSorting.westS_pi12
+#print axioms DefantStackSorting.eval_treeN11_coeff0
+#print axioms DefantStackSorting.eval_treeN12_coeff0
+#print axioms DefantStackSorting.eval_treeN9_coeff1
+#print axioms DefantStackSorting.eval_treeT434_coeff0
+#print axioms DefantStackSorting.splits_cubic_disc3_nonneg
+#print axioms DefantStackSorting.splits_quartic_disc4_nonneg
+#print axioms DefantStackSorting.not_splits_Q_n11
+#print axioms DefantStackSorting.not_splits_Q_n12
+#print axioms DefantStackSorting.not_splits_P1_N9
+#print axioms DefantStackSorting.not_splits_Q_T434
+#print axioms DefantStackSorting.lemma2_1_part1a
+#print axioms DefantStackSorting.lemma2_1_part3
+#print axioms DefantStackSorting.lemma2_1_part2
+#print axioms DefantStackSorting.lemma2_1_part1b
+#print axioms DefantStackSorting.lemma2_1_part4
+#print axioms DefantStackSorting.lemma2_1_part5
+#print axioms DefantStackSorting.lemma2_1_part6a
+#print axioms DefantStackSorting.lemma2_1_part6b
+#print axioms DefantStackSorting.Sigma_pq2_eq
+#print axioms DefantStackSorting.Sigma_pq2_ge_one
+#print axioms DefantStackSorting.Sigma_pq2_pos
+#print axioms DefantStackSorting.Sigma_pq3_pos
+#print axioms DefantStackSorting.cubic_pos_of_disc_neg
+#print axioms DefantStackSorting.Sigma_pq4_pos
+#print axioms DefantStackSorting.theorem3_path_legendre
+#print axioms DefantStackSorting.theorem4_rootOp_real_rooted
+
+-- SolvedConjectures/ZombieDamageCograph.lean (42 public theorem/lemma declarations)
+#print axioms ZombieDamageCograph.mem_closedNhd_iff
+#print axioms ZombieDamageCograph.card_closedNhd
+#print axioms ZombieDamageCograph.card_univ_sdiff_closedNhd
+#print axioms ZombieDamageCograph.qVal_le_card_sdiff_closedNhd
+#print axioms ZombieDamageCograph.exists_vertex_card_sdiff_closedNhd_eq_qVal
+#print axioms ZombieDamageCograph.isUniversal_iff_degree_eq
+#print axioms ZombieDamageCograph.qVal_eq_zero_iff_exists_isUniversal
+#print axioms ZombieDamageCograph.one_le_qVal_of_universalFree
+#print axioms ZombieDamageCograph.two_le_card_of_universalFree
+#print axioms ZombieDamageCograph.isCograph_induce
+#print axioms ZombieDamageCograph.isCograph_compl
+#print axioms ZombieDamageCograph.exists_vertex_connected_delete
+#print axioms ZombieDamageCograph.connected_induce_component
+#print axioms ZombieDamageCograph.cograph_compl_not_connected
+#print axioms ZombieDamageCograph.length_sortedCoCompQs
+#print axioms ZombieDamageCograph.q₁_le_q₂
+#print axioms ZombieDamageCograph.q₁_le_coCompQ
+#print axioms ZombieDamageCograph.q₁_add_q₂_le_coCompQ_add
+#print axioms ZombieDamageCograph.exists_coComp_pair_eq_q
+#print axioms ZombieDamageCograph.lemma1_adj_of_ne_coComp
+#print axioms ZombieDamageCograph.lemma1_not_compl_connected
+#print axioms ZombieDamageCograph.lemma1_two_le_coComp
+#print axioms ZombieDamageCograph.lemma1_coComp_disconnected
+#print axioms ZombieDamageCograph.lemma1_coComp_card_ge_two
+#print axioms ZombieDamageCograph.lemma1_coComp_universalFree
+#print axioms ZombieDamageCograph.lemma1_coComp_q_ge_one
+#print axioms ZombieDamageCograph.lemma1_dist_eq_one_iff
+#print axioms ZombieDamageCograph.lemma1_dist_eq_two
+#print axioms ZombieDamageCograph.exists_zombie_step
+#print axioms ZombieDamageCograph.lemma1_legalZMove_of_not_adj
+#print axioms ZombieDamageCograph.zdmg_bddAbove
+#print axioms ZombieDamageCograph.SurvivorCanForce.mono
+#print axioms ZombieDamageCograph.SurvivorCanForce.to_survivorCanWin
+#print axioms ZombieDamageCograph.zdmg_le_of_zombie_cap
+#print axioms ZombieDamageCograph.zdmg_le_q1_add_q2
+#print axioms ZombieDamageCograph.lemma3_R_nonempty
+#print axioms ZombieDamageCograph.lemma3_universal
+#print axioms ZombieDamageCograph.lemma3_universalFree
+#print axioms ZombieDamageCograph.lemma4_subgame
+#print axioms ZombieDamageCograph.subgame_transfer
+#print axioms ZombieDamageCograph.theoremA_and_B
+#print axioms ZombieDamageCograph.cograph_zdmg_eq
+
+-- SolvedConjectures/ZombieDamageChordal.lean (58 public theorem/lemma declarations)
+#print axioms ZombieDamageChordal.legalZombieMove_to_cop
+#print axioms ZombieDamageChordal.play_damaged_card_le
+#print axioms ZombieDamageChordal.totalDamaged_le_card
+#print axioms ZombieDamageChordal.totalDamaged_le_of_forall
+#print axioms ZombieDamageChordal.le_totalDamaged_of_exists
+#print axioms ZombieDamageChordal.worstDamage_le_card
+#print axioms ZombieDamageChordal.totalDamaged_le_worstDamage
+#print axioms ZombieDamageChordal.worstDamage_le_of_forall
+#print axioms ZombieDamageChordal.le_worstDamage_of_exists
+#print axioms ZombieDamageChordal.dmg_le_of_exists_strategy
+#print axioms ZombieDamageChordal.le_dmg_of_forall_strategies
+#print axioms ZombieDamageChordal.zdmg_le_of_exists_strategy
+#print axioms ZombieDamageChordal.exists_step_closer
+#print axioms ZombieDamageChordal.dmg_le_zdmg
+#print axioms ZombieDamageChordal.exists_optimal_copStrategy
+#print axioms ZombieDamageChordal.play_captured_mono
+#print axioms ZombieDamageChordal.play_captured_false_le
+#print axioms ZombieDamageChordal.isInducedPath_reverse
+#print axioms ZombieDamageChordal.isInducedPath_take
+#print axioms ZombieDamageChordal.isInducedPath_drop
+#print axioms ZombieDamageChordal.isInducedPath_cons
+#print axioms ZombieDamageChordal.isInducedPath_of_induce_dist
+#print axioms ZombieDamageChordal.isInducedPath_of_dist
+#print axioms ZombieDamageChordal.isInducedCycle_append
+#print axioms ZombieDamageChordal.walkInduce_length
+#print axioms ZombieDamageChordal.dist_add_dist_eq_of_mem_support
+#print axioms ZombieDamageChordal.dist_getVert_eq_of_dist
+#print axioms ZombieDamageChordal.dist_getVert_right_eq_of_dist
+#print axioms ZombieDamageChordal.chordal_ball_convex
+#print axioms ZombieDamageChordal.ball_convex_adj_of_common_neighbor
+#print axioms ZombieDamageChordal.chordal_triangle_corner_aux
+#print axioms ZombieDamageChordal.chordal_triangle_corner₁
+#print axioms ZombieDamageChordal.chordal_triangle_corner₂
+#print axioms ZombieDamageChordal.dist_add_two_le_of_mem_tail_tail
+#print axioms ZombieDamageChordal.dist_add_one_le_of_mem_tail
+#print axioms ZombieDamageChordal.pursuer_geodesic_step
+#print axioms ZombieDamageChordal.mul_add_le_of_lt
+#print axioms ZombieDamageChordal.no_zombie_dist_increase
+#print axioms ZombieDamageChordal.no_zombie_dist_increase_conseq
+#print axioms ZombieDamageChordal.one_step_restoration
+#print axioms ZombieDamageChordal.chordal_dmg_eq_zdmg
+#print axioms ZombieDamageChordal.exists_cds_neighbor_of_not_closed_nbr
+#print axioms ZombieDamageChordal.chordal_cds_separation
+#print axioms ZombieDamageChordal.dmg_le_cds_card_sub_one
+#print axioms ZombieDamageChordal.chordal_dmg_le_gamma_c_sub_one
+#print axioms ZombieDamageChordal.chordal_zdmg_le_gamma_c_sub_one
+#print axioms ZombieDamageChordal.gtVert_card_eq
+#print axioms ZombieDamageChordal.gtVert_card_three
+#print axioms ZombieDamageChordal.Gt_exists_not_mem_range
+#print axioms ZombieDamageChordal.Gt_connected
+#print axioms ZombieDamageChordal.Gt_chordal
+#print axioms ZombieDamageChordal.Gt_cds_base
+#print axioms ZombieDamageChordal.Gt_cds_card_ge
+#print axioms ZombieDamageChordal.Gt_gamma_c
+#print axioms ZombieDamageChordal.Gt_dmg_ge
+#print axioms ZombieDamageChordal.chordal_family_Gt
+#print axioms ZombieDamageChordal.disproof_conj21_G3
+#print axioms ZombieDamageChordal.sharpness_all_t

@@ -4,3 +4,7 @@ import SolvedConjectures.A357567Characterization
 import SolvedConjectures.MacMahonA008793
 import SolvedConjectures.ProductMetricCovering
 import SolvedConjectures.JavaheriCyclicIneq
+import SolvedConjectures.SunZeroSum2D
+import SolvedConjectures.DefantStackSorting
+import SolvedConjectures.ZombieDamageCograph
+import SolvedConjectures.ZombieDamageChordal

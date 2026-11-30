@@ -15,6 +15,19 @@
 - [`PROOF.md`](PROOF.md) — Complete line-by-line mathematical exposition.
 - [`../../scripts/defant_stack_sorting_fiber_real_rootedness/verify.py`](../../scripts/defant_stack_sorting_fiber_real_rootedness/verify.py) — Exact primitive integer/rational & Sturm PRS verifier (zero floats).
 - [`../../scripts/defant_stack_sorting_fiber_real_rootedness/test_verify.py`](../../scripts/defant_stack_sorting_fiber_real_rootedness/test_verify.py) — Automated regression suite (`pytest` / `unittest`, 9 tests).
+- [`../../SolvedConjectures/DefantStackSorting.lean`](../../SolvedConjectures/DefantStackSorting.lean) — Partial Lean 4 formalization (28 audited declarations covering Theorem 1, Lemma 2.1, Theorem 2(6) $\Sigma_{p,q,2..4} > 0$, Theorem 3, and Theorem 4).
+
+## Lean 4 Declaration Map
+
+All 28 public `theorem` declarations in [`SolvedConjectures/DefantStackSorting.lean`](../../SolvedConjectures/DefantStackSorting.lean) are audited in [`AuditAxioms.lean`](../../AuditAxioms.lean) and depend solely on `[propext, Classical.choice, Quot.sound]`, with zero `sorry` and zero `native_decide`.
+
+| Paper Statement (`PROOF.md` / `paper.tex`) | Lean 4 Declaration(s) | Scope |
+| :--- | :--- | :--- |
+| **Theorem 1** (All 4 Question 9.2 non-real-rooted refutations) | `westS_pi11`, `westS_pi12`, `eval_treeN11_coeff0`, `eval_treeN12_coeff0`, `eval_treeN9_coeff1`, `eval_treeT434_coeff0`, `splits_cubic_disc3_nonneg`, `splits_quartic_disc4_nonneg`, `not_splits_Q_n11`, `not_splits_Q_n12`, `not_splits_P1_N9`, `not_splits_Q_T434` | Complete refutation ($n=11, 12$, $N=9$, $T_{4,3,4}$) |
+| **Lemma 2.1** (All 6 Jacobi identities) | `lemma2_1_part1a`, `lemma2_1_part1b`, `lemma2_1_part2`, `lemma2_1_part3`, `lemma2_1_part4`, `lemma2_1_part5`, `lemma2_1_part6a`, `lemma2_1_part6b` | All integers $d \ge 0$ |
+| **Theorem 2(6)** ($\Sigma_{p,q,d} > 0$ for $d \in \{2, 3, 4\}$) | `Sigma_pq2_eq`, `Sigma_pq2_ge_one`, `Sigma_pq2_pos`, `Sigma_pq3_pos`, `cubic_pos_of_disc_neg`, `Sigma_pq4_pos` | All $p, q \ge 0$ (complex Hurwitz Lemma 2.2 in `PROOF.md`) |
+| **Theorem 3** (Path Legendre-derivative formula) | `theorem3_path_legendre` | All $p \ge 1, 0 \le k \le p$ |
+| **Theorem 4** ($1$-step $R$-operator preservation & interlacing) | `theorem4_rootOp_real_rooted` | All finite negative-rooted interlacing sequences |
 
 ## Verification
 
