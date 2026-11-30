@@ -8,6 +8,8 @@
 \DeclareMathOperator{\Des}{Des}
 \DeclareMathOperator{\des}{des}
 \DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\children}{children}
+\DeclareMathOperator{\pathop}{path}
 
 \title[Stack-Sorting Fibers: Real-Stability Counterexample and $r=2$ Real-Rootedness]{Refutation of Universal Real Stability in Stack-Sorting Fibers and Real-Rootedness for $r=2$ Binary Nestohedra}
 \author{Enze Long}
@@ -19,7 +21,7 @@
 \begin{document}
 
 \begin{abstract}
-We investigate the open problems in Section~9 of Defant (\texttt{arXiv:2611.13479}) on stack-sorting fibers $s^{-1}(\pi)$. First, we answer the universal real-stability question (Question~9.2) negatively: for $\pi = 2\,1\,4\,5\,6\,3\,7\,8\,9\,10\,11 \in S_{11}$ ($|s^{-1}(\pi)| = 5231$), a positive-real specialization of the basis generating polynomial of the laminar matroid $\mathsf{M}_{\mathcal{F}_\pi, \Des(\pi)}$ produces $2310z^4 + 2200z^3 + 660z^2 + 60z + 1$, which has two nonreal roots, showing that multivariate real stability fails in general. Second, we prove all-negative real-rootedness (and hence log-concavity of the peak-matching polynomial) for infinite families of $r=2$ binary nestohedra sums $S_{p,q,d}(z)$ via Jacobi differential-raising identities, Rolle's theorem, Markov partial fractions, and Turan-type interlacing. Third, we establish an exact Legendre-derivative formula for path open-recurrence coefficients and prove $1$-step real-rootedness preservation under the open-tree rooting operator $R(P)_k = P_{k-1} + P_k + z P_{k+1}$. Conjectures~9.1 and~9.3 remain open in general.
+We investigate the open problems in Section~9 of Defant (\texttt{arXiv:2611.13479}) on stack-sorting fibers $s^{-1}(\pi)$. First, we answer the universal real-stability question (Question~9.2) negatively: for $\pi = 2\,1\,4\,5\,6\,3\,7\,8\,9\,10\,11 \in S_{11}$ ($|s^{-1}(\pi)| = 5231$), a positive-real specialization of the basis generating polynomial of the laminar matroid $\mathsf{M}_{\mathcal{F}_\pi, \Des(\pi)}$ produces $2310z^4 + 2200z^3 + 660z^2 + 60z + 1$, which has two nonreal roots; moreover, multivariate real stability already fails inside $r=2$ binary nestohedra trees ($T_{4,3,4}$). Second, we establish a general Hurwitz positive-real interlacing reduction (Lemma~\ref{lem:hurwitz}) for all $r=2$ binary nestohedra sums $S_{p,q,d}(z)$ and prove all-negative real-rootedness (hence log-concavity of $\Gamma_\pi(z)$) for $(p,q) \in \{(0,0), (1,0), (0,1), (1,1), (2,0), (0,2), (d+1,0), (0,d+1)\}$ across all $d \ge 0$, as well as for all $p, q \ge 0$ whenever $d \in \{0, 1, 2, 3, 4\}$. Third, we prove an exact Legendre-derivative formula for path open-recurrence coefficients, establish the $r=2$ tree correspondence $[t^0] R^d(P_{\pathop(q)} \cdot R(t P_{\pathop(p)})) = z S_{p,q,d}(z)$, and prove $1$-step real-rootedness and interlacing preservation under $R(P)_k = P_{k-1} + P_k + z P_{k+1}$. Conjectures~9.1 and~9.3 and the remaining $r=2$ cases with $d \ge 5$ remain open in general.
 \end{abstract}
 
 \maketitle
@@ -47,7 +49,7 @@ There exists $\pi = 2\,1\,4\,5\,6\,3\,7\,8\,9\,10\,11 \in S_{11}$ with nonempty 
 \end{theorem}
 
 \begin{proof}
-For $\sigma = 2\,4\,1\,5\,6\,7\,3\,8\,9\,10\,11 \in S_{11}$, West's recursion yields $s(2\,4\,1\,5\,6) = 2\,1\,4\,5\,6$, $s(3) = 3$, and thus $s(\sigma) = 2\,1\,4\,5\,6\,3\,7\,8\,9\,10\,11 = \pi$, so $s^{-1}(\pi) \ne \emptyset$. Here $\Des(\pi) = \{1, 5\}$ ($1$-indexed), corresponding to $\{0, 4\}$ in $0$-indexed postorder on $[0, 9]$. Checking the strong-adoptability edges~\cite{Defant2026} produces the $10$-vertex rooted plane tree with marked leaves $\{0, 4\}$, left branch $0 \to 1 \to 2 \to 3$, right branch $4 \to 5$, $\operatorname{children}(6) = [3, 5]$, and stem $6 \to 7 \to 8 \to 9$.
+For $\sigma = 2\,4\,1\,5\,6\,7\,3\,8\,9\,10\,11 \in S_{11}$, West's recursion yields $s(2\,4\,1\,5\,6) = 2\,1\,4\,5\,6$, $s(3) = 3$, and thus $s(\sigma) = 2\,1\,4\,5\,6\,3\,7\,8\,9\,10\,11 = \pi$, so $s^{-1}(\pi) \ne \emptyset$. Here $\Des(\pi) = \{1, 5\}$ ($1$-indexed), corresponding to $\{0, 4\}$ in $0$-indexed postorder on $[0, 9]$. Checking the strong-adoptability edges~\cite{Defant2026} produces the $10$-vertex rooted plane tree with marked leaves $\{0, 4\}$, left branch $0 \to 1 \to 2 \to 3$, right branch $4 \to 5$, $\children(6) = [3, 5]$, and stem $6 \to 7 \to 8 \to 9$.
 
 Because real stability is closed under variable identification and positive real substitutions, specialize $x_v = y_v = z$ on $v \in \{1, 2, 3\}$ ($0$-indexed) and $x_v = y_v = 1$ on $v \in \{5, 6, 7, 8, 9\}$. The open-tree recurrence gives $P^{(3)}(z, t) = t^4 + 6zt^3 + 15z^2 t^2 + 20z^3 t + 14z^4$ at vertex~$3$ and $P^{(5)}(t) = (1+t)^2$ at vertex~$5$; applying $R$ four times at $(1, 1)$ to $P^{(3)} P^{(5)}$ produces the constant term
 \[
@@ -57,75 +59,128 @@ The exact primitive integer Sturm sequence of $Q(z)$ certifies exactly $2$ disti
 \end{proof}
 
 \begin{remark}
-At $n = 12$, $\pi' = 2\,1\,3\,5\,4\,6\,7\,8\,9\,10\,11\,12 \in S_{12}$ (preimage $\sigma' = 2\,3\,1\,5\,6\,4\,7\,8\,9\,10\,11\,12$) specializes to $8008z^3 + 9828z^2 + 3640z + 350 = 14(572z^3 + 702z^2 + 260z + 25)$, whose primitive cubic factor $572z^3 + 702z^2 + 260z + 25$ has discriminant $-35760400 < 0$. Moreover, for general plane trees, the coefficient $P_1(\mathbf{x}, \mathbf{y})$ already fails real stability at $9$ vertices via $z^3(27z^3 + 300z^2 + 825z + 680)$.
+At $n = 12$, $\pi' = 2\,1\,3\,5\,4\,6\,7\,8\,9\,10\,11\,12 \in S_{12}$ (preimage $\sigma' = 2\,3\,1\,5\,6\,4\,7\,8\,9\,10\,11\,12$) specializes to $8008z^3 + 9828z^2 + 3640z + 350 = 14(572z^3 + 702z^2 + 260z + 25)$, whose primitive cubic factor $572z^3 + 702z^2 + 260z + 25$ has discriminant $-35760400 < 0$. For general plane trees, $P_1(\mathbf{x}, \mathbf{y})$ already fails real stability at $9$ vertices via $z^3(27z^3 + 300z^2 + 825z + 680)$. Moreover, even for the $r = 2$ binary nestohedron tree $T_{4, 3, 4}$ on $13$ vertices (whose univariate $z$-specialization equals $z S_{4, 3, 4}(z)$ by Theorem~\ref{thm:path-leg}), specializing $(x_v, y_v) = (z, z)$ on the $\pathop(4)$ vertices $\{4, 5, 6, 7\}$ and $(1, 1)$ elsewhere yields $173208z^4 + 106416z^3 + 20574z^2 + 1232z + 14$, certified by exact Sturm PRS to have only $2$ real roots across squarefree degree $4$. Thus multivariate real stability fails even inside $r = 2$ binary nestohedra trees.
 \end{remark}
 
-\section{Jacobi Real-Rootedness for $r=2$ Binary Nestohedra}
+\section{Jacobi Identities, Hurwitz Reduction, and $r=2$ Real-Rootedness}
 
 Set $t = (1 - 4z)^{-1/2}$ (so $z = \frac{t^2-1}{4t^2}$ maps $(-\infty, 0)$ bijectively onto $t^2 \in (0, 1)$), and define
 \[
 R_m(t) := t^m M_m\!\left(\frac{t^2 - 1}{4 t^2}\right) = \frac{1}{m+1} P_m^{(1, 1)}(t), \qquad G_{p, q, d}(t) := \sum_{i=0}^d R_{p+i}(t) R_{q+d-i}(t),
 \]
-where $P_m^{(\alpha, \beta)}$ denotes the Jacobi polynomial. Whenever $d \ge 1$ (or $d=0$ with not both $p, q$ odd), $G_{p, q, d}(t) = t^{p+q+d} S_{p,q,d}(z)$ has degree $p+q+d$, $G_{p,q,d}(\pm 1) \ne 0$, and $p+q+d$ roots in $(-1, 1)$ (with $t = 0$ at most simple) pair to give all $\lfloor (p+q+d)/2 \rfloor$ negative real roots of $S_{p, q, d}(z)$.
+where $P_m^{(\alpha, \beta)}$ denotes the classical Jacobi polynomial. Whenever $d \ge 1$ (or $d=0$ with not both $p, q$ odd), $G_{p, q, d}(t) = t^{p+q+d} S_{p,q,d}(z)$ has degree $p+q+d$, parity $(-1)^{p+q+d}$, $G_{p,q,d}(\pm 1) \ne 0$, and $p+q+d$ roots in $(-1, 1)$ (with $t = 0$ at most simple) pair to give all $\lfloor (p+q+d)/2 \rfloor$ negative real roots of $S_{p, q, d}(z)$. (When $d = 0$ and $p, q$ are both odd, $G_{p,q,0} = R_p R_q$ has a double root at $0$ and $\deg S_{p,q,0} = (p+q)/2 - 1$.)
 
 \begin{lemma}\label{lem:jacobi}
 For every integer $d \ge 0$:
 \begin{enumerate}
-\item $G_{0, 0, d}(t) = \frac{2}{d+2} P_d^{(2, 2)}(t)$.
+\item $G_{0, 0, d}(t) = \frac{2}{d+2} P_d^{(2, 2)}(t) = \frac{4}{d+4} R'_{d+1}(t)$.
 \item $G_{0, 0, d+1}(t) = \frac{d+2}{d+1} t G_{0, 0, d}(t) - \frac{d+2}{(d+1)(d+5)} (1 - t^2) G'_{0, 0, d}(t)$.
 \item $R_{d+1}(t) = \frac{1}{d+1} t G_{0, 0, d}(t) - \frac{1}{4(d+1)} (1 - t^2) G'_{0, 0, d}(t)$.
 \item $G_{1, 0, d}(t) = t G_{0, 0, d}(t) - \frac{3}{4(d+5)} (1 - t^2) G'_{0, 0, d}(t)$.
 \item $G_{1, 1, d}(t) = \left(t^2 - \frac{d}{2(d+6)}(1-t^2)\right) G_{0, 0, d}(t) - \frac{3(d+4)}{2(d+5)(d+6)} t(1-t^2) G'_{0, 0, d}(t)$.
+\item $G_{2, 0, d}(t) = G_{1, 1, d}(t) - \frac{1}{4}(1 - t^2) G_{0, 0, d}(t) = \left(-\frac{3(d+2)}{4(d+6)} + \frac{7d+30}{4(d+6)} t^2\right) G_{0, 0, d}(t) - \frac{3(d+4)}{2(d+5)(d+6)} t(1-t^2) G'_{0, 0, d}(t)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Part~(1) follows from the one-row Jacobi formula in~\cite{Defant2026}, Section~8.2, under $t = (1+x)/(1-x)$. Eliminating $P_{d-1}^{(2,2)}$ between DLMF~\cite{DLMF} 18.9.17 and 18.9.2 at $\alpha=\beta=2$ gives~(2) (with $d=0$ immediate). Substituting $\frac{d}{dt} P_{d+1}^{(1,1)}(t) = \frac{d+4}{2} P_d^{(2,2)}(t)$ into the Jacobi $(1,1)$ ODE gives~(3). Subtracting~(3) from~(2) yields~(4), and substituting~(2) twice and~(3) into $G_{1,1,d} = G_{0,0,d+2} - 2R_{d+2}$ via the Jacobi $(2,2)$ ODE yields~(5).
+Part~(1) follows from the one-row Jacobi formula in~\cite{Defant2026}, Section~8.2, under $t = (1+x)/(1-x)$, together with $\frac{d}{dt} P_{d+1}^{(1,1)}(t) = \frac{d+4}{2} P_d^{(2,2)}(t)$. Eliminating $P_{d-1}^{(2,2)}$ between DLMF~\cite{DLMF} 18.9.17 and 18.9.2 at $\alpha=\beta=2$ gives~(2) (with $d=0$ immediate). Substituting $(P_{d+1}^{(1,1)})' = \frac{d+4}{2} P_d^{(2,2)}$ into the Jacobi $(1,1)$ ODE gives~(3). Subtracting~(3) from~(2) yields~(4), and substituting~(2) twice and~(3) into $G_{1,1,d} = G_{0,0,d+2} - 2R_{d+2}$ via the Jacobi $(2,2)$ ODE yields~(5). Finally, $G_{2,0,d} - G_{1,1,d} = R_{d+2} - t R_{d+1} = -\frac{1}{d+4}(1-t^2)R'_{d+1} = -\frac{1}{4}(1-t^2)G_{0,0,d}$ by the Jacobi $(1,1)$ derivative-raising identity, yielding~(6).
 \end{proof}
 
+\begin{lemma}[Hurwitz / Positive-Real Interlacing Reduction]\label{lem:hurwitz}
+Fix $p, q \ge 0$ and $d \ge 1$, and set $M = p + d$. Define the forward associated polynomials $A_{q,j}(t), B_{q,j}(t)$ ($j \ge 0$) by $A_{q,0} = 0$, $A_{q,1} = 1$, $B_{q,0} = 1$, $B_{q,1} = 0$, and for $j \ge 1$ ($m = q+j$):
+\[
+A_{q,j+1}(t) = \frac{2m+3}{m+3} t A_{q,j}(t) - \frac{m}{m+3} A_{q,j-1}(t), \qquad B_{q,j+1}(t) = \frac{2m+3}{m+3} t B_{q,j}(t) - \frac{m}{m+3} B_{q,j-1}(t),
+\]
+so that $R_{q+j} = A_{q,j} R_{q+1} + B_{q,j} R_q$. Set $X_{p,q,d}(t) := \sum_{i=0}^d A_{q,d-i}(t) R_{p+i}(t)$ and $Y_{p,q,d}(t) := \sum_{i=0}^d B_{q,d-i}(t) R_{p+i}(t)$, giving $G_{p,q,d} = X_{p,q,d} R_{q+1} + Y_{p,q,d} R_q$. Define the backward remainder polynomials $C_{M,j}(t)$ ($1 \le j \le M$) by $C_{M,0} := 0$, $C_{M,1} = 1$, $C_{M,2} = \frac{2M+1}{M-1} t$ (for $M \ge 2$), and $C_{M,j+1}(t) = \frac{2(M-j)+3}{M-j} t C_{M,j}(t) - \frac{M-j+3}{M-j} C_{M,j-1}(t)$ ($1 \le j < M$), and set
+\[
+\Sigma_{p,q,d}(t) := \sum_{j=1}^d A_{q,j}(t) C_{M,j}(t).
+\]
+If for every $k \in \{2, \dots, d\}$, $\Sigma_{p, q+d-k, k}(r) > 0$ at every root $r$ of $R_{p+k}$, then $G_{p,q,d}(t)$ has $p+q+d$ simple real roots strictly inside $(-1, 1)$.
+\end{lemma}
+
+\begin{proof}
+1. \emph{Positive-real interlacing equivalence.} For real polynomials $P, Q$ with $\deg P = \deg Q + 1 = n \ge 1$, parities $(-1)^n, (-1)^{n-1}$, and positive leading coefficients, put $\tilde{P}(w) := i^{-n} P(iw)$ and $\tilde{Q}(w) := i^{-(n-1)} Q(iw)$ ($\tilde{P}, \tilde{Q} \in \mathbb{R}[w]$, $\tilde{P}(w)/\tilde{Q}(w) = -i P(iw)/Q(iw)$). We claim $Q \ll P$ (strict real interlacing $r_1 < s_1 < \dots < s_{n-1} < r_n$) if and only if $\gcd(P, Q) = 1$ and $\operatorname{Re}(\tilde{P}(w)/\tilde{Q}(w)) > 0$ on $\mathbb{C}_+ := \{\operatorname{Re} w > 0\}$.
+
+($\Rightarrow$) Strict interlacing gives $\gcd(P, Q)=1$ and the partial-fraction expansion $P(t)/Q(t) = c_0 t - \sum_{j=1}^{n-1} a_j/(t - s_j)$ with $c_0 > 0$ and $a_j = -P(s_j)/Q'(s_j) > 0$, whence $\operatorname{Re}(\tilde{P}(w)/\tilde{Q}(w)) = \operatorname{Im}(P(iw)/Q(iw)) > 0$ on $\mathbb{C}_+$.
+
+($\Leftarrow$) Assume $\gcd(P, Q) = 1$ and $\operatorname{Re}(\tilde{P}/\tilde{Q}) > 0$ on $\mathbb{C}_+$. By parity, $\operatorname{Re}(\tilde{P}/\tilde{Q}) < 0$ on $\{\operatorname{Re} w < 0\}$. Since $\gcd(\tilde{P}, \tilde{Q}) = 1$, neither $\tilde{P}$ nor $\tilde{Q}$ vanishes off $i\mathbb{R}$, so all roots of $P, Q$ are real. At any root $s_0$ of $Q$ of multiplicity $k \ge 2$, $P(s_0) \ne 0$ forces $P(t)/Q(t) \sim c/(t - s_0)^k$ to take negative imaginary parts in $\{\operatorname{Im} t > 0\}$, a contradiction; at every simple root $s_j$ of $Q$, the residue $-a_j$ in $P/Q$ must satisfy $a_j > 0$, so $P(s_j)/Q'(s_j) < 0$ and $Q \ll P$.
+
+2. \emph{Congruence modulo $R_M$.} Rewriting the Jacobi $(1,1)$ recurrence as $R_{m-1} = \frac{2m+3}{m} t R_m - \frac{m+3}{m} R_{m+1}$ gives $R_{M-j} \equiv C_{M,j} R_{M-1} \pmod{R_M}$ for $1 \le j \le M$, so $X_{p,q,d}(r) = R_{M-1}(r)\Sigma_{p,q,d}(r)$ at every root $r$ of $R_M$. Moreover, $\deg X_{p,q,d} = M - 1$, $\deg Y_{p,q,d} = M$, with positive leading coefficients and parities $(-1)^{M-1}, (-1)^M$.
+
+3. \emph{Positive-real recursion.} For $d \ge 2$, shifting indices via $R_{q+j} = A_{q+1,j-1}R_{q+2} + B_{q+1,j-1}R_{q+1}$ yields
+\[
+X_{p,q,d}(t) = Y_{p,q+1,d-1}(t) + \frac{2q+5}{q+4} t X_{p,q+1,d-1}(t), \qquad Y_{p,q,d}(t) = R_{p+d}(t) - \frac{q+1}{q+4} X_{p,q+1,d-1}(t).
+\]
+Under $w = -it$, $\tilde{X}_{p,q,d}(w) = i^{-(M-1)} X_{p,q,d}(iw)$ and $\tilde{Y}_{p,q,d}(w) = i^{-M} Y_{p,q,d}(iw)$ satisfy the all-positive system
+\[
+\tilde{X}_{p,q,d}(w) = \tilde{Y}_{p,q+1,d-1}(w) + \frac{2q+5}{q+4} w \tilde{X}_{p,q+1,d-1}(w), \qquad \tilde{Y}_{p,q,d}(w) = \tilde{R}_{p+d}(w) + \frac{q+1}{q+4} \tilde{X}_{p,q+1,d-1}(w).
+\]
+
+4. \emph{Induction on $k = 1, \dots, d$ along $q' = q + d - k$.} For $k = 1$, $X_{p,q+d-1,1} = R_p \ll R_{p+1} = Y_{p,q+d-1,1}$. For $k \ge 2$, assuming $X_{p,q'+1,k-1} \ll Y_{p,q'+1,k-1}$, Step~1 ($\Rightarrow$) and the first all-positive equation give $\operatorname{Re}(\tilde{X}_{p,q',k}/\tilde{X}_{p,q'+1,k-1}) > 0$ on $\mathbb{C}_+$, so $\tilde{X}_{p,q',k} \ne 0$ on $\mathbb{C}_+$ and $\operatorname{Re}(\tilde{X}_{p,q'+1,k-1}/\tilde{X}_{p,q',k}) > 0$ on $\mathbb{C}_+$. Since $\Sigma_{p,q',k}(r) > 0$ at every root $r$ of $R_{p+k}$, $X_{p,q',k}(r)$ has the same sign as $R_{p+k-1}(r)$ at all $p+k$ roots of $R_{p+k}$, forcing $X_{p,q',k} \ll R_{p+k}$ and $\operatorname{Re}(\tilde{R}_{p+k}/\tilde{X}_{p,q',k}) > 0$ on $\mathbb{C}_+$. Summing positive-real parts gives $\operatorname{Re}(\tilde{Y}_{p,q',k}/\tilde{X}_{p,q',k}) > 0$ on $\mathbb{C}_+$. At any simple root $t_0 \in \mathbb{R}$ of $X_{p,q',k}$, we have $R_{p+k}(t_0)/X'_{p,q',k}(t_0) < 0$. If $X_{p,q'+1,k-1}(t_0) = 0$, then $Y_{p,q',k}(t_0) = R_{p+k}(t_0) \ne 0$; if $X_{p,q'+1,k-1}(t_0) \ne 0$, positivity of $\operatorname{Re}(\tilde{X}_{p,q',k}/\tilde{X}_{p,q'+1,k-1})$ on $\mathbb{C}_+$ near $w_0 = -it_0$ forces $X'_{p,q',k}(t_0)/X_{p,q'+1,k-1}(t_0) > 0$, whence $Y_{p,q',k}(t_0)/X'_{p,q',k}(t_0) < 0$. Thus $\gcd(X_{p,q',k}, Y_{p,q',k}) = 1$, and Step~1 ($\Leftarrow$) gives $X_{p,q',k} \ll Y_{p,q',k}$.
+
+5. \emph{Conclusion for $G_{p,q,d}$.} Since $R_q \ll R_{q+1}$ and $X_{p,q,d} \ll Y_{p,q,d}$, the ratio $h(t) := G_{p,q,d}(t)/(X_{p,q,d}(t) R_q(t)) = R_{q+1}(t)/R_q(t) + Y_{p,q,d}(t)/X_{p,q,d}(t)$ satisfies $h'(t) > 0$ away from its $P_{\mathrm{poles}} = q + M - 1 - c$ simple real poles, where $c = \deg\gcd(R_q, X_{p,q,d})$. When $P_{\mathrm{poles}} = 0$ ($q=0, M=1$), $h$ has $1 = p+q+d$ root; when $P_{\mathrm{poles}} \ge 1$, $h$ increases from $-\infty$ to $+\infty$ on $(-\infty, \text{first pole})$, $(\text{last pole}, +\infty)$, and each of the $q+M-2-c$ bounded intervals between consecutive poles, while every common root $\zeta$ of $R_q, X_{p,q,d}$ satisfies $G'_{p,q,d}(\zeta)/(X'_{p,q,d}(\zeta) R'_q(\zeta)) < 0$ and is a simple root of $G_{p,q,d}$. Counting all roots gives $(q+M-2-c)+2+c = p+q+d$ simple roots in $(-1, 1)$.
+\end{proof}
+
+\begin{remark}
+Orthogonality of $R_m$ with respect to $(1-s^2)\,ds$ on $[-1, 1]$ yields $A_{q,j}(t) = c_q \int_{-1}^1 \frac{R_{q+j}(t)-R_{q+j}(s)}{t-s} R_q(s)(1-s^2)\,ds$ and $C_{M,j}(t) = c_{M-1} \int_{-1}^1 \frac{R_M(t)-R_M(u)}{t-u} R_{M-j}(u)(1-u^2)\,du$ with $c_m = \frac{(m+1)(m+2)(m+3)}{8}$. Expanding $C_{M,i+1} = \sum_{j=0}^i L_{i,j} A_{q,j+1}$ expresses $\Sigma_{p,q,d}(t) = a(t)^T \frac{L+L^T}{2} a(t)$, where $L_{i,j} \le 0$ for $j < i$ and $\frac{L+L^T}{2} \succ 0$ is observed numerically for $q \le p$ up to $d = 1000$.
+\end{remark}
+
 \begin{theorem}\label{thm:r2}
-The polynomial $S_{p, q, d}(z)$ has all roots strictly negative and real in each of the following cases:
+The polynomial $S_{p, q, d}(z)$ is real-rooted with all roots in $(-\infty, 0)$ (so $D_\pi(x)$ is real-rooted in Conjecture~9.1 and $\Gamma_\pi(z)$ is log-concave in Conjecture~9.3) in all of the following cases:
 \begin{enumerate}
 \item $(p, q) = (0, 0)$ for all $d \ge 0$;
 \item $(p, q) \in \{(1, 0), (0, 1)\}$ for all $d \ge 0$;
 \item $(p, q) = (1, 1)$ for all $d \ge 0$;
+\item $(p, q) \in \{(2, 0), (0, 2)\}$ for all $d \ge 0$;
 \item $(p, q) \in \{(d+1, 0), (0, d+1)\}$ for all $d \ge 0$;
-\item $d = 0$ for all $p, q \ge 0$;
-\item $d = 1$ for all $p, q \ge 0$;
-\item $d = 2$ and $p = q$ for all $p \ge 0$.
+\item $d \in \{0, 1, 2, 3, 4\}$ for all $p, q \ge 0$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 (1) Immediate from $G_{0,0,d} = \frac{2}{d+2} P_d^{(2,2)}$.
+
 (2) By Lemma~\ref{lem:jacobi}(4), $G_{1,0,d}(t) = -\frac{3}{4(d+5)}(1-t^2)^{1-\alpha_d}\frac{d}{dt}[(1-t^2)^{\alpha_d} G_{0,0,d}(t)]$ with $\alpha_d = \frac{2(d+5)}{3} > 0$; Rolle's theorem yields $d+1$ simple roots in $(-1, 1)$.
+
 (3) Base cases $S_{1,1,0} = 1$ and $S_{1,1,1}(z) = 2(1+z)$ are clear. For $d \ge 2$, let $0 < r_1 < \dots < r_m < 1$ ($m = \lfloor d/2 \rfloor$) be the positive simple roots of $G_d := G_{0,0,d}$. By Lemma~\ref{lem:jacobi}(5), $G_{1,1,d}(r_j)$ alternates sign $(-1)^{m-j+1}$ across $r_1, \dots, r_m$, while $G_{1,1,d}(1) = d+1 > 0$. If $d = 2m$ is even, $\sgn(G_{1,1,d}(0)) = (-1)^{m+1}$ opposes $\sgn(G_{1,1,d}(r_1))$, giving $m+1$ roots in $(0,1)$ and $2m+2$ in $(-1,1)$ by symmetry. If $d = 2m+1$ is odd, $G_{1,1,d}(0) = 0$ and $\sgn(G'_{1,1,d}(0)) = (-1)^{m+1} = -\sgn(G_{1,1,d}(r_1))$, giving $m+1$ roots in $(0,1)$, $m+1$ in $(-1,0)$, and a simple root at $0$.
-(4) Follows from $G_{0,0,2d+1} = 2 G_{d+1, 0, d}$.
-(5) $S_{p,q,0}(z) = M_p(z) M_q(z)$.
-(6) Because $R_m, R_{m+1}$ are consecutive orthogonal polynomials, Markov's theorem writes $R_m/R_{m+1} = \sum_{j=1}^{m+1} w_{m,j}/(t - \xi_{m+1,j})$ with $w_{m,j} > 0$ and $\xi_{m+1,j} \in (-1, 1)$. Factoring out $g = \gcd(R_{p+1}, R_{q+1})$ (degree $c$) from $G_{p,q,1} = R_p R_{q+1} + R_{p+1} R_q$ leaves $f(t) = \frac{R_p}{R_{p+1}} + \frac{R_q}{R_{q+1}}$ with $p+q+2-c$ simple poles in $(-1,1)$ and positive residues, forcing $p+q+1-c$ zeros between consecutive poles plus $c$ zeros of $g$.
-(7) Write $m = p+1 \ge 1$, so $G_{p,p,2} = 2R_{m-1}R_{m+1} + R_m^2$ satisfies $G_{p,p,2}(\pm 1) = 3 > 0$. By the Jacobi $(1,1)$ recurrence $(m+3)R_{m+1} = (2m+3)t R_m - m R_{m-1}$, at every root $r_j$ of $R_m$ ($-1 < r_1 < \dots < r_m < 1$) we get $G_{p,p,2}(r_j) = -\frac{2m}{m+3} R_{m-1}(r_j)^2 < 0$. Between $r_j$ and $r_{j+1}$, interlacing places one root $\alpha_j$ of $R_{m-1}$ and one root $\beta_j$ of $R_{m+1}$; at $\alpha_j$ if $\alpha_j = \beta_j$, or in $(\min(\alpha_j,\beta_j), \max(\alpha_j,\beta_j))$ otherwise, $R_{m-1}R_{m+1} \ge 0$ so $G_{p,p,2} > 0$. Sign changes yield all $2m$ roots in $(-1, 1)$.
+
+(4) For $d = 0$, $G_{2,0,0}(t) = R_2(t) = (5t^2-1)/4$ has roots $\pm 1/\sqrt{5} \in (-1, 1)$. For $d \ge 1$, Lemma~\ref{lem:jacobi}(6) writes $G_{2,0,d}(t) = (a_0 + a_2 t^2)G_d(t) + b_1 t(1-t^2) G'_d(t)$ with $a_0 = -\frac{3(d+2)}{4(d+6)} < 0$ and $b_1 = -\frac{3(d+4)}{2(d+5)(d+6)} < 0$. If $d = 1$, $G_1(t) = 2t$ gives $G'_{2,0,1}(0) = -1 < 0$ and $G_{2,0,1}(1) = 2 > 0$, yielding roots $0, \pm 1/\sqrt{3}$. For $d \ge 2$, the exact same parity/sign-alternation argument as in~(3) gives all $d+2$ simple roots in $(-1, 1)$.
+
+(5) Follows from $G_{0,0,2d+1} = 2 G_{d+1, 0, d}$.
+
+(6) For $d = 0$, $S_{p,q,0}(z) = M_p(z) M_q(z)$ has all roots in $(-\infty, 0)$. For $d = 1$, factoring out $g = \gcd(R_{p+1}, R_{q+1})$ (degree $c$) from $G_{p,q,1} = R_p R_{q+1} + R_{p+1} R_q$ leaves $f(t) = \frac{R_p}{R_{p+1}} + \frac{R_q}{R_{q+1}}$ with $p+q+2-c$ simple poles in $(-1,1)$ and positive Markov partial-fraction residues, forcing $p+q+1-c$ zeros between consecutive poles plus $c$ zeros of $g$. For $d \in \{2, 3, 4\}$, Lemma~\ref{lem:hurwitz} reduces real-rootedness to $\Sigma_{p,q,k}(t) > 0$ on $\mathbb{R}$ for $k \in \{2, 3, 4\}$ and all $p, q \ge 0$:
+\begin{itemize}
+\item For $k = 2$, $\Sigma_{p,q,2}(t) = 1 + \frac{(2p+5)(2q+5)}{(p+1)(q+4)} t^2 \ge 1 > 0$ everywhere on $\mathbb{R}$.
+\item For $k = 3$, $\Sigma_{p,q,3}(t) = c_0 + c_2 t^2 + c_4 t^4$ has $c_0, c_4 > 0$, and clearing the positive denominator $((p+1)(p+2)(q+4)(q+5))^2$ turns the numerator of $4 c_0 c_4 - c_2^2$ into a degree-$(4,4)$ polynomial in $(p,q)$ whose $25$ monomial coefficients are all positive integers ($\ge 112$, verified in exact integer arithmetic). Thus $\Sigma_{p,q,3}(t) > 0$ on $\mathbb{R}$.
+\item For $k = 4$, writing $(p+1)(p+2)(p+3)(q+4)(q+5)(q+6)\Sigma_{p,q,4}(t) = c_0 + c_2 x + c_4 x^2 + c_6 x^3$ ($x = t^2 \ge 0$), we have $c_0, c_6 > 0$ identically, and the negated cubic discriminant $-\Delta = 27 c_6^2 c_0^2 + 4 c_6 c_2^3 + 4 c_4^3 c_0 - c_4^2 c_2^2 - 18 c_6 c_4 c_2 c_0$ expands into a bivariate polynomial in $(p,q)$ across $169$ monomials, every single one with a strictly positive integer coefficient. Hence $\Delta < 0$ for all $p, q \ge 0$, forcing the unique real root of the cubic to lie in $(-\infty, 0)$ and $\Sigma_{p,q,4}(t) > 0$ on $\mathbb{R}$.
+\end{itemize}
+By Lemma~\ref{lem:hurwitz}, $G_{p,q,d}$ has all $p+q+d$ simple roots in $(-1, 1)$ for all $p, q \ge 0$ and $d \in \{2, 3, 4\}$.
 \end{proof}
+
+\begin{remark}
+The remaining $r = 2$ cases with $d \ge 5$ and $(p, q) \notin \{(0,0), (1,0), (0,1), (1,1), (2,0), (0,2), (d+1,0), (0,d+1)\}$ remain open beyond certified finite ranges ($0 \le p, q, d \le 12$), reduced by Lemma~\ref{lem:hurwitz} to positivity of $\Sigma_{p,q,d}(t)$.
+\end{remark}
 
 \section{Path Legendre-Derivative Formula and One-Step Root Operator}
 
 \begin{theorem}\label{thm:path-leg}
-Let $P_{\operatorname{path}(p)}(z, t) = \sum_{k=0}^p B_{p, k}(z) t^k$ for the unmarked path on $p \ge 1$ vertices ($P_{\operatorname{path}(p)} = R^p(1)$). Under $z = \frac{s^2 - 1}{4s^2}$, for all $p \ge 1$ and $0 \le k \le p$,
+Let $P_{\pathop(p)}(z, t) = \sum_{k=0}^p B_{p, k}(z) t^k$ for the unmarked path on $p \ge 1$ vertices ($P_{\pathop(p)} = R^p(1)$). Under $z = \frac{s^2 - 1}{4s^2}$, for all $p \ge 1$ and $0 \le k \le p$,
 \[
 s^{p-k} B_{p, k}\!\left(\frac{s^2 - 1}{4s^2}\right) = \frac{p!\, 2^{k+1}(k+1)}{(p+k+2)!} P_{p+1}^{(k+1)}(s),
 \]
-where $P_{p+1}$ is the Legendre polynomial. Thus every $B_{p,k}$ has all roots in $(-\infty, 0)$ and consecutive coefficients interlace: $B_{p, k+1} \preceq B_{p, k}$.
+where $P_{p+1}$ is the Legendre polynomial. Thus every $B_{p,k}$ has all roots in $(-\infty, 0)$ and consecutive coefficients interlace: $B_{p, k+1} \preceq B_{p, k}$. Moreover, $[t^0] R^d\bigl(P_{\pathop(q)} \cdot R(t P_{\pathop(p)})\bigr) = z S_{p,q,d}(z)$ for all $p, q, d \ge 0$ (corresponding to a binary nestohedron tree $T_{p,q,d}$ when $d \ge 1$ or $q = 0$, and a two-component forest when $d = 0, q \ge 1$).
 \end{theorem}
 
 \begin{proof}
-Set $c_{p,k} := \frac{p! 2^{k+1}(k+1)}{(p+k+2)!}$ ($c_{p,-1} := 0$). The base case $p=1$ checks $B_{1,0} = B_{1,1} = 1$. Inducting on $p$ via $B_{p+1, k}(z) = B_{p, k-1}(z) + B_{p, k}(z) + z B_{p, k+1}(z)$, the cases $k = p+1$ and $k = p$ follow directly from leading coefficients of $P_{p+2}$. For $0 \le k \le p-1$, differentiating the Legendre ODE $(1-s^2)P''_{p+1} - 2s P'_{p+1} + (p+1)(p+2)P_{p+1} = 0$ $k$ times by Leibniz's rule gives $(1-s^2)P_{p+1}^{(k+2)} = 2(k+1)s P_{p+1}^{(k+1)} - (p+1-k)(p+k+2)P_{p+1}^{(k)}$. Substituting into $s^{p+1-k} B_{p+1,k}$ simplifies the linear combination to $c_{p+1,k}(s P_{p+1}^{(k+1)} + (p+k+2)P_{p+1}^{(k)}) = c_{p+1,k} P_{p+2}^{(k+1)}(s)$ (differentiating $P'_{p+2} - s P'_{p+1} = (p+2)P_{p+1}$ $k$ times). Rolle's theorem on $P_{p+1}$ in $(-1, 1)$ gives interlacing in $s$, hence $B_{p,k+1} \preceq B_{p,k}$ in $(-\infty, 0)$.
+Set $c_{p,k} := \frac{p! 2^{k+1}(k+1)}{(p+k+2)!}$ ($c_{p,-1} := 0$). The base case $p=1$ checks $B_{1,0} = B_{1,1} = 1$. Inducting on $p$ via $B_{p+1, k}(z) = B_{p, k-1}(z) + B_{p, k}(z) + z B_{p, k+1}(z)$, the cases $k = p+1$ and $k = p$ follow directly from leading coefficients of $P_{p+2}$. For $0 \le k \le p-1$, differentiating the Legendre ODE $(1-s^2)P''_{p+1} - 2s P'_{p+1} + (p+1)(p+2)P_{p+1} = 0$ $k$ times by Leibniz's rule gives $(1-s^2)P_{p+1}^{(k+2)} = 2(k+1)s P_{p+1}^{(k+1)} - (p+1-k)(p+k+2)P_{p+1}^{(k)}$. Substituting into $s^{p+1-k} B_{p+1,k}$ simplifies the linear combination to $c_{p+1,k}(s P_{p+1}^{(k+1)} + (p+k+2)P_{p+1}^{(k)}) = c_{p+1,k} P_{p+2}^{(k+1)}(s)$ (differentiating $P'_{p+2} - s P'_{p+1} = (p+2)P_{p+1}$ $k$ times). Rolle's theorem on $P_{p+1}$ in $(-1, 1)$ gives interlacing in $s$, hence $B_{p,k+1} \preceq B_{p,k}$ in $(-\infty, 0)$. For the $r=2$ correspondence, $t P_{\pathop(p)}$ is the open-tree polynomial of $\{l^*\} \sqcup \pathop(p)$, so $R^d(P_{\pathop(q)} \cdot R(t P_{\pathop(p)}))$ is the open-tree polynomial of $T_{p,q,d}$ whose constant term is $\Gamma_{T_{p,q,d}}(z) = z S_{p,q,d}(z)$ by~\cite{Defant2026}.
 \end{proof}
 
 \begin{theorem}\label{thm:step-R}
-Let $P(z, t) = \sum_{k=0}^N P_k(z) t^k$ consist of nonzero nonnegative-coefficient real-rooted polynomials with all roots in $(-\infty, 0)$ and strict interlacing $P_{k+1} \preceq P_k$ ($0 \le k < N$, largest root of $P_{k+1} <$ largest root of $P_k$, $\deg P_k - \deg P_{k+1} \in \{0, 1\}$). Then every coefficient $R(P)_k(z) = P_{k-1}(z) + P_k(z) + z P_{k+1}(z)$ ($0 \le k \le N+1$, $P_{-1} = P_{N+1} = 0$) is real-rooted with all roots in $(-\infty, 0)$.
+Let $P(z, t) = \sum_{k=0}^N P_k(z) t^k$ consist of nonzero nonnegative-coefficient real-rooted polynomials with all roots in $(-\infty, 0)$ and strict interlacing $P_{k+1} \preceq P_k$ ($0 \le k < N$, largest root of $P_{k+1} <$ largest root of $P_k$, $\deg P_k - \deg P_{k+1} \in \{0, 1\}$). Then every coefficient $R(P)_k(z) = P_{k-1}(z) + P_k(z) + z P_{k+1}(z)$ ($0 \le k \le N+1$, $P_{-1} = P_{N+1} = 0$) is real-rooted with all roots in $(-\infty, 0)$, and $P_k \preceq R(P)_k$ for $0 \le k \le N$ whenever $\deg R(P)_k \in \{\deg P_k, \deg P_k + 1\}$.
 \end{theorem}
 
 \begin{proof}
-The cases $N = 0$ and $k = N + 1$ ($R(P)_{N+1} = P_N$) hold immediately. Let $0 \le k \le N$ and $m = \deg P_k$. If $m = 0$, $\deg R(P)_k \le 1$ with nonnegative coefficients. For $m \ge 1$, let $r_1 < \dots < r_m < 0$ be the roots of $P_k$, so $\sgn(P'_k(r_j)) = (-1)^{m-j}$. By $P_k \preceq P_{k-1}$ (if $k \ge 1$) and $P_{k+1} \preceq P_k$ (if $k < N$), $\sgn(P_{k-1}(r_j)) = (-1)^{m-j+1}$ and $\sgn(r_j P_{k+1}(r_j)) = (-1)^{m-j+1}$ whenever nonzero, with at least one nonzero. Thus $R(P)_k(r_j)$ alternates signs $(-1)^{m-j+1}$, yielding $m - 1$ roots in $(r_1, r_m)$, one root in $(r_m, 0)$ since $R(P)_k(0) > 0 > R(P)_k(r_m)$, and if $\deg R(P)_k = m + 1$, one further root in $(-\infty, r_1)$ by leading sign $(-1)^{m+1}$.
+The cases $N = 0$ and $k = N + 1$ ($R(P)_{N+1} = P_N$) hold immediately. Let $0 \le k \le N$ and $m = \deg P_k$. If $m = 0$, $\deg R(P)_k \le 1$ with nonnegative coefficients. For $m \ge 1$, let $r_1 < \dots < r_m < 0$ be the roots of $P_k$, so $\sgn(P'_k(r_j)) = (-1)^{m-j}$. By $P_k \preceq P_{k-1}$ (if $k \ge 1$) and $P_{k+1} \preceq P_k$ (if $k < N$), $\sgn(P_{k-1}(r_j)) = (-1)^{m-j+1}$ and $\sgn(r_j P_{k+1}(r_j)) = (-1)^{m-j+1}$ whenever nonzero, with at least one nonzero. Thus $R(P)_k(r_j)$ alternates signs $(-1)^{m-j+1}$, yielding $m - 1$ roots in $(r_1, r_m)$, one root in $(r_m, 0)$ since $R(P)_k(0) > 0 > R(P)_k(r_m)$, and if $\deg R(P)_k = m + 1$, one further root in $(-\infty, r_1)$ by leading sign $(-1)^{m+1}$. By Hurwitz's theorem, passing to the closure preserves real-rootedness with roots in $(-\infty, 0]$ under weak interlacing.
 \end{proof}
 
 \begin{thebibliography}{9}
